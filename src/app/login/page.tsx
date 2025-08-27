@@ -77,6 +77,11 @@ export default function LoginPage() {
         throw new Error(data.error || 'Erreur lors de la connexion');
       }
 
+      // Stocker le token dans localStorage pour les requêtes API
+      if (data.token) {
+        localStorage.setItem('auth-token', data.token);
+      }
+
       // Rediriger vers le dashboard après connexion réussie
       router.push('/dashboard');
     } catch (error) {

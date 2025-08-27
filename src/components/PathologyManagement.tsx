@@ -58,11 +58,18 @@ export default function PathologyManagement() {
   const loadPathologies = async () => {
     try {
       setLoading(true);
+      const token = localStorage.getItem('auth-token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
       const response = await fetch('/api/admin/pathologies', {
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json'
-        }
+        headers
       });
       const data = await response.json();
       
@@ -130,12 +137,19 @@ export default function PathologyManagement() {
     }
 
     try {
+      const token = localStorage.getItem('auth-token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
       const response = await fetch('/api/admin/pathologies', {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify({
           ...formData,
           symptomes: formData.symptomes.filter(s => s.trim())
@@ -168,12 +182,19 @@ export default function PathologyManagement() {
     }
 
     try {
+      const token = localStorage.getItem('auth-token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
       const response = await fetch('/api/admin/pathologies', {
         method: 'PUT',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify({
           id: editingPathology.id,
           ...formData,
@@ -205,12 +226,19 @@ export default function PathologyManagement() {
     }
 
     try {
+      const token = localStorage.getItem('auth-token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
       const response = await fetch(`/api/admin/pathologies?id=${id}`, {
         method: 'DELETE',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
       });
 
       const data = await response.json();

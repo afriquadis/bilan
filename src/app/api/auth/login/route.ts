@@ -29,6 +29,7 @@ export async function POST(request: NextRequest) {
     // Créer la réponse
     const response = NextResponse.json({
       success: true,
+      token: token,
       user: {
         id: user.id,
         name: user.name,

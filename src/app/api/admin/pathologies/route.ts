@@ -16,6 +16,7 @@ export async function GET(request: NextRequest) {
     }
 
     const decoded = verifyToken(token);
+    
     if (!decoded || decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }

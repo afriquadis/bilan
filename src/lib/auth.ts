@@ -34,7 +34,7 @@ export function generateToken(user: User): string {
     { 
       userId: user.id, 
       email: user.email,
-      isAdmin: user.email === 'admin@afriquadis.com' // Admin simple
+      role: user.email === 'admin@afriquadis.com' ? 'admin' : 'user' // Admin simple
     },
     JWT_SECRET,
     { expiresIn: '7d' }
@@ -72,7 +72,7 @@ export async function getCurrentUser(request: NextRequest): Promise<AuthUser | n
 
     return {
       ...user,
-      isAdmin: decoded.isAdmin || false
+      isAdmin: decoded.role === 'admin'
     };
   } catch (error) {
     console.error('Error getting current user:', error);
