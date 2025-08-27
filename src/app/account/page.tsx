@@ -158,7 +158,7 @@ export default function AccountPage() {
               </button>
               <div className="flex items-center space-x-3">
                 <img 
-                  src="/logo/afriquadis-logo.png" 
+                  src="/logo/afriquadis-logo.jpeg" 
                   alt="AFRIQUADIS Logo" 
                   className="h-10 w-auto"
                 />

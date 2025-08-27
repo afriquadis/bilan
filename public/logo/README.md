@@ -3,7 +3,7 @@
 ## Instructions pour ajouter le logo
 
 1. **Placez votre fichier logo** dans ce dossier (`public/logo/`)
-2. **Nommez le fichier** : `afriquadis-logo.png` (ou `.jpg`, `.jpeg`, `.svg`)
+2. **Nommez le fichier** : `afriquadis-logo.jpeg` (ou `.png`, `.jpg`, `.svg`)
 3. **Formats supportés** : PNG, JPG, JPEG, SVG
 4. **Taille recommandée** : 200x200px minimum pour une qualité optimale
 
@@ -11,13 +11,13 @@
 
 ```
 public/logo/
-├── afriquadis-logo.png  ← Votre fichier logo ici
+├── afriquadis-logo.jpeg  ← Votre fichier logo ici
 └── README.md           ← Ce fichier d'instructions
 ```
 
 ## Utilisation dans l'application
 
-Le logo est automatiquement chargé depuis `/logo/afriquadis-logo.png` dans toutes les pages :
+Le logo est automatiquement chargé depuis `/logo/afriquadis-logo.jpeg` dans toutes les pages :
 - Dashboard
 - Réseau social
 - Pharmacie
@@ -37,4 +37,4 @@ Si vous souhaitez utiliser un nom de fichier différent, modifiez le chemin dans
 - `src/app/login/page.tsx`
 - `src/app/page.tsx`
 
-Recherchez `src="/logo/afriquadis-logo.png"` et remplacez par votre nom de fichier.
+Recherchez `src="/logo/afriquadis-logo.jpeg"` et remplacez par votre nom de fichier.
