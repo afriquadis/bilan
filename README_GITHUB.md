@@ -1,148 +1,142 @@
-# 🚀 AFRIQUADIS - Bilan Express
+# 🏥 AFRIQUADIS - Plateforme de Diagnostic IA
 
-![AFRIQUADIS Logo](https://img.shields.io/badge/AFRIQUADIS-Bilan%20Express-green?style=for-the-badge)
-![Next.js](https://img.shields.io/badge/Next.js-14.2-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css)
+[![Deploy Status](https://github.com/[votre-username]/afriquadis-diagnostic-final/workflows/Deploy%20to%20Vercel/badge.svg)](https://github.com/[votre-username]/afriquadis-diagnostic-final/actions)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-5-2D3748)](https://prisma.io/)
 
-## 🌟 Application de Diagnostic Médical IA
+## 🌟 À Propos
 
-**AFRIQUADIS Bilan Express** est une application web révolutionnaire qui utilise l'intelligence artificielle pour analyser les symptômes et fournir des recommandations de santé personnalisées avec des produits naturels AFRIQUADIS.
+AFRIQUADIS est une plateforme de diagnostic médical intelligent utilisant l'intelligence artificielle pour analyser les symptômes et fournir des recommandations personnalisées.
 
-### ✨ Fonctionnalités Principales
+## ✨ Fonctionnalités
 
-- 🤖 **Intelligence Artificielle Avancée** - Diagnostic IA basé sur l'analyse de symptômes
-- 📊 **Tableau de Bord Santé** - Suivi complet de votre état de santé
-- 📈 **Suivi des Symptômes** - Tracker l'évolution dans le temps
-- 💡 **Conseils Personnalisés** - Recommandations adaptées à votre profil
-- 📋 **Historique Complet** - Sauvegarde de tous vos diagnostics
-- 📱 **Application PWA** - Fonctionne comme une app mobile
-- 🌿 **Produits Naturels** - Intégration des solutions AFRIQUADIS
-- 💬 **Expert WhatsApp** - Contact direct avec un conseiller (+228 92543376)
+- 🔐 **Authentification sécurisée** avec JWT
+- 👥 **Gestion des utilisateurs** et profils
+- 🩺 **Diagnostic IA** en 3 étapes
+- 🛡️ **Panneau d'administration** complet
+- 📊 **Statistiques** en temps réel
+- 📱 **Interface responsive** et moderne
 
-### 🚀 Démo Live
+## 🚀 Déploiement Automatique
 
-🌐 **[Accéder à l'application](https://votre-username.github.io/afriquadis-diagnostic/)**
+Ce projet est configuré pour un déploiement automatique sur Vercel via GitHub Actions.
 
-### 📱 Captures d'Écran
+### 🔄 Workflow de Déploiement
 
-| Page d'Accueil | Diagnostic IA | Tableau de Bord |
-|----------------|---------------|-----------------|
-| ![Home](./screenshots/home.png) | ![Diagnostic](./screenshots/diagnostic.png) | ![Dashboard](./screenshots/dashboard.png) |
+1. **Push sur main/master** → Déclenche le déploiement
+2. **Tests automatiques** → Validation du code
+3. **Build de production** → Compilation optimisée
+4. **Déploiement Vercel** → Mise en ligne automatique
 
-### 🛠️ Technologies Utilisées
+### 📋 Prérequis
 
-- **Frontend**: Next.js 14.2, React 18, TypeScript
-- **Styling**: Tailwind CSS, Framer Motion
-- **IA**: Système de diagnostic avancé propriétaire
-- **PWA**: Service Workers, Offline Support
-- **Deployment**: GitHub Pages, GitHub Actions
+- Node.js 18+
+- npm ou yarn
+- Compte Vercel
+- Repository GitHub
 
-### 📋 Fonctionnalités Détaillées
+## 🛠️ Configuration
 
-#### 🩺 Système de Diagnostic IA
-- Analyse de 26+ symptômes catégorisés
-- Détection de patterns symptomatiques
-- Diagnostic différentiel avec score de confiance
-- Recommandations personnalisées
+### 1. Variables d'Environnement
 
-#### 📊 Tableau de Bord Santé
-- Vue d'ensemble de votre santé
-- Statistiques et métriques personnalisées
-- Suivi de l'évolution des symptômes
-- Actions recommandées quotidiennes
+Configurez ces variables dans Vercel Dashboard :
 
-#### 📈 Suivi des Symptômes
-- Enregistrement de l'intensité des symptômes
-- Détection automatique des tendances
-- Graphiques d'évolution
-- Notes personnalisées
+```env
+DATABASE_URL=your_database_url
+JWT_SECRET=your_jwt_secret_key
+NODE_ENV=production
+```
 
-#### 💡 Conseils Santé
-- 8 catégories de conseils (nutrition, exercice, sommeil, stress, prévention)
-- Conseils du jour adaptatifs
-- Système de progression gamifié
-- Intégration produits AFRIQUADIS
+### 2. Secrets GitHub
 
-### 🚀 Installation et Développement
+Ajoutez ces secrets dans GitHub Settings > Secrets :
+
+- `VERCEL_TOKEN` : Token d'API Vercel
+- `VERCEL_ORG_ID` : ID de votre organisation Vercel
+- `VERCEL_PROJECT_ID` : ID de votre projet Vercel
+
+### 3. Base de Données
+
+Le projet utilise Prisma avec SQLite en développement et PostgreSQL en production.
+
+## 📦 Installation Locale
 
 ```bash
 # Cloner le repository
-git clone https://github.com/votre-username/afriquadis-diagnostic.git
+git clone https://github.com/[votre-username]/afriquadis-diagnostic-final.git
+cd afriquadis-diagnostic-final
 
 # Installer les dépendances
-cd afriquadis-diagnostic
 npm install
 
-# Lancer en mode développement
-npm run dev
+# Configurer la base de données
+npx prisma generate
+npx prisma db push
 
-# Ouvrir http://localhost:3000
+# Créer l'utilisateur admin
+node scripts/seed-admin.js
+
+# Démarrer en développement
+npm run dev
 ```
 
-### 📦 Scripts Disponibles
+## 🎯 Utilisation
+
+### Accès Admin
+- **URL** : `/admin`
+- **Email** : `admin@afriquadis.com`
+- **Mot de passe** : `admin123`
+
+### Parcours Utilisateur
+1. **Inscription** (`/`) → Créer un compte
+2. **Connexion** (`/login`) → Se connecter
+3. **Dashboard** (`/dashboard`) → Tableau de bord
+4. **Diagnostic** (`/diagnostic`) → Analyse IA
+5. **Compte** (`/account`) → Gestion du profil
+
+## 🔧 Scripts Disponibles
 
 ```bash
-npm run dev        # Développement local
-npm run build      # Build de production
-npm run export     # Export statique
-npm run deploy     # Déploiement GitHub Pages
-npm run lint       # Vérification du code
+npm run dev          # Développement
+npm run build        # Build de production
+npm run start        # Serveur de production
+npm run lint         # Linting
+npm test            # Tests
+npm run deploy      # Déploiement manuel
 ```
 
-### 🔧 Configuration
+## 📊 Monitoring
 
-1. **Environnement de développement** :
-   - Accès admin libre sur localhost
-   - Données de test intégrées
-   - Hot reload activé
+- **GitHub Actions** : Suivi des déploiements
+- **Vercel Analytics** : Métriques de performance
+- **Logs** : Monitoring des erreurs
 
-2. **Production** :
-   - Export statique optimisé
-   - PWA complète
-   - Analytics intégrés
+## 🤝 Contribution
 
-### 🏥 Architecture du Système
+1. Fork le projet
+2. Créer une branche feature (`git checkout -b feature/AmazingFeature`)
+3. Commit les changements (`git commit -m 'Add AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrir une Pull Request
 
-```
-src/
-├── app/                    # Pages Next.js App Router
-│   ├── dashboard/         # Tableau de bord santé
-│   ├── diagnostic/        # Système de diagnostic IA
-│   ├── admin/            # Panel d'administration
-│   └── api/              # API routes
-├── components/            # Composants React réutilisables
-├── lib/                  # Logique métier et utilities
-├── data/                 # Données statiques et configuration
-└── types/                # Définitions TypeScript
-```
+## 📄 Licence
 
-### 🌍 Déploiement
+Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
 
-L'application est automatiquement déployée sur GitHub Pages via GitHub Actions à chaque push sur la branche main.
+## 🆘 Support
 
-### 📞 Contact Expert AFRIQUADIS
+- **Issues** : [GitHub Issues](https://github.com/[votre-username]/afriquadis-diagnostic-final/issues)
+- **Email** : support@afriquadis.com
+- **Documentation** : [Wiki du projet](https://github.com/[votre-username]/afriquadis-diagnostic-final/wiki)
 
-- **WhatsApp**: +228 92543376
-- **Email**: contact@afriquadis.com
-- **Site Web**: www.afriquadis.com
+## 🎉 Remerciements
 
-### 🤝 Contribution
-
-Les contributions sont les bienvenues ! Veuillez consulter le guide de contribution pour plus de détails.
-
-### 📄 Licence
-
-Ce projet est sous licence propriétaire AFRIQUADIS. Tous droits réservés.
-
-### 🙏 Remerciements
-
-- Équipe AFRIQUADIS pour les spécifications médicales
-- Communauté open source pour les outils utilisés
-- Beta testeurs pour leurs retours précieux
+- [Next.js](https://nextjs.org/) - Framework React
+- [Prisma](https://prisma.io/) - ORM moderne
+- [Tailwind CSS](https://tailwindcss.com/) - Framework CSS
+- [Vercel](https://vercel.com/) - Plateforme de déploiement
 
 ---
 
-**Développé avec ❤️ par l'équipe AFRIQUADIS**
-
-🌿 *Pour une santé naturelle et accessible à tous*
+**Développé avec ❤️ pour AFRIQUADIS**

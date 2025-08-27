@@ -1,158 +1,279 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import ErrorBoundary from '@/components/ErrorBoundary';
+import { 
+  EnvelopeIcon, 
+  LockClosedIcon, 
+  EyeIcon, 
+  EyeSlashIcon,
+  CheckCircleIcon,
+  ShieldCheckIcon,
+  HeartIcon,
+  ArrowRightIcon,
+  UserIcon
+} from '@heroicons/react/24/outline';
+
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    rememberMe: false
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState<{[key: string]: string}>({});
+  const [isVisible, setIsVisible] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent) => {
+  // Animation d'entrée progressive
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  const validateForm = () => {
+    const newErrors: {[key: string]: string} = {};
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'L\'email est requis';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'Format d\'email invalide';
+    }
+
+    if (!formData.password) {
+      newErrors.password = 'Le mot de passe est requis';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
-    setError('');
+    
+    if (!validateForm()) {
+      return;
+    }
 
+    setLoading(true);
+    
     try {
-      // Simulation de connexion utilisateur
-      // TODO: Implémenter la vraie logique d'authentification avec NextAuth
-      if (email && password) {
-        // Vérification admin pour le développement
-        if (email === 'admin@afriquadis.com' && password === 'admin123') {
-          sessionStorage.setItem('isAdmin', 'true');
-          router.push('/admin');
-        } else {
-          // Redirection vers la page de diagnostic après connexion
-          router.push('/diagnostic');
-        }
-    } else {
-        setError('Veuillez remplir tous les champs.');
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Erreur lors de la connexion');
       }
+
+      // Rediriger vers le dashboard après connexion réussie
+      router.push('/dashboard');
     } catch (error) {
-      setError('Erreur lors de la connexion. Veuillez réessayer.');
+      console.error('Erreur lors de la connexion:', error);
+      setErrors({ general: error instanceof Error ? error.message : 'Erreur lors de la connexion' });
     } finally {
-      setIsLoading(false);
+      setLoading(false);
+    }
+  };
+
+  const handleInputChange = (field: string, value: string | boolean) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+    
+    // Effacer l'erreur du champ modifié
+    if (errors[field]) {
+      setErrors(prev => ({
+        ...prev,
+        [field]: ''
+      }));
     }
   };
 
   return (
-    <ErrorBoundary>
-      <div className="min-h-screen bg-gradient-to-br from-afriquadis-50 via-orange-50 to-darkBlue-50 flex items-center justify-center px-4 relative overflow-hidden">
-        {/* Background decorations */}
-        <div className="absolute top-20 left-10 w-32 h-32 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-24 h-24 bg-darkBlue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style={{animationDelay: '2s'}}></div>
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-afriquadis-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style={{animationDelay: '4s'}}></div>
-        
-        <div className="w-full max-w-md relative z-10">
-          <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-2xl border border-white/20">
-            {/* Logo et titre */}
-            <div className="text-center mb-8">
-              <div className="w-20 h-20 bg-gradient-to-br from-afriquadis-500 via-orange-500 to-darkBlue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
-                <span className="text-3xl text-white font-bold">A</span>
-              </div>
-              <h1 className="text-2xl font-bold text-darkBlue-800">Connexion</h1>
-              <p className="text-gray-600 mt-2">Accédez à votre espace personnel</p>
-            </div>
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100 relative overflow-hidden">
+      {/* Éléments décoratifs de fond subtils */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-200/20 to-orange-200/20 rounded-full opacity-30 blur-3xl animate-float"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-orange-200/20 to-blue-200/20 rounded-full opacity-30 blur-3xl animate-float animation-delay-200"></div>
+      </div>
 
-            {/* Formulaire de connexion */}
-        <form onSubmit={handleLogin} className="space-y-6">        
-          <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-darkBlue-700 mb-2">
-                  Email *
-                </label>
-                <input 
-                  id="email" 
-                  name="email" 
-                  type="email" 
-                  required 
-                  value={email} 
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="votre@email.com"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-afriquadis-500 focus:border-transparent transition-colors"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-darkBlue-700 mb-2">
-                  Mot de passe *
-                </label>
-            <input 
-              id="password" 
-              name="password" 
-              type="password" 
-              required 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)}        
-                  placeholder="Votre mot de passe"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-afriquadis-500 focus:border-transparent transition-colors"
-            />
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <div className="w-full max-w-md">
+          
+          {/* Titre centré */}
+          <div className="text-center mb-8 animate-fade-in">
+            <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+              AFRIQUADIS
+            </h1>
+            <p className="text-lg text-gray-600 mt-2">Plateforme de Diagnostic IA</p>
           </div>
 
-              {error && (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-                  <p className="text-sm text-red-600 text-center">{error}</p>
+          {/* Carte principale */}
+          <div className={`bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 p-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            
+            {/* En-tête */}
+            <div className="text-center mb-8">
+              <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <UserIcon className="w-8 h-8 text-white" />
+              </div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Se connecter</h1>
+              <p className="text-gray-600">Accédez à votre espace personnel AFRIQUADIS</p>
+            </div>
+
+            {/* Formulaire */}
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Erreur générale */}
+              {errors.general && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+                  <p className="text-red-600 text-sm">{errors.general}</p>
                 </div>
               )}
+              
+              {/* Email */}
+          <div>
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                  Adresse email
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <EnvelopeIcon className="h-5 w-5 text-gray-400" />
+                  </div>
+                <input 
+                    type="email"
+                  id="email" 
+                    value={formData.email}
+                    onChange={(e) => handleInputChange('email', e.target.value)}
+                    className={`block w-full pl-10 pr-3 py-3 border rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 ${
+                      errors.email ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 hover:border-orange-300'
+                    }`}
+                  placeholder="votre@email.com"
+                />
+                </div>
+                {errors.email && (
+                  <p className="mt-1 text-sm text-red-600 animate-shake">{errors.email}</p>
+                )}
+              </div>
 
+              {/* Mot de passe */}
+              <div>
+                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                  Mot de passe
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <LockClosedIcon className="h-5 w-5 text-gray-400" />
+                  </div>
+            <input 
+                    type={showPassword ? 'text' : 'password'}
+              id="password" 
+                    value={formData.password}
+                    onChange={(e) => handleInputChange('password', e.target.value)}
+                    className={`block w-full pl-10 pr-10 py-3 border rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 ${
+                      errors.password ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 hover:border-orange-300'
+                    }`}
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  >
+                    {showPassword ? (
+                      <EyeSlashIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                    ) : (
+                      <EyeIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                    )}
+                  </button>
+                </div>
+                {errors.password && (
+                  <p className="mt-1 text-sm text-red-600 animate-shake">{errors.password}</p>
+                )}
+          </div>
+
+              {/* Options supplémentaires */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <input
+                    id="rememberMe"
+                    type="checkbox"
+                    checked={formData.rememberMe}
+                    onChange={(e) => handleInputChange('rememberMe', e.target.checked)}
+                    className="h-4 w-4 text-orange-600 focus:ring-orange-500 border-gray-300 rounded"
+                  />
+                  <label htmlFor="rememberMe" className="ml-2 block text-sm text-gray-700">
+                    Se souvenir de moi
+                  </label>
+                </div>
+                <div className="text-sm">
+                  <Link href="/forgot-password" className="text-orange-600 hover:text-orange-500 font-medium">
+                    Mot de passe oublié ?
+                  </Link>
+                </div>
+              </div>
+
+              {/* Bouton de connexion */}
             <button 
               type="submit" 
-                disabled={isLoading}
-                className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300 ${
-                  isLoading
-                    ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-afriquadis-600 to-darkBlue-600 hover:from-afriquadis-700 hover:to-darkBlue-700 focus:ring-2 focus:ring-afriquadis-500 focus:ring-offset-2 shadow-lg'
-                } text-white`}
+                disabled={loading}
+                className={`w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white bg-gradient-to-r from-orange-500 to-blue-500 hover:from-orange-600 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105`}
               >
-                {isLoading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    Connexion en cours...
-                  </span>
+                {loading ? (
+                  <div className="flex items-center space-x-2">
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <span>Connexion en cours...</span>
+                  </div>
                 ) : (
-                  'Se connecter'
+                  <div className="flex items-center space-x-2">
+                    <span>Se connecter</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </div>
                 )}
             </button>
             </form>
 
-            {/* Liens utiles */}
+            {/* Lien d'inscription */}
             <div className="mt-6 text-center">
-              <p className="text-gray-600 text-sm">
+              <p className="text-sm text-gray-600">
                 Pas encore de compte ?{' '}
-                <Link href="/register" className="text-afriquadis-600 hover:text-afriquadis-700 font-semibold">
-                  Créer un compte
+                <Link href="/" className="font-medium text-orange-600 hover:text-orange-500 transition-colors duration-200">
+                  S'inscrire gratuitement
                 </Link>
               </p>
             </div>
 
-            {/* Accès admin en mode dev */}
-            {process.env.NODE_ENV === 'development' && (
-              <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-xs text-blue-600 text-center">
-                  <strong>Mode Développement:</strong><br/>
-                  Admin: admin@afriquadis.com / admin123
-                </p>
+            {/* Sécurité et confiance */}
+            <div className="mt-8 pt-6 border-t border-gray-200">
+              <div className="flex items-center justify-center space-x-6 text-sm text-gray-500">
+                <div className="flex items-center space-x-2">
+                  <ShieldCheckIcon className="w-4 h-4 text-orange-500" />
+                  <span>Sécurisé</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <CheckCircleIcon className="w-4 h-4 text-blue-500" />
+                  <span>Certifié</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <HeartIcon className="w-4 h-4 text-orange-500" />
+                  <span>Confidentiel</span>
+                </div>
               </div>
-            )}
-
-            {/* Mode invité */}
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              <p className="text-gray-600 text-sm text-center mb-3">
-                Ou continuez sans compte
-              </p>
-              <Link 
-                href="/diagnostic"
-                className="block w-full py-3 px-6 bg-gradient-to-r from-orange-100 to-orange-200 hover:from-orange-200 hover:to-orange-300 text-orange-700 font-semibold rounded-lg transition-all duration-300 text-center border border-orange-200 shadow-sm"
-              >
-                Mode Invité - Commencer le diagnostic
-              </Link>
+            </div>
             </div>
           </div>
       </div>
     </div>
-    </ErrorBoundary>
   );
 }

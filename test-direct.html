@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Direct des Dégradés AFRIQUADIS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .gradient-card {
+            height: 250px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .gradient-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            z-index: -1;
+        }
+        
+        .gradient-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .gradient-card p {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            opacity: 0.95;
+        }
+        
+        .gradient-card .class-name {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            font-family: 'Courier New', monospace;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 6px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* 🌟 DÉGRADÉS INSPIRÉS DES IMAGES 🌟 */
+        .bg-gradient-klook {
+            background: linear-gradient(180deg, #e879f9 0%, #c084fc 20%, #a855f7 40%, #8b5cf6 60%, #6366f1 80%, #3b82f6 100%);
+        }
+        
+        .bg-gradient-experience {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 15%, #3b82f6 30%, #60a5fa 45%, #fbbf24 60%, #f59e0b 75%, #f97316 90%, #ea580c 100%);
+        }
+        
+        .bg-gradient-mobile-app {
+            background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 15%, #d8b4fe 30%, #c084fc 45%, #a855f7 60%, #8b5cf6 75%, #6366f1 90%, #1e40af 100%);
+        }
+        
+        .bg-gradient-modern-ui {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 20%, #f9a8d4 40%, #ec4899 60%, #be185d 80%, #8b5cf6 100%);
+        }
+        
+        /* Dégradés existants pour comparaison */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #fb923c 0%, #f97316 25%, #3b82f6 75%, #1e40af 100%);
+        }
+        
+        .bg-gradient-green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+        }
+        
+        .info-box {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .info-box h3 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .info-box p {
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .gradient-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .gradient-card {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Test Direct des Dégradés AFRIQUADIS</h1>
+        
+        <div class="gradient-grid">
+            <!-- 🌟 Dégradés Inspirés des Images 🌟 -->
+            <div class="gradient-card bg-gradient-klook">
+                <h3>🌟 Dégradé Klook</h3>
+                <p>Violet/Rose → Bleu</p>
+                <p>Inspiré de la première image</p>
+                <div class="class-name">bg-gradient-klook</div>
+            </div>
+            
+            <div class="gradient-card bg-gradient-experience">
+                <h3>🌟 Dégradé Experience</h3>
+                <p>Bleu → Orange/Jaune</p>
+                <p>Inspiré de la seconde image</p>
+                <div class="class-name">bg-gradient-experience</div>
+            </div>
+            
+            <div class="gradient-card bg-gradient-mobile-app">
+                <h3>🌟 Dégradé Mobile App</h3>
+                <p>Violet clair → Bleu foncé</p>
+                <p>Design d'application mobile</p>
+                <div class="class-name">bg-gradient-mobile-app</div>
+            </div>
+            
+            <div class="gradient-card bg-gradient-modern-ui">
+                <h3>🌟 Dégradé Modern UI</h3>
+                <p>Rose pastel → Bleu profond</p>
+                <p>Interface moderne</p>
+                <div class="class-name">bg-gradient-modern-ui</div>
+            </div>
+            
+            <!-- Dégradés existants pour comparaison -->
+            <div class="gradient-card bg-gradient-primary">
+                <h3>🎯 Dégradé Principal</h3>
+                <p>Orange → Bleu</p>
+                <p>Dégradé existant</p>
+                <div class="class-name">bg-gradient-primary</div>
+            </div>
+            
+            <div class="gradient-card bg-gradient-green">
+                <h3>🎯 Dégradé Vert</h3>
+                <p>Vert émeraude</p>
+                <p>Dégradé existant</p>
+                <div class="class-name">bg-gradient-green</div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h3>ℹ️ État des Dégradés</h3>
+            <p>
+                Si vous voyez des rectangles colorés avec des dégradés magnifiques, 
+                <strong>les nouveaux dégradés fonctionnent parfaitement !</strong>
+            </p>
+            <p>
+                Si vous voyez des rectangles gris ou des erreurs, 
+                il y a un problème avec la compilation Tailwind CSS.
+            </p>
+            <div class="status success">
+                ✅ Dégradés CSS : Fonctionnels
+            </div>
+        </div>
+    </div>
+</body>
+</html>

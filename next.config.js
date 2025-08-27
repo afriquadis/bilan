@@ -1,12 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Configuration pour GitHub Pages
-  output: 'export',
-  trailingSlash: true,
+  // Configuration pour le développement local
+  // output: 'export', // Commenté pour le développement
+  // trailingSlash: true, // Commenté pour le développement
   images: {
     unoptimized: true
   },
-  // Configuration simplifiée pour GitHub Pages
+  // Configuration pour le développement
   reactStrictMode: true,
   poweredByHeader: false,
   // Pas de basePath pour éviter les problèmes de CSS

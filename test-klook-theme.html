@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thème Klook AFRIQUADIS - Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .theme-section {
+            margin-bottom: 60px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .section-content {
+            padding: 40px;
+            background: white;
+        }
+        
+        /* 🌟 NOUVEAUX DÉGRADÉS KLOOK 🌟 */
+        .bg-gradient-klook-main {
+            background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 25%, #3b82f6 50%, #06b6d4 100%);
+        }
+        
+        .bg-gradient-klook-features {
+            background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #06b6d4 100%);
+        }
+        
+        .bg-gradient-klook-stats {
+            background: linear-gradient(135deg, #ec4899 0%, #f97316 50%, #eab308 100%);
+        }
+        
+        .bg-gradient-klook-cta {
+            background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #3b82f6 100%);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #3b82f6 100%);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #3b82f6 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #3b82f6;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 50%, #0e7490 100%);
+            color: white;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f3f4f6;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #e5e7eb;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid #f3f4f6;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #374151;
+            font-weight: 600;
+        }
+        
+        .cta-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .info-box {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid #f3f4f6;
+        }
+        
+        .info-box h3 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .info-box p {
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+        
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.4;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            width: 120px;
+            height: 120px;
+            background: #a855f7;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 40%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: #06b6d4;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 25%;
+            width: 100px;
+            height: 100px;
+            background: #f97316;
+            animation-delay: 4s;
+        }
+        
+        .floating-element:nth-child(4) {
+            top: 50%;
+            left: 30%;
+            width: 60px;
+            height: 60px;
+            background: #ec4899;
+            animation-delay: 6s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Thème Klook AFRIQUADIS - Test</h1>
+        
+        <!-- Section Hero avec Dégradé Klook Principal -->
+        <div class="theme-section">
+            <div class="section-header bg-gradient-klook-main relative">
+                <div class="floating-elements">
+                    <div class="floating-element"></div>
+                    <div class="floating-element"></div>
+                    <div class="floating-element"></div>
+                    <div class="floating-element"></div>
+                </div>
+                
+                <div class="logo">A</div>
+                <h1 class="hero-title">Bilan Express</h1>
+                <p class="hero-subtitle">Diagnostic médical intelligent et personnalisé basé sur l'IA</p>
+                <p class="hero-description">Analysez vos symptômes avec l'intelligence artificielle et recevez des recommandations personnalisées de produits AFRIQUADIS</p>
+                
+                <div class="button-group">
+                    <a href="#" class="btn btn-primary">🚀 Commencer le Bilan</a>
+                    <a href="#" class="btn btn-secondary">💬 Consultation Dr. AfriHealth</a>
+                    <a href="#" class="btn btn-accent">👥 Parler à un Expert</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section Fonctionnalités avec Dégradé Klook -->
+        <div class="theme-section">
+            <div class="section-header bg-gradient-klook-features">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">🌟 Pourquoi choisir Bilan Express ?</h2>
+                <p style="font-size: 1.3rem; opacity: 0.95;">Une expérience de diagnostic médical moderne, rapide et fiable</p>
+            </div>
+            
+            <div class="section-content">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Diagnostic Intelligent</h3>
+                        <p>IA avancée pour analyser vos symptômes avec précision</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💊</div>
+                        <h3>Produits Recommandés</h3>
+                        <p>Sélection de produits AFRIQUADIS adaptés à vos besoins</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Résultats Rapides</h3>
+                        <p>Diagnostic en quelques minutes, résultats instantanés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section Statistiques avec Dégradé Klook -->
+        <div class="theme-section">
+            <div class="section-header bg-gradient-klook-stats">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">📊 Chiffres Clés</h2>
+                <p style="font-size: 1.3rem; opacity: 0.95;">L'expertise AFRIQUADIS en chiffres</p>
+            </div>
+            
+            <div class="section-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">10,000+</div>
+                        <div class="stat-label">Consultations réalisées</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">Satisfaction client</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Disponibilité</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Produits naturels</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section CTA Final avec Dégradé Klook -->
+        <div class="theme-section">
+            <div class="section-header bg-gradient-klook-cta">
+                <div class="cta-content">
+                    <h2 class="cta-title">Prêt à prendre votre santé en main ?</h2>
+                    <p class="cta-description">Rejoignez des milliers de personnes qui font confiance à AFRIQUADIS pour leur bien-être</p>
+                    
+                    <div class="button-group">
+                        <a href="#" class="btn btn-secondary">🚀 Commencer Maintenant</a>
+                        <a href="#" class="btn btn-primary">📞 Nous Contacter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h3>🎯 Résumé du Thème Klook Appliqué</h3>
+            <p><strong>✅ Palette de couleurs :</strong> Violet, bleu, turquoise, orange, rose (dégradés vifs)</p>
+            <p><strong>✅ Arrière-plans dynamiques :</strong> Dégradés fluides et éclatants inspirés de Klook</p>
+            <p><strong>✅ Boutons modernes :</strong> Styles arrondis avec dégradés et effets de hover</p>
+            <p><strong>✅ Typographie moderne :</strong> Fine, bien espacée, similaire à Klook</p>
+            <p><strong>✅ Cartes UI :</strong> Effets d'ombre légers, coins arrondis, fond blanc</p>
+            <p><strong>✅ Interactions fluides :</strong> Transitions douces et effets de hover</p>
+            <div class="status success">
+                🌟 Thème Klook appliqué avec succès !
+            </div>
+        </div>
+    </div>
+</body>
+</html>

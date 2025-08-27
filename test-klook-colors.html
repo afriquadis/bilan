@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelles Couleurs Klook AFRIQUADIS - Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .color-section {
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+        }
+        
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .color-card {
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .color-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .color-name {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .color-hex {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .usage-examples {
+            margin-top: 30px;
+        }
+        
+        .example-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #374151;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .example-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .example-item:hover {
+            border-color: #7c3aed;
+            transform: scale(1.02);
+        }
+        
+        .example-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .example-preview {
+            height: 40px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #4f46e5 0%, #a855f7 50%, #06b6d4 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .info-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .info-box p {
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .color-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Nouvelles Couleurs Klook AFRIQUADIS - Test</h1>
+        
+        <!-- Section Couleurs Primaires Klook -->
+        <div class="color-section">
+            <h2 class="section-title">🌟 Couleurs Primaires Klook</h2>
+            <p style="color: #6b7280; margin-bottom: 20px;">Ces couleurs sont utilisées pour créer les dégradés principaux de l'application</p>
+            
+            <div class="color-grid">
+                <div class="color-card" style="background: #4f46e5;">
+                    <div class="color-name">Klook From</div>
+                    <div class="color-hex">#4f46e5</div>
+                </div>
+                <div class="color-card" style="background: #a855f7;">
+                    <div class="color-name">Klook Via</div>
+                    <div class="color-hex">#a855f7</div>
+                </div>
+                <div class="color-card" style="background: #06b6d4;">
+                    <div class="color-name">Klook To</div>
+                    <div class="color-hex">#06b6d4</div>
+                </div>
+            </div>
+            
+            <div class="usage-examples">
+                <h3 class="example-title">Utilisation dans Tailwind :</h3>
+                <div class="code-block">
+                    // Dégradé principal
+                    bg-gradient-to-r from-klook-from via-klook-via to-klook-to
+                    
+                    // Utilisation individuelle
+                    bg-klook-from
+                    text-klook-via
+                    border-klook-to
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section Couleurs d'Accent Klook -->
+        <div class="color-section">
+            <h2 class="section-title">🎯 Couleurs d'Accent Klook</h2>
+            <p style="color: #6b7280; margin-bottom: 20px;">Ces couleurs sont utilisées pour les éléments secondaires et les accents</p>
+            
+            <div class="color-grid">
+                <div class="color-card" style="background: #f59e0b;">
+                    <div class="color-name">Klook Accent Yellow</div>
+                    <div class="color-hex">#f59e0b</div>
+                </div>
+                <div class="color-card" style="background: #ec4899;">
+                    <div class="color-name">Klook Accent Pink</div>
+                    <div class="color-hex">#ec4899</div>
+                </div>
+                <div class="color-card" style="background: #7c3aed;">
+                    <div class="color-name">Klook Accent Violet</div>
+                    <div class="color-hex">#7c3aed</div>
+                </div>
+                <div class="color-card" style="background: #22d3ee;">
+                    <div class="color-name">Klook Accent Cyan</div>
+                    <div class="color-hex">#22d3ee</div>
+                </div>
+            </div>
+            
+            <div class="usage-examples">
+                <h3 class="example-title">Utilisation dans Tailwind :</h3>
+                <div class="code-block">
+                    // Couleurs d'accent
+                    bg-klookAccent-yellow
+                    text-klookAccent-pink
+                    border-klookAccent-violet
+                    bg-klookAccent-cyan
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section Exemples d'Utilisation -->
+        <div class="color-section">
+            <h2 class="section-title">💡 Exemples d'Utilisation</h2>
+            <p style="color: #6b7280; margin-bottom: 20px;">Découvrez comment ces couleurs s'intègrent dans votre design</p>
+            
+            <div class="example-grid">
+                <div class="example-item">
+                    <div class="example-label">Bouton Principal</div>
+                    <div class="example-preview" style="background: linear-gradient(135deg, #4f46e5 0%, #a855f7 50%, #06b6d4 100%);"></div>
+                    <div style="font-size: 0.8rem; color: #6b7280;">from-klook-from via-klook-via to-klook-to</div>
+                </div>
+                
+                <div class="example-item">
+                    <div class="example-label">Bouton Accent</div>
+                    <div class="example-preview" style="background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #7c3aed 100%);"></div>
+                    <div style="font-size: 0.8rem; color: #6b7280;">from-klookAccent-yellow via-klookAccent-pink to-klookAccent-violet</div>
+                </div>
+                
+                <div class="example-item">
+                    <div class="example-label">Icône Violette</div>
+                    <div class="example-preview" style="background: #7c3aed;"></div>
+                    <div style="font-size: 0.8rem; color: #6b7280;">bg-klookAccent-violet</div>
+                </div>
+                
+                <div class="example-item">
+                    <div class="example-label">Texte Cyan</div>
+                    <div class="example-preview" style="background: #22d3ee;"></div>
+                    <div style="font-size: 0.8rem; color: #6b7280;">text-klookAccent-cyan</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section Code d'Intégration -->
+        <div class="color-section">
+            <h2 class="section-title">🔧 Code d'Intégration</h2>
+            <p style="color: #6b7280; margin-bottom: 20px;">Comment utiliser ces couleurs dans vos composants React</p>
+            
+            <div class="code-block">
+                // Dans vos composants React
+                &lt;Button 
+                  className="bg-gradient-to-r from-klook-from via-klook-via to-klook-to"
+                &gt;
+                  Mon Bouton Klook
+                &lt;/Button&gt;
+                
+                // Icône avec couleur d'accent
+                &lt;div className="w-12 h-12 bg-klookAccent-violet rounded-full"&gt;
+                  🎯
+                &lt;/div&gt;
+                
+                // Texte avec couleur d'accent
+                &lt;h3 className="text-klookAccent-cyan font-bold"&gt;
+                  Titre Accent
+                &lt;/h3&gt;
+                
+                // Bordure avec couleur primaire
+                &lt;div className="border-2 border-klook-from rounded-lg"&gt;
+                  Contenu avec bordure
+                &lt;/div&gt;
+            </div>
+        </div>
+        
+        <!-- Section Info Box -->
+        <div class="info-box">
+            <h3>🎯 Avantages des Nouvelles Couleurs Klook</h3>
+            <p>
+                ✅ <strong>Cohérence visuelle :</strong> Palette harmonieuse inspirée de Klook<br>
+                ✅ <strong>Flexibilité :</strong> Utilisation individuelle ou en dégradés<br>
+                ✅ <strong>Maintenabilité :</strong> Couleurs centralisées et nommées<br>
+                ✅ <strong>Performance :</strong> Intégration native Tailwind CSS<br>
+                ✅ <strong>Accessibilité :</strong> Contraste optimal et lisibilité
+            </p>
+        </div>
+        
+        <!-- Section Résumé -->
+        <div class="color-section">
+            <h2 class="section-title">📋 Résumé des Nouvelles Couleurs</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div>
+                    <h4 style="color: #1e3a8a; margin-bottom: 10px;">🎨 Couleurs Primaires</h4>
+                    <ul style="color: #6b7280; line-height: 1.6; padding-left: 20px;">
+                        <li><code>klook.from</code> - #4f46e5 (Bleu indigo)</li>
+                        <li><code>klook.via</code> - #a855f7 (Violet)</li>
+                        <li><code>klook.to</code> - #06b6d4 (Cyan)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #1e3a8a; margin-bottom: 10px;">🌟 Couleurs d'Accent</h4>
+                    <ul style="color: #6b7280; line-height: 1.6; padding-left: 20px;">
+                        <li><code>klookAccent.yellow</code> - #f59e0b (Orange)</li>
+                        <li><code>klookAccent.pink</code> - #ec4899 (Rose)</li>
+                        <li><code>klookAccent.violet</code> - #7c3aed (Violet)</li>
+                        <li><code>klookAccent.cyan</code> - #22d3ee (Cyan clair)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

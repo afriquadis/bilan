@@ -196,7 +196,7 @@ export default function SymptomForm() {
   });
 
   if (isAnalyzing) {
-  return (
+    return (
       <div className="min-h-screen bg-gradient-to-br from-afriquadis-50 via-orange-50 to-darkBlue-50 flex items-center justify-center relative overflow-hidden">
         <div className="absolute top-20 left-10 w-32 h-32 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
         <div className="absolute bottom-20 right-10 w-24 h-24 bg-darkBlue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float anim-delay-2000"></div>
@@ -204,13 +204,13 @@ export default function SymptomForm() {
         <div className="text-center bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-2xl max-w-md mx-auto border border-white/20 relative z-10">
           <div className="w-16 h-16 bg-gradient-to-br from-afriquadis-500 via-orange-500 to-darkBlue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
             <div className="w-8 h-8 border-4 border-white/80 border-t-transparent rounded-full animate-spin"></div>
-                </div>
+          </div>
           <h2 className="text-2xl font-bold text-darkBlue-800 mb-2">Analyse en cours</h2>
           <p className="text-gray-600 mb-4">Notre IA analyse vos symptômes...</p>
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div className="bg-gradient-to-r from-afriquadis-500 via-orange-500 to-darkBlue-600 h-2 rounded-full animate-pulse"></div>
           </div>
-                          </div>
+        </div>
       </div>
     );
   }
@@ -228,13 +228,13 @@ export default function SymptomForm() {
               {step === 1 ? 'Sélectionnez vos symptômes' : 'Évaluez l\'intensité'}
             </h1>
             <span className="text-xs font-semibold px-3 py-1 rounded-full bg-gradient-to-r from-afriquadis-100 to-orange-100 text-darkBlue-700 border border-white/40 shadow-sm">Étape {step}/2</span>
-                      </div>
+          </div>
           <div className="w-full bg-white/60 backdrop-blur-sm rounded-full h-2 border border-white/40">
             <div 
               className="bg-gradient-to-r from-afriquadis-500 via-orange-500 to-darkBlue-600 h-2 rounded-full transition-all duration-300"
               style={{ width: `${(step / 2) * 100}%` }}
             />
-                </div>
+          </div>
         </motion.div>
 
         <motion.div variants={containerVariants} initial="hidden" animate="show" className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-2xl border border-white/20">
@@ -275,8 +275,8 @@ export default function SymptomForm() {
               {filteredSymptoms.map((symptom) => (
                   <motion.div
                     variants={itemVariants}
-                  key={symptom.id}
-                  onClick={() => handleSymptomToggle(symptom.id)}
+                    key={symptom.id}
+                    onClick={() => handleSymptomToggle(symptom.id)}
                     whileTap={{ scale: 0.98 }}
                     className={`p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 flex items-center justify-between ${
                       selectedSymptoms.has(symptom.id) 
@@ -288,23 +288,23 @@ export default function SymptomForm() {
                       <span className="font-medium text-darkBlue-800">{symptom.name}</span>
                       <span className="ml-2 text-xs text-neutral-500">({symptom.category})</span>
                     </div>
-                    {selectedSymptoms.has(symptom.id) && (
-                      <svg className="w-5 h-5 text-afriquadis-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
+                      {selectedSymptoms.has(symptom.id) && (
+                        <svg className="w-5 h-5 text-afriquadis-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                      )}
                   </motion.div>
                 ))}
               </motion.div>
 
               <AnimatePresence>
-                {selectedSymptoms.size > 0 && (
+              {selectedSymptoms.size > 0 && (
                   <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="mt-6 p-4 bg-gradient-to-r from-afriquadis-50 to-orange-50 rounded-xl border border-afriquadis-100">
-                    <p className="text-afriquadis-800 font-medium">
-                      {selectedSymptoms.size} symptôme(s) sélectionné(s)
-                    </p>
+                  <p className="text-afriquadis-800 font-medium">
+                    {selectedSymptoms.size} symptôme(s) sélectionné(s)
+                  </p>
                   </motion.div>
-                )}
+              )}
               </AnimatePresence>
             </>
           )}
@@ -338,10 +338,10 @@ export default function SymptomForm() {
                             <div className="text-center">
                               <div className="text-2xl mb-1">{level.emoji}</div>
                               <div className="font-medium text-sm text-darkBlue-700">{level.label}</div>
-                  </div>
+                            </div>
                           </motion.button>
-        ))}
-      </div>
+                        ))}
+                      </div>
                     </motion.div>
                   );
                 })}
@@ -356,10 +356,10 @@ export default function SymptomForm() {
               whileTap={{ scale: 0.98 }}
               className="flex items-center space-x-2 px-6 py-3 text-darkBlue-700 hover:text-darkBlue-900 transition-colors"
             >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                <span>Précédent</span>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              <span>Précédent</span>
             </motion.button>
 
             <motion.button 
@@ -373,9 +373,9 @@ export default function SymptomForm() {
               }`}
             >
               <span>{step === 2 ? 'Analyser' : 'Suivant'}</span>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
             </motion.button>
           </div>
         </motion.div>

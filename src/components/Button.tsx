@@ -32,13 +32,13 @@ export default function Button({
   const baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden transform-gpu';
   
   const variantClasses = {
-    primary: 'bg-gradient-to-r from-afriquadis-600 via-orange-500 to-darkBlue-600 text-white hover:from-afriquadis-700 hover:via-orange-600 hover:to-darkBlue-700 focus:ring-afriquadis-500 shadow-medium hover:shadow-glow-blue',
-    secondary: 'bg-white/80 backdrop-blur-sm text-neutral-700 border border-neutral-200 hover:border-afriquadis-400 hover:text-afriquadis-700 hover:shadow-soft focus:ring-afriquadis-500',
-    accent: 'bg-gradient-to-r from-orange-500 to-orange-600 text-white hover:from-orange-600 hover:to-orange-700 focus:ring-orange-500 shadow-medium hover:shadow-glow-orange',
-    ghost: 'text-neutral-600 hover:text-afriquadis-600 hover:bg-neutral-50 focus:ring-afriquadis-500',
-    outline: 'border-2 border-afriquadis-500 text-afriquadis-600 hover:bg-afriquadis-50 hover:border-afriquadis-600 focus:ring-afriquadis-500',
-    danger: 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-600 hover:to-red-700 focus:ring-red-500 shadow-medium',
-    success: 'bg-gradient-to-r from-afriquadis-500 to-afriquadis-600 text-white hover:from-afriquadis-600 hover:to-afriquadis-700 focus:ring-afriquadis-500 shadow-medium'
+    primary: 'bg-gradient-to-r from-[#4f46e5] via-[#a855f7] to-[#06b6d4] text-white hover:from-[#4338ca] hover:via-[#9333ea] hover:to-[#0891b2] focus:ring-[#7c3aed] shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 rounded-full',
+    secondary: 'bg-white/90 backdrop-blur-md text-gray-800 border border-gray-200 hover:border-[#7c3aed] hover:text-[#7c3aed] hover:shadow-lg focus:ring-[#7c3aed] transform hover:scale-105 transition-all duration-300 rounded-full',
+    accent: 'bg-gradient-to-r from-[#f59e0b] via-[#ec4899] to-[#7c3aed] text-white hover:from-[#d97706] hover:via-[#db2777] hover:to-[#6d28d9] focus:ring-[#f59e0b] shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 rounded-full',
+    ghost: 'text-gray-600 hover:text-[#7c3aed] hover:bg-[#7c3aed]/10 focus:ring-[#7c3aed] transform hover:scale-105 transition-all duration-300 rounded-full',
+    outline: 'border-2 border-[#7c3aed] text-[#7c3aed] hover:bg-[#7c3aed]/10 hover:border-[#6d28d9] focus:ring-[#7c3aed] transform hover:scale-105 transition-all duration-300 rounded-full',
+    danger: 'bg-gradient-to-r from-[#ec4899] to-[#dc2626] text-white hover:from-[#db2777] hover:to-[#b91c1c] focus:ring-[#ec4899] shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 rounded-full',
+    success: 'bg-gradient-to-r from-[#22d3ee] via-[#06b6d4] to-[#0891b2] text-white hover:from-[#06b6d4] hover:via-[#0891b2] hover:to-[#0e7490] focus:ring-[#22d3ee] shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 rounded-full'
   };
 
   const sizeClasses = {

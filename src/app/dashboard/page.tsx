@@ -1,192 +1,332 @@
 'use client';
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import DiagnosticHistory from '@/components/DiagnosticHistory';
-import SymptomTracker from '@/components/SymptomTracker';
-import HealthTips from '@/components/HealthTips';
-import Card from '@/components/Card';
-import Button from '@/components/Button';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-
-type TabType = 'overview' | 'history' | 'tracker' | 'tips';
+import { 
+  MagnifyingGlassIcon, 
+  ChatBubbleLeftRightIcon,
+  ShoppingCartIcon,
+  PhoneIcon,
+  UserIcon,
+  ArrowRightIcon,
+  StarIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  CogIcon,
+  ClockIcon,
+  CheckCircleIcon,
+  HeartIcon,
+  PlayIcon
+} from '@heroicons/react/24/outline';
 
 export default function DashboardPage() {
-  const [activeTab, setActiveTab] = useState<TabType>('overview');
+  const router = useRouter();
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [currentMessage, setCurrentMessage] = useState(0);
 
-  const tabs = [
-    { id: 'overview' as TabType, name: 'Vue d\'ensemble', icon: '📊' },
-    { id: 'history' as TabType, name: 'Historique', icon: '📋' },
-    { id: 'tracker' as TabType, name: 'Suivi', icon: '📈' },
-    { id: 'tips' as TabType, name: 'Conseils', icon: '💡' }
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  // Carousel automatique des messages
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentMessage((prev) => (prev + 1) % 5);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const checkAuth = async () => {
+    try {
+      const response = await fetch('/api/auth/me');
+      const data = await response.json();
+      
+      if (!response.ok || !data.user) {
+        router.push('/');
+        return;
+      }
+      
+      setUser(data.user);
+    } catch (error) {
+      console.error('Erreur de vérification auth:', error);
+      router.push('/');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const quickAccessServices = [
+    {
+      id: 'diagnostic',
+      name: 'Diagnostic IA',
+      icon: MagnifyingGlassIcon,
+      color: 'bg-gradient-to-r from-orange-500 to-blue-500',
+      href: '/diagnostic',
+      description: 'Analysez vos symptômes'
+    },
+    {
+      id: 'consultation',
+      name: 'Dr. AfriHealth',
+      icon: ChatBubbleLeftRightIcon,
+      color: 'bg-gradient-to-r from-orange-500 to-blue-500',
+      href: '/consultation',
+      description: 'Consultation virtuelle'
+    },
+    {
+      id: 'products',
+      name: 'Produits',
+      icon: ShoppingCartIcon,
+      color: 'bg-gradient-to-r from-orange-500 to-blue-500',
+      href: '/cart',
+      description: 'Produits AFRIQUADIS'
+    },
+    {
+      id: 'expert',
+      name: 'Expert',
+      icon: PhoneIcon,
+      color: 'bg-gradient-to-r from-orange-500 to-blue-500',
+      href: '/contact',
+      description: 'Parler à un expert'
+    },
+    {
+      id: 'account',
+      name: 'Mon Compte',
+      icon: UserIcon,
+      color: 'bg-gradient-to-r from-orange-500 to-blue-500',
+      href: '/account',
+      description: 'Gérer mon profil'
+    }
   ];
 
-  const OverviewTab = () => (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card padding="lg" className="bg-gradient-to-br from-afriquadis-50 to-afriquadis-100 border-2 border-afriquadis-200">
-          <div className="text-center">
-            <div className="text-3xl mb-2">🩺</div>
-            <h3 className="font-semibold text-darkBlue-800 mb-1">Diagnostics</h3>
-            <p className="text-2xl font-bold text-afriquadis-600">12</p>
-            <p className="text-sm text-gray-600">Cette année</p>
-          </div>
-        </Card>
+  const features = [
+    {
+      icon: CogIcon,
+      title: 'IA Avancée',
+      subtitle: '4 pathologies',
+      color: 'from-orange-500 to-blue-500',
+      bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
+    },
+    {
+      icon: CheckCircleIcon,
+      title: 'Certifié Pro',
+      subtitle: 'Rapport médical',
+      color: 'from-orange-500 to-blue-500',
+      bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
+    },
+    {
+      icon: ClockIcon,
+      title: 'Rapide',
+      subtitle: '5 minutes',
+      color: 'from-orange-500 to-blue-500',
+      bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
+    },
+    {
+      icon: ShieldCheckIcon,
+      title: 'Sécurisé',
+      subtitle: 'Confidentiel',
+      color: 'from-orange-500 to-blue-500',
+      bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
+    }
+  ];
 
-        <Card padding="lg" className="bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-200">
-          <div className="text-center">
-            <div className="text-3xl mb-2">📊</div>
-            <h3 className="font-semibold text-darkBlue-800 mb-1">Symptômes</h3>
-            <p className="text-2xl font-bold text-orange-600">5</p>
-            <p className="text-sm text-gray-600">En suivi</p>
-          </div>
-        </Card>
+  const benefits = [
+    {
+      icon: SparklesIcon,
+      text: 'Diagnostic IA avec score de confiance',
+      color: 'text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600',
+      gradient: 'from-orange-500 to-blue-500'
+    },
+    {
+      icon: StarIcon,
+      text: 'Produits notés par les clients',
+      color: 'text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600',
+      gradient: 'from-orange-500 to-blue-500'
+    },
+    {
+      icon: ShoppingCartIcon,
+      text: 'Solutions naturelles personnalisées',
+      color: 'text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600',
+      gradient: 'from-orange-500 to-blue-500'
+    }
+  ];
 
-        <Card padding="lg" className="bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200">
-          <div className="text-center">
-            <div className="text-3xl mb-2">💡</div>
-            <h3 className="font-semibold text-darkBlue-800 mb-1">Conseils</h3>
-            <p className="text-2xl font-bold text-green-600">85%</p>
-            <p className="text-sm text-gray-600">Complétés</p>
-          </div>
-        </Card>
+  const stats = [
+    { number: '10K+', label: 'Utilisateurs', icon: HeartIcon, color: 'text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600' },
+    { number: '95%', label: 'Précision IA', icon: CogIcon, color: 'text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600' },
+    { number: '24/7', label: 'Support', icon: ClockIcon, color: 'text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600' }
+  ];
 
-        <Card padding="lg" className="bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200">
-          <div className="text-center">
-            <div className="text-3xl mb-2">🎯</div>
-            <h3 className="font-semibold text-darkBlue-800 mb-1">Objectifs</h3>
-            <p className="text-2xl font-bold text-blue-600">3/5</p>
-            <p className="text-sm text-gray-600">Atteints</p>
-          </div>
-        </Card>
-      </div>
+  const messages = [
+    "Bienvenue sur AFRIQUADIS ! 🎉",
+    "Votre santé, notre priorité 💚",
+    "Diagnostic IA en 5 minutes ⚡",
+    "Produits naturels certifiés 🌿",
+    "Support 24/7 disponible 🕐"
+  ];
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card padding="lg">
-          <h3 className="font-semibold text-darkBlue-800 mb-4 flex items-center gap-2">
-            📈 Évolution Récente
-          </h3>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
-              <div>
-                <p className="font-medium text-green-800">Maux de tête</p>
-                <p className="text-sm text-green-600">Amélioration continue</p>
-              </div>
-              <div className="text-2xl">📈</div>
-            </div>
-            <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
-              <div>
-                <p className="font-medium text-yellow-800">Fatigue</p>
-                <p className="text-sm text-yellow-600">Stable</p>
-              </div>
-              <div className="text-2xl">➡️</div>
-            </div>
-            <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
-              <div>
-                <p className="font-medium text-blue-800">Sommeil</p>
-                <p className="text-sm text-blue-600">En amélioration</p>
-              </div>
-              <div className="text-2xl">📈</div>
-            </div>
-          </div>
-        </Card>
-
-        <Card padding="lg">
-          <h3 className="font-semibold text-darkBlue-800 mb-4 flex items-center gap-2">
-            🎯 Actions Recommandées
-          </h3>
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 p-3 bg-afriquadis-50 rounded-lg">
-              <span className="text-xl">💧</span>
-              <div className="flex-1">
-                <p className="font-medium text-darkBlue-800">Hydratation</p>
-                <p className="text-sm text-gray-600">Boire 2L d\'eau aujourd\'hui</p>
-              </div>
-              <Button size="sm" variant="primary">Fait</Button>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
-              <span className="text-xl">🚶‍♂️</span>
-              <div className="flex-1">
-                <p className="font-medium text-darkBlue-800">Exercice</p>
-                <p className="text-sm text-gray-600">Marche de 30 minutes</p>
-              </div>
-              <Button size="sm" variant="secondary">À faire</Button>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-              <span className="text-xl">🌿</span>
-              <div className="flex-1">
-                <p className="font-medium text-darkBlue-800">Tisane AFRIQUADIS</p>
-                <p className="text-sm text-gray-600">Tisane relaxante ce soir</p>
-              </div>
-              <Button size="sm" variant="secondary">Planifier</Button>
-            </div>
-          </div>
-        </Card>
-      </div>
-
-      <Card padding="lg" className="bg-gradient-to-r from-darkBlue-50 to-afriquadis-50 border-2 border-darkBlue-200">
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100 flex items-center justify-center">
         <div className="text-center">
-          <h3 className="text-xl font-bold text-darkBlue-800 mb-2">
-            🚀 Prêt pour un nouveau diagnostic ?
-          </h3>
-          <p className="text-gray-600 mb-4">
-            Analysez vos symptômes actuels avec notre IA avancée
-          </p>
-          <Link href="/diagnostic">
-            <Button variant="primary" size="lg">
-              Commencer un Diagnostic
-            </Button>
-          </Link>
+          <div className="w-16 h-16 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Chargement...</p>
         </div>
-      </Card>
-    </div>
-  );
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-darkBlue-800 mb-2">
-          🏥 Tableau de Bord Santé AFRIQUADIS
-        </h1>
-        <p className="text-gray-600">
-          Suivez votre santé et gérez vos diagnostics en un seul endroit
-        </p>
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100">
+      {/* Header */}
+      <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-4">
+            <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+              AFRIQUADIS
+            </h1>
+            <div className="flex items-center space-x-4">
+              <Link href="/account" className="text-gray-600 hover:text-orange-600 transition-colors">
+                <UserIcon className="w-6 h-6" />
+              </Link>
+          </div>
+          </div>
+      </div>
+      </header>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        {/* Message de bienvenue */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600 mb-4">
+            Bienvenue {user.name ? user.name.split(' ')[0] : 'sur AFRIQUADIS'}
+          </h1>
+          <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 max-w-2xl mx-auto">
+            <div className="flex items-center justify-center space-x-3">
+              <SparklesIcon className="w-6 h-6 text-orange-500" />
+              <p className="text-lg text-gray-700 font-medium">
+                {messages[currentMessage]}
+              </p>
+            </div>
+            {/* Indicateurs de progression */}
+            <div className="flex justify-center space-x-2 mt-4">
+              {messages.map((_, index) => (
+                <button
+                  key={index}
+                  aria-label={`Aller au message ${index + 1}`}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    index === currentMessage ? 'bg-orange-500 scale-125' : 'bg-gray-300'
+                  }`}
+                  onClick={() => setCurrentMessage(index)}
+                />
+              ))}
+              </div>
+            </div>
+              </div>
+
+        {/* Accès rapide aux services */}
+        <div className="mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Accès Rapide</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {quickAccessServices.map((service) => (
+              <Link
+                key={service.id}
+                href={service.href}
+                className="group bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 hover:shadow-xl transition-all duration-300 hover:scale-105"
+              >
+                <div className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                  <service.icon className="w-8 h-8 text-white" />
+            </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{service.name}</h3>
+                <p className="text-gray-600 mb-4">{service.description}</p>
+                <div className="flex items-center text-orange-600 group-hover:text-orange-700 transition-colors">
+                  <span className="font-medium">Accéder</span>
+                  <ArrowRightIcon className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+              </div>
+              </Link>
+            ))}
+            </div>
+          </div>
+
+        {/* Fonctionnalités principales */}
+        <div className="mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Nos Fonctionnalités</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 text-center hover:shadow-xl transition-all duration-300 hover:scale-105"
+              >
+                <div className={`w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
+                  <feature.icon className="w-8 h-8 text-white" />
+              </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{feature.title}</h3>
+                <p className="text-gray-600">{feature.subtitle}</p>
+            </div>
+            ))}
+              </div>
+            </div>
+
+        {/* Avantages */}
+        <div className="mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Pourquoi AFRIQUADIS ?</h2>
+          <div className="space-y-4">
+            {benefits.map((benefit, index) => (
+              <div
+                key={index}
+                className="flex items-center space-x-4 bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 hover:shadow-xl transition-all duration-300 hover:scale-105"
+              >
+                <div className={`w-14 h-14 bg-gradient-to-r ${benefit.gradient} rounded-2xl flex items-center justify-center shadow-lg`}>
+                  <benefit.icon className="w-7 h-7 text-white" />
+              </div>
+                <div className="text-left flex-1">
+                  <h3 className={`font-bold text-lg ${benefit.color}`}>{benefit.text}</h3>
+            </div>
+          </div>
+            ))}
+          </div>
       </div>
 
-      {/* Navigation par onglets */}
-      <div className="mb-8">
-        <div className="border-b border-gray-200">
-          <nav className="flex space-x-8">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                  activeTab === tab.id
-                    ? 'border-afriquadis-500 text-afriquadis-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
+        {/* Statistiques */}
+        <div className="mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Nos Chiffres Clés</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 text-center hover:shadow-xl transition-all duration-300 hover:scale-105"
               >
-                <span className="text-lg">{tab.icon}</span>
-                {tab.name}
-              </button>
+                <div className={`text-4xl font-bold ${stat.color} mb-2 flex justify-center items-center`}>
+                  <stat.icon className="w-8 h-8 mr-2" />
+                  {stat.number}
+        </div>
+                <div className="text-gray-600 font-medium">{stat.label}</div>
+      </div>
             ))}
-          </nav>
         </div>
       </div>
 
-      {/* Contenu des onglets */}
-      <motion.div
-        key={activeTab}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        {activeTab === 'overview' && <OverviewTab />}
-        {activeTab === 'history' && <DiagnosticHistory />}
-        {activeTab === 'tracker' && <SymptomTracker />}
-        {activeTab === 'tips' && <HealthTips />}
-      </motion.div>
+        {/* Call to action */}
+        <div className="text-center">
+          <div className="bg-gradient-to-r from-orange-500 to-blue-500 rounded-3xl p-8 shadow-2xl">
+            <h2 className="text-3xl font-bold text-white mb-4">Prêt à commencer ?</h2>
+            <p className="text-white/90 mb-6 text-lg">Lancez votre premier diagnostic IA dès maintenant</p>
+            <Link
+              href="/diagnostic"
+              className="inline-flex items-center space-x-2 bg-white text-orange-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 transition-all duration-200 transform hover:scale-105 shadow-lg"
+            >
+              <PlayIcon className="w-5 h-5" />
+              <span>Commencer le diagnostic</span>
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

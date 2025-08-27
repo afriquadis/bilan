@@ -1,95 +1,59 @@
 "use client";
 
-import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { 
   HomeIcon, 
-  ShoppingCartIcon, 
-  UserIcon,
-  ClipboardDocumentListIcon
+  MagnifyingGlassIcon, 
+  ChatBubbleLeftRightIcon,
+  ShoppingCartIcon,
+  UserIcon
 } from '@heroicons/react/24/outline';
-import { 
-  HomeIcon as HomeIconSolid, 
-  ShoppingCartIcon as ShoppingCartIconSolid, 
-  UserIcon as UserIconSolid,
-  ClipboardDocumentListIcon as ClipboardDocumentListIconSolid
-} from '@heroicons/react/24/solid';
-
-interface NavItem {
-  href: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-  iconSolid: React.ComponentType<{ className?: string }>;
-}
-
-const navItems: NavItem[] = [
-  {
-    href: '/',
-    label: 'Accueil',
-    icon: HomeIcon,
-    iconSolid: HomeIconSolid,
-  },
-  {
-    href: '/diagnostic',
-    label: 'Diagnostic',
-    icon: ClipboardDocumentListIcon,
-    iconSolid: ClipboardDocumentListIconSolid,
-  },
-  {
-    href: '/shop',
-    label: 'Panier',
-    icon: ShoppingCartIcon,
-    iconSolid: ShoppingCartIconSolid,
-  },
-  {
-    href: '/account',
-    label: 'Compte',
-    icon: UserIcon,
-    iconSolid: UserIconSolid,
-  },
-];
 
 const BottomNavigation = () => {
   const pathname = usePathname();
 
-  const isActive = (href: string) => {
-    if (href === '/') {
-      return pathname === '/';
-    }
-    return pathname.startsWith(href);
-  };
+  const navigation = [
+    { name: 'Accueil', href: '/', icon: HomeIcon },
+    { name: 'Diagnostic', href: '/diagnostic', icon: MagnifyingGlassIcon },
+    { name: 'Consultation', href: '/consultation', icon: ChatBubbleLeftRightIcon },
+    { name: 'Produits', href: '/cart', icon: ShoppingCartIcon },
+    { name: 'Compte', href: '/account', icon: UserIcon },
+  ];
 
   return (
-    <nav className="fixed bottom-4 left-0 right-0 z-40">
-      <div className="mx-auto max-w-md px-4">
-        <div className="rounded-2xl bg-white/90 backdrop-blur-md shadow-2xl border border-white/30">
-          <div className="flex items-center justify-around h-16">
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-              const IconComponent = active ? item.iconSolid : item.icon;
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-violet-200 shadow-xl">
+      <div className="flex justify-around items-center h-16">
+        {navigation.map((item) => {
+          const isActive = pathname === item.href;
+          const Icon = item.icon;
+          
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={`flex flex-col items-center justify-center flex-1 py-2 transition-all duration-300 ${
+                isActive
+                  ? 'text-[#7c3aed]'
+                  : 'text-gray-500 hover:text-[#7c3aed]'
+              }`}
+            >
+              <Icon className={`w-6 h-6 mb-1 transition-all duration-300 ${
+                isActive ? 'scale-110' : 'scale-100'
+              }`} />
+              <span className={`text-xs font-medium transition-all duration-300 ${
+                isActive ? 'font-semibold' : 'font-normal'
+              }`}>
+                {item.name}
+              </span>
               
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative flex flex-col items-center justify-center py-2 px-3 min-w-0 transition-all ${
-                    active
-                      ? 'text-afriquadis-600'
-                      : 'text-neutral-500 hover:text-neutral-700'
-                  }`}
-                >
-                  {active && (
-                    <span className="absolute -top-2 h-1 w-8 rounded-full bg-gradient-to-r from-afriquadis-500 via-orange-500 to-darkBlue-600"></span>
-                  )}
-                  <IconComponent className="w-6 h-6 mb-1" />
-                  <span className={`text-xs font-medium ${active ? 'text-afriquadis-600' : 'text-neutral-500'}`}>
-                    {item.label}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+              {/* Indicateur actif */}
+              {isActive && (
+                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-[#7c3aed] rounded-t-full"></div>
+              )}
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );

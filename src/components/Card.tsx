@@ -28,11 +28,11 @@ export default function Card({
   const baseClasses = 'transition-all duration-300 relative transform-gpu';
   
   const variantClasses = {
-    default: 'bg-white/80 backdrop-blur-sm border border-neutral-200 shadow-soft',
-    glass: 'bg-white/10 backdrop-blur-md border border-white/20 shadow-glass',
-    elevated: 'bg-white shadow-medium hover:shadow-large',
-    outlined: 'bg-transparent border-2 border-neutral-300 hover:border-primary-400',
-    gradient: 'bg-gradient-to-br from-white to-neutral-50 border border-neutral-200 shadow-soft'
+    default: 'bg-white/90 backdrop-blur-md border border-[#7c3aed]/20 shadow-lg hover:shadow-xl',
+    glass: 'bg-white/20 backdrop-blur-xl border border-white/30 shadow-2xl',
+    elevated: 'bg-white shadow-xl hover:shadow-2xl',
+    outlined: 'bg-transparent border-2 border-[#7c3aed] hover:border-[#6d28d9]',
+    gradient: 'bg-gradient-to-br from-white to-[#7c3aed]/10 border border-[#7c3aed]/30 shadow-lg hover:shadow-xl'
   };
 
   const paddingClasses = {
@@ -52,7 +52,7 @@ export default function Card({
     '3xl': 'rounded-6xl'
   };
 
-  const hoverClasses = hover ? 'hover:scale-[1.02] hover:shadow-medium' : '';
+  const hoverClasses = hover ? 'hover:scale-[1.02] hover:shadow-xl hover:shadow-[#7c3aed]/20' : '';
   const clickableClasses = clickable ? 'cursor-pointer' : '';
 
   return (
@@ -66,7 +66,7 @@ export default function Card({
       
       {/* Glow effect for interactive cards */}
       {clickable && (
-        <div className={`absolute inset-0 bg-gradient-to-r from-primary-500/20 to-secondary-500/20 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none blur-xl ${roundedClasses[rounded]}`}></div>
+        <div className={`absolute inset-0 bg-gradient-to-r from-[#7c3aed]/20 to-[#22d3ee]/20 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none blur-xl ${roundedClasses[rounded]}`}></div>
       )}
       
       {/* Content */}
@@ -137,12 +137,12 @@ export function FeatureCard({
       {...props}
     >
       {icon && (
-        <div className="mb-4 p-3 rounded-xl bg-gradient-to-br from-afriquadis-500 via-orange-500 to-darkBlue-600 text-white w-fit group-hover:scale-110 transition-transform duration-300 shadow-lg">
+        <div className="mb-4 p-3 rounded-xl bg-gradient-to-br from-primary-500 via-secondary-500 to-accent-600 text-white w-fit group-hover:scale-110 transition-transform duration-300 shadow-lg">
           {icon}
         </div>
       )}
       {title && (
-        <h3 className="text-xl font-bold text-darkBlue-800 mb-2 group-hover:text-afriquadis-600 transition-colors">
+        <h3 className="text-xl font-bold text-secondary-800 mb-2 group-hover:text-primary-600 transition-colors">
           {title}
         </h3>
       )}
@@ -183,12 +183,12 @@ export function StatCard({
       {...props}
     >
       {value && (
-        <div className="text-3xl font-bold text-darkBlue-800 mb-1">
+        <div className="text-3xl font-bold text-secondary-800 mb-1">
           {value}
         </div>
       )}
       {label && (
-        <div className="text-sm text-orange-600 mb-2 font-semibold">
+        <div className="text-sm text-primary-600 mb-2 font-semibold">
           {label}
         </div>
       )}

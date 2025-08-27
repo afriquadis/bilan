@@ -67,17 +67,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={`${inter.className} bg-gradient-to-br from-neutral-50 to-neutral-100 min-h-screen font-sans antialiased`}>
         <Providers>
           <div className="flex flex-col min-h-screen">
-            <Header />
+            {/* Header conditionnel - pas affiché sur la page d'inscription */}
+            <div className="hidden md:block">
+              <Header />
+            </div>
 
             {/* Main Content Area */}
             <main className="flex-1 pb-20 md:pb-6">
-              <div className="container mx-auto px-4 py-6 max-w-7xl">
-                {children}
-              </div>
+              {children}
             </main>
 
-            {/* Mobile Bottom Navigation */}
-            <div className="md:hidden">
+            {/* Mobile Bottom Navigation - pas affiché sur la page d'inscription */}
+            <div className="hidden md:hidden">
               <BottomNavigation />
             </div>
 

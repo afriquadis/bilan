@@ -1,44 +1,64 @@
-import Image from 'next/image';
+'use client';
+
 import { useState } from 'react';
 
 interface LogoProps {
-  size?: number;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  animated?: boolean;
   className?: string;
-  ring?: boolean;
-  src?: string; // chemin personnalisé du logo
 }
 
-export default function Logo({ size = 40, className = '', ring = true, src = '/afriquadis-logo.png' }: LogoProps) {
-  const [imageSrc, setImageSrc] = useState<string>(src);
+export default function Logo({ 
+  size = 'md', 
+  animated = true, 
+  className = '' 
+}: LogoProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const sizeClasses = {
+    sm: 'w-12 h-12',
+    md: 'w-16 h-16',
+    lg: 'w-20 h-20',
+    xl: 'w-24 h-24'
+  };
+
+  const textSizes = {
+    sm: 'text-lg',
+    md: 'text-xl',
+    lg: 'text-2xl',
+    xl: 'text-4xl'
+  };
 
   return (
     <div
-      className={`relative inline-block ${className}`}
-      style={{ width: size, height: size }}
-      aria-label="AFRIQUADIS Logo"
+      className={`${sizeClasses[size]} bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 rounded-full flex items-center justify-center shadow-2xl transition-all duration-500 hover:shadow-2xl hover:shadow-orange-500/50 ${
+        animated ? 'hover:scale-110' : ''
+      } ${className}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Anneau dégradé propre via wrapper */}
-      <div className={`absolute inset-0 ${ring ? 'p-[2px]' : ''} rounded-full bg-gradient-to-br from-afriquadis-500 via-orange-500 to-darkBlue-600 shadow-lg`}></div>
-      {/* Halo doux */}
-      {ring && (
-        <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-afriquadis-400/20 via-orange-400/20 to-darkBlue-400/20 blur-md"></div>
+      <span 
+        className={`${textSizes[size]} text-white font-bold transition-all duration-300 ${
+          isHovered ? 'scale-110' : ''
+        }`}
+      >
+        A
+      </span>
+      
+      {/* Effet de brillance */}
+      {animated && (
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 hover:opacity-20 transition-opacity duration-500 -skew-x-12 rounded-full"></div>
       )}
-
-      {/* Conteneur image */}
-      <div className="relative inset-0 w-full h-full rounded-full overflow-hidden bg-white">
-        <Image
-          src={imageSrc}
-          alt="AFRIQUADIS Logo"
-          fill
-          sizes="(max-width: 768px) 40px, 64px"
-          className="object-cover"
-          priority
-          onError={() => {
-            // Fallback automatique vers l'icône par défaut
-            if (imageSrc !== '/icon.svg') setImageSrc('/icon.svg');
-          }}
-        />
-      </div>
+      
+      {/* Effet de particules */}
+      {animated && isHovered && (
+        <>
+          <div className="absolute -top-1 -left-1 w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '0s' }}></div>
+          <div className="absolute -top-1 -right-1 w-2 h-2 bg-secondary-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+          <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-accent-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+          <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '0.6s' }}></div>
+        </>
+      )}
     </div>
   );
 }

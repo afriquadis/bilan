@@ -1,16 +1,29 @@
-"use client";
+'use client';
 
-import Link from 'next/link';
-import Logo from './Logo';
 import { useState, useEffect } from 'react';
-import { Bars3Icon, XMarkIcon, BellIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { 
+  Bars3Icon, 
+  XMarkIcon, 
+  BellIcon, 
+  UserCircleIcon,
+  GlobeAltIcon
+} from '@heroicons/react/24/outline';
+import Logo from './Logo';
+import Button from './Button';
+import { useSession, signOut } from 'next-auth/react';
+import { motion } from 'framer-motion';
+import LanguageSelector from './LanguageSelector';
 
 const Header = () => {
-  // Simulation d'état de connexion
-  const isLoggedIn = false;
-  const userName = 'Patient';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [language, setLanguage] = useState('fr');
+  const pathname = usePathname();
+  const { data: session } = useSession();
+
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,72 +34,140 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navigation = [
+    { name: 'Accueil', href: '/' },
+    { name: 'Diagnostic', href: '/diagnostic' },
+    { name: 'Consultation', href: '/consultation' },
+    { name: 'Produits', href: '/cart' },
+    { name: 'Contact', href: '/contact' },
+  ];
+
+  const isActive = (href: string) => pathname === href;
+
   return (
-    <header className={`sticky top-0 z-40 transition-all duration-300 ${
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/95 backdrop-blur-md shadow-medium border-b border-neutral-200' 
-        : 'bg-white/80 backdrop-blur-sm shadow-soft'
+        ? 'bg-white/95 backdrop-blur-xl shadow-xl border-b border-orange-200' 
+        : 'bg-transparent'
     }`}>
-      <nav className="container mx-auto px-4 lg:px-6">
-        <div className="flex justify-between items-center h-16">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-            <Logo size={36} />
-            <span className="text-xl font-bold text-darkBlue-800 group-hover:text-afriquadis-600 transition-colors tracking-tight">
-              BILAN EXPRESS
+          <div className="flex items-center">
+            <Link href="/" className="flex items-center space-x-3">
+              <Logo size="md" />
+              <span className={`text-xl md:text-2xl font-bold transition-colors duration-300 ${
+                isScrolled ? 'text-orange-600' : 'text-white'
+              }`}>
+                AFRIQUADIS
             </span>
           </Link>
+          </div>
 
           {/* Navigation Desktop */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="/dashboard" className="nav-link group">
-              <span className="relative">
-                Tableau de Bord
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-afriquadis-500 to-orange-500 group-hover:w-full transition-all duration-300"></span>
-              </span>
+          <nav className="hidden md:flex items-center space-x-8">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`relative px-3 py-2 text-sm font-medium transition-all duration-300 ${
+                  isActive(item.href)
+                    ? isScrolled ? 'text-orange-600' : 'text-white'
+                    : isScrolled ? 'text-gray-700 hover:text-orange-600' : 'text-white/80 hover:text-white'
+                }`}
+              >
+                {item.name}
+                {isActive(item.href) && (
+                  <motion.div
+                    className={`absolute bottom-0 left-0 right-0 h-0.5 ${
+                      isScrolled ? 'bg-orange-600' : 'bg-white'
+                    }`}
+                    layoutId="activeTab"
+                    initial={false}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                )}
             </Link>
-            <Link href="/diagnostic" className="nav-link group">
-              <span className="relative">
-                Diagnostic
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-afriquadis-500 to-orange-500 group-hover:w-full transition-all duration-300"></span>
-              </span>
-            </Link>
-            <Link href="/contact" className="nav-link group">
-              <span className="relative">
-                Contact
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-afriquadis-500 to-orange-500 group-hover:w-full transition-all duration-300"></span>
-              </span>
-            </Link>
-            
-            {isLoggedIn ? (
-              <div className="flex items-center gap-4">
-                <button 
-                  className="relative p-2 text-neutral-600 hover:text-afriquadis-600 transition-colors"
-                  aria-label="Notifications"
+            ))}
+          </nav>
+
+          {/* Actions Desktop */}
+          <div className="hidden md:flex items-center space-x-4">
+            {/* Sélecteur de langue */}
+            <LanguageSelector
+              value={language}
+              onChange={setLanguage}
+              variant="header"
+            />
+
+            {/* Bouton de notification */}
+            <button
+              className={`p-2 rounded-full transition-all duration-300 ${
+                isScrolled 
+                  ? 'text-gray-600 hover:text-orange-600 hover:bg-orange-50' 
+                  : 'text-white/80 hover:text-white hover:bg-white/10'
+              }`}
+              aria-label="Notifications"
+            >
+              <BellIcon className="w-6 h-6" />
+              <span className="absolute top-1 right-1 w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
+            </button>
+
+            {/* Compte utilisateur ou connexion */}
+            {session ? (
+              <div className="flex items-center space-x-3">
+                <div className={`w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-blue-600 flex items-center justify-center`}>
+                  <UserCircleIcon className="w-6 h-6 text-white" />
+                </div>
+                <span className={`text-sm font-medium ${
+                  isScrolled ? 'text-gray-700' : 'text-white'
+                }`}>
+                  {session.user?.name || 'Utilisateur'}
+                </span>
+                <button
+                  onClick={() => signOut()}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                    isScrolled 
+                      ? 'text-gray-600 hover:text-orange-600 border border-gray-300 hover:border-orange-300' 
+                      : 'text-white/80 hover:text-white border border-white/30 hover:border-white/50'
+                  }`}
                 >
-                  <BellIcon className="w-5 h-5" />
-                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full animate-pulse"></span>
+                  Déconnexion
                 </button>
-                <Link href="/account" className="flex items-center gap-2 text-neutral-700 hover:text-afriquadis-600 transition-colors">
-                  <div className="w-8 h-8 bg-gradient-to-br from-afriquadis-500 to-orange-500 rounded-full flex items-center justify-center">
-                    <span className="text-sm font-semibold text-white">
-                      {userName.charAt(0)}
-                    </span>
-                  </div>
-                  <span className="font-medium">{userName}</span>
-                </Link>
               </div>
             ) : (
-              <Link href="/login" className="btn-secondary text-sm py-2 px-4 bg-gradient-to-r from-afriquadis-500 to-darkBlue-600 hover:from-afriquadis-600 hover:to-darkBlue-700 text-white border-0 shadow-lg">
+              <div className="flex items-center space-x-3">
+                <Link href="/login">
+                  <Button
+                    variant="ghost"
+                    className={`px-6 py-2 rounded-lg transition-all duration-300 ${
+                      isScrolled 
+                        ? 'text-gray-700 hover:text-orange-600 hover:bg-orange-50' 
+                        : 'text-white/80 hover:text-white hover:bg-white/10'
+                    }`}
+                  >
                 Connexion
-        </Link>
+                  </Button>
+                </Link>
+                <Link href="/register">
+                  <Button
+                    className="px-6 py-2 bg-gradient-to-r from-orange-500 to-blue-600 text-white hover:from-orange-600 hover:to-blue-700 rounded-lg transition-all duration-300 transform hover:scale-105"
+                  >
+                    Inscription
+                  </Button>
+              </Link>
+              </div>
             )}
           </div>
 
-          {/* Menu Mobile Button */}
+          {/* Bouton menu mobile */}
           <button
-            className="md:hidden p-2 text-neutral-600 hover:text-primary-600 transition-colors"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className={`md:hidden p-2 rounded-lg transition-all duration-300 ${
+              isScrolled 
+                ? 'text-gray-600 hover:text-orange-600 hover:bg-orange-50' 
+                : 'text-white hover:bg-white/10'
+            }`}
           >
             {isMenuOpen ? (
               <XMarkIcon className="w-6 h-6" />
@@ -96,58 +177,79 @@ const Header = () => {
           </button>
         </div>
 
-        {/* Menu Mobile */}
+        {/* Menu mobile */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-lg">
-            <div className="flex flex-col space-y-1 p-4">
+          <div className="md:hidden">
+            <div className="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-md rounded-lg mt-2 shadow-lg border border-orange-200">
+              {navigation.map((item) => (
               <Link 
-                href="/dashboard" 
-                className="mobile-nav-link"
+                  key={item.name}
+                  href={item.href}
                 onClick={() => setIsMenuOpen(false)}
+                  className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-300 ${
+                    isActive(item.href)
+                      ? 'text-orange-600 bg-orange-50'
+                      : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'
+                  }`}
               >
-                Tableau de Bord
-          </Link>
-              <Link 
-                href="/diagnostic" 
-                className="mobile-nav-link"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Diagnostic
-          </Link>
-              <Link 
-                href="/contact" 
-                className="mobile-nav-link"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contact
-          </Link>
+                  {item.name}
+              </Link>
+              ))}
               
-          {isLoggedIn ? (
-            <>
-                  <Link 
-                    href="/account" 
-                    className="mobile-nav-link"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Mon Compte
-                  </Link>
-                  <button className="mobile-nav-link text-left">
+                                            {/* Sélecteur de langue mobile */}
+               <div className="px-3 py-2">
+                 <LanguageSelector
+                   value={language}
+                   onChange={setLanguage}
+                   variant="mobile"
+                 />
+               </div>
+
+              {/* Actions mobile */}
+              <div className="px-3 py-2 space-y-2">
+                {session ? (
+                  <>
+                    <div className="flex items-center space-x-3 p-2">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-blue-600 flex items-center justify-center">
+                        <UserCircleIcon className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="text-sm font-medium text-gray-700">
+                        {session.user?.name || 'Utilisateur'}
+                      </span>
+                    </div>
+                    <button
+                      onClick={() => {
+                        signOut();
+                        setIsMenuOpen(false);
+                      }}
+                      className="w-full text-left px-3 py-2 text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition-colors duration-300"
+                    >
                     Déconnexion
-              </button>
-            </>
-          ) : (
+                  </button>
+                </>
+              ) : (
+                  <>
                 <Link 
                   href="/login" 
-                  className="mobile-nav-link bg-primary-50 text-primary-700 font-medium"
                   onClick={() => setIsMenuOpen(false)}
+                      className="block px-3 py-2 text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition-colors duration-300"
                 >
-                Connexion
-              </Link>
-              )}
+                  Connexion
+                </Link>
+                    <Link
+                      href="/register"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="block px-3 py-2 bg-gradient-to-r from-orange-500 to-blue-600 text-white rounded-md text-center transition-all duration-300 transform hover:scale-105"
+                    >
+                      Inscription
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
-            </div>
-          )}
-      </nav>
+          </div>
+        )}
+      </div>
     </header>
   );
 };

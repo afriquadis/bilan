@@ -1,0 +1,46 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond avec dégradé orange-bleu -->
+  <defs>
+    <linearGradient id="orangeBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ea580c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ea580c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c2410c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Cercle de fond -->
+  <circle cx="100" cy="100" r="90" fill="url(#orangeBlue)" opacity="0.1"/>
+  
+  <!-- Bouclier de sécurité -->
+  <g transform="translate(100, 100)">
+    <!-- Bouclier principal -->
+    <path d="M-25,-40 L-15,-40 L-10,-30 L0,-40 L10,-30 L15,-40 L25,-40 L25,20 Q25,40 0,50 Q-25,40 -25,20 Z" 
+          fill="url(#blueGradient)" stroke="#2563eb" stroke-width="2"/>
+    
+    <!-- Cadenas au centre -->
+    <rect x="-8" y="-5" width="16" height="20" rx="2" fill="url(#orangeGradient)" stroke="#ea580c" stroke-width="1.5"/>
+    <circle cx="0" cy="-5" r="8" fill="url(#orangeGradient)" stroke="#ea580c" stroke-width="1.5"/>
+    
+    <!-- Clé de sécurité -->
+    <path d="M-20,0 L-15,0 L-15,5 L-10,5 L-10,0 L-5,0 L-5,5 L0,5 L0,0 L5,0 L5,5 L10,5 L10,0 L15,0" 
+          stroke="#2563eb" stroke-width="2" fill="none" opacity="0.8"/>
+    
+    <!-- Éclairs de protection -->
+    <path d="M-30,-20 L-25,-15 L-20,-20 L-15,-15 L-10,-20" 
+          stroke="#ea580c" stroke-width="2" fill="none" opacity="0.8"/>
+    <path d="M10,-20 L15,-15 L20,-20 L25,-15 L30,-20" 
+          stroke="#2563eb" stroke-width="2" fill="none" opacity="0.8"/>
+  </g>
+  
+  <!-- Texte AFRIQUADIS -->
+  <text x="100" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ea580c">
+    AFRIQUADIS
+  </text>
+</svg>

@@ -1,0 +1,48 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond avec dégradé orange-bleu -->
+  <defs>
+    <linearGradient id="orangeBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ea580c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ea580c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c2410c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Cercle de fond -->
+  <circle cx="100" cy="100" r="90" fill="url(#orangeBlue)" opacity="0.1"/>
+  
+  <!-- Icône de cerveau IA -->
+  <g transform="translate(100, 100)">
+    <!-- Cerveau stylisé -->
+    <path d="M-30,-20 Q-20,-40 0,-30 Q20,-40 30,-20 Q40,0 30,20 Q20,40 0,30 Q-20,40 -30,20 Q-40,0 -30,-20 Z" 
+          fill="url(#orangeGradient)" stroke="#ea580c" stroke-width="2"/>
+    
+    <!-- Connexions neurales -->
+    <circle cx="-15" cy="-10" r="3" fill="#2563eb"/>
+    <circle cx="15" cy="-10" r="3" fill="#2563eb"/>
+    <circle cx="0" cy="15" r="3" fill="#2563eb"/>
+    
+    <!-- Lignes de connexion -->
+    <line x1="-15" y1="-10" x2="15" y2="-10" stroke="#2563eb" stroke-width="1.5" opacity="0.7"/>
+    <line x1="-15" y1="-10" x2="0" y2="15" stroke="#2563eb" stroke-width="1.5" opacity="0.7"/>
+    <line x1="15" y1="-10" x2="0" y2="15" stroke="#2563eb" stroke-width="1.5" opacity="0.7"/>
+    
+    <!-- Éclairs d'IA -->
+    <path d="M-25,-35 L-20,-25 L-15,-35 L-10,-25 L-5,-35" 
+          stroke="#ea580c" stroke-width="2" fill="none" opacity="0.8"/>
+    <path d="M5,-35 L10,-25 L15,-35 L20,-25 L25,-35" 
+          stroke="#2563eb" stroke-width="2" fill="none" opacity="0.8"/>
+  </g>
+  
+  <!-- Texte AFRIQUADIS -->
+  <text x="100" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ea580c">
+    AFRIQUADIS
+  </text>
+</svg>

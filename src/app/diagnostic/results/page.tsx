@@ -73,7 +73,7 @@ export default function AnalysisPage() {
             // Analyser les symptômes
             try {
               // Créer une analyse simple des symptômes
-          const analysis = selectedSymptomIds.map((symptomId) => ({
+              const analysis = selectedSymptomIds.map((symptomId) => ({
                 id: symptomId,
                 name: getSymptomName(symptomId),
                 severity: 'medium',
@@ -333,7 +333,7 @@ export default function AnalysisPage() {
               <div className="absolute inset-0 flex items-center justify-center">
                   <span className="text-3xl">🧬</span>
                 </div>
-              </div>
+            </div>
 
               <h1 className="text-2xl font-extrabold text-green-700 tracking-tight">Analyse IA en cours...</h1>
               <p className="text-gray-500 mt-1 text-sm">Intelligence Artificielle AFRIQUADIS Pro analyse vos symptômes</p>
@@ -363,7 +363,7 @@ export default function AnalysisPage() {
                   <div key={step.id} className={`${base} ${status === 'completed' ? active : status === 'active' ? active : pending}`}>
                     <div className="flex items-center gap-3">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${getStepColor(step, status)} text-white`}>{getStepIcon(step, status)}</div>
-                      <div>
+                    <div>
                         <h3 className={`text-sm font-semibold ${status === 'completed' ? 'text-green-700' : status === 'active' ? 'text-green-700' : 'text-gray-600'}`}>{step.name}</h3>
                     </div>
                   </div>

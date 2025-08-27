@@ -1,82 +1,137 @@
-import type { AuthOptions } from 'next-auth';
-import Credentials from 'next-auth/providers/credentials';
-import prisma from '@/lib/prisma';
-import crypto from 'crypto';
+import { NextRequest, NextResponse } from 'next/server';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { prisma } from './prisma';
 
-function hashPassword(pw: string) {
-  return crypto.createHash('sha256').update(pw).digest('hex');
+const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+
+export interface User {
+  id: string;
+  email: string;
+  name: string | null;
+  phone: string | null;
+  createdAt: Date;
+  lastLogin: Date;
+  prefLang: string;
+  prefEmail: boolean;
+  prefNotif: boolean;
 }
 
-export const authOptions: AuthOptions = {
-  session: { strategy: 'jwt' },
-  providers: [
-    Credentials({
-      name: 'Credentials',
-      credentials: {
-        email: { label: 'Email', type: 'email' },
-        password: { label: 'Password', type: 'password' }
-      },
-      async authorize(credentials) {
-        const email = credentials?.email?.trim();
-        const password = credentials?.password || '';
-        if (!email) return null;
+export interface AuthUser extends User {
+  isAdmin: boolean;
+}
 
-        let user = await prisma.user.findUnique({ where: { email } });
-        if (user?.passwordHash) {
-          const ok = user.passwordHash === hashPassword(password);
-          if (!ok) return null;
-        } else if (!user) {
-          user = await prisma.user.create({ data: { email, name: email.split('@')[0] || 'Patient' } });
-        }
-        user = await prisma.user.update({ where: { id: user.id }, data: { lastLogin: new Date() } });
+export async function hashPassword(password: string): Promise<string> {
+  return bcrypt.hash(password, 12);
+}
 
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.name || undefined,
-          phone: (user as any).phone || undefined,
-          createdAt: (user as any).createdAt,
-          lastLogin: (user as any).lastLogin,
-          preferences: {
-            notifications: (user as any).prefNotif,
-            emailUpdates: (user as any).prefEmail,
-            language: ((user as any).prefLang as 'fr' | 'en') || 'fr',
-            theme: 'light'
-          }
-        } as any;
-      }
-    })
-  ],
-  callbacks: {
-    async jwt({ token, user }: any) {
-      if (user) {
-        token.id = user.id;
-        token.email = user.email;
-        token.name = user.name;
-        token.phone = user.phone;
-        token.createdAt = user.createdAt;
-        token.lastLogin = user.lastLogin;
-        token.preferences = user.preferences;
-      }
-      return token;
+export async function verifyPassword(password: string, hashedPassword: string): Promise<boolean> {
+  return bcrypt.compare(password, hashedPassword);
+}
+
+export function generateToken(user: User): string {
+  return jwt.sign(
+    { 
+      userId: user.id, 
+      email: user.email,
+      isAdmin: user.email === 'admin@afriquadis.com' // Admin simple
     },
-    async session({ session, token }: any) {
-      if (token?.id) {
-        session.user = {
-          id: token.id as string,
-          email: token.email as string,
-          name: token.name as string,
-          phone: token.phone as (string | undefined),
-          createdAt: token.createdAt as any,
-          lastLogin: token.lastLogin as any,
-          preferences: token.preferences as any
-        } as any;
-      }
-      return session;
+    JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+}
+
+export function verifyToken(token: string): any {
+  try {
+    return jwt.verify(token, JWT_SECRET);
+  } catch (error) {
+    return null;
+  }
+}
+
+export async function getCurrentUser(request: NextRequest): Promise<AuthUser | null> {
+  try {
+    const token = request.cookies.get('auth-token')?.value;
+    
+    if (!token) {
+      return null;
     }
-  },
-  pages: { signIn: '/login' },
-  secret: process.env.NEXTAUTH_SECRET || 'dev-secret'
-};
 
+    const decoded = verifyToken(token);
+    if (!decoded) {
+      return null;
+    }
 
+    const user = await prisma.user.findUnique({
+      where: { id: decoded.userId }
+    });
+
+    if (!user) {
+      return null;
+    }
+
+    return {
+      ...user,
+      isAdmin: decoded.isAdmin || false
+    };
+  } catch (error) {
+    console.error('Error getting current user:', error);
+    return null;
+  }
+}
+
+export async function createUser(userData: {
+  email: string;
+  name: string;
+  password: string;
+  phone?: string;
+}): Promise<User> {
+  const hashedPassword = await hashPassword(userData.password);
+  
+  const user = await prisma.user.create({
+    data: {
+      email: userData.email,
+      name: userData.name,
+      phone: userData.phone,
+      passwordHash: hashedPassword,
+    }
+  });
+
+  return user;
+}
+
+export async function authenticateUser(email: string, password: string): Promise<User | null> {
+  const user = await prisma.user.findUnique({
+    where: { email }
+  });
+
+  if (!user || !user.passwordHash) {
+    return null;
+  }
+
+  const isValid = await verifyPassword(password, user.passwordHash);
+  if (!isValid) {
+    return null;
+  }
+
+  // Mettre à jour la dernière connexion
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { lastLogin: new Date() }
+  });
+
+  return user;
+}
+
+export function setAuthCookie(response: NextResponse, token: string): void {
+  response.cookies.set('auth-token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 jours
+  });
+}
+
+export function clearAuthCookie(response: NextResponse): void {
+  response.cookies.delete('auth-token');
+}

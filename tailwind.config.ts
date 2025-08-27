@@ -9,75 +9,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Palette AFRIQUADIS avec orange, bleu foncé et vert
+        // Palette de couleurs ADOUCIE pour le confort visuel
         primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
-        },
-        // Orange vif pour les accents et actions
-        orange: {
           50: '#fff7ed',
           100: '#ffedd5',
           200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
+          300: '#fdba74',  // Orange plus doux
+          400: '#fb923c',  // Orange principal adouci
+          500: '#f97316',  // Orange plus doux
+          600: '#ea580c',  // Orange plus doux
           700: '#c2410c',
           800: '#9a3412',
           900: '#7c2d12',
-          950: '#431407',
         },
-        // Bleu foncé pour les éléments importants
-        darkBlue: {
+        secondary: {
           50: '#eff6ff',
           100: '#dbeafe',
           200: '#bfdbfe',
           300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
+          400: '#60a5fa',  // Bleu plus doux
+          500: '#3b82f6',  // Bleu principal adouci
           600: '#2563eb',
           700: '#1d4ed8',
-          800: '#1e40af',
+          800: '#1e40af',  // Bleu foncé plus doux
           900: '#1e3a8a',
-          950: '#172554',
-        },
-        // Vert AFRIQUADIS pour les éléments principaux
-        afriquadis: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-          950: '#052e16',
-        },
-        // Couleurs secondaires pour la compatibilité
-        secondary: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
-          950: '#431407',
         },
         accent: {
           50: '#f0fdf4',
@@ -85,14 +40,20 @@ const config: Config = {
           200: '#bbf7d0',
           300: '#86efac',
           400: '#4ade80',
-          500: '#22c55e',
+          500: '#22c55e',  // Vert plus doux
           600: '#16a34a',
           700: '#15803d',
           800: '#166534',
           900: '#14532d',
-          950: '#052e16',
         },
-        // Couleurs neutres sophistiquées
+        // Couleurs spéciales pour les dégradés - ADOUCIES
+        gradient: {
+          start: '#fb923c',    // Orange plus doux
+          middle: '#fdba74',   // Orange clair plus doux
+          end: '#1e40af',      // Bleu foncé plus doux
+          dark: '#1e3a8a',     // Bleu très foncé plus doux
+        },
+        // Couleurs neutres modernisées et adoucies
         neutral: {
           50: '#fafafa',
           100: '#f5f5f5',
@@ -104,115 +65,248 @@ const config: Config = {
           700: '#404040',
           800: '#262626',
           900: '#171717',
-          950: '#0a0a0a',
         },
+        // Nouvelles couleurs AFRIQUADIS adoucies
+        afriquadis: {
+          50: '#fff7ed',
+          100: '#ffedd5',
+          200: '#fed7aa',
+          300: '#fdba74',
+          400: '#fb923c',
+          500: '#f97316',
+          600: '#ea580c',
+          700: '#c2410c',
+          800: '#9a3412',
+          900: '#7c2d12',
+        },
+        // Couleurs orange adoucies
+        orange: {
+          50: '#fff7ed',
+          100: '#ffedd5',
+          200: '#fed7aa',
+          300: '#fdba74',
+          400: '#fb923c',
+          500: '#f97316',
+          600: '#ea580c',
+          700: '#c2410c',
+          800: '#9a3412',
+          900: '#7c2d12',
+        },
+        // Couleurs bleu foncé adoucies
+        darkBlue: {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a',
+        },
+        
+        // 🌟 NOUVELLES COULEURS KLOOK PERSONNALISÉES 🌟
+        // Couleurs primaires pour les dégradés
+        klook: {
+          from: '#4f46e5',
+          via: '#a855f7',
+          to: '#06b6d4',
+        },
+        // Couleurs d'accent pour les éléments secondaires
+        klookAccent: {
+          yellow: '#f59e0b',
+          pink: '#ec4899',
+          violet: '#7c3aed',
+          cyan: '#22d3ee',
+        }
       },
-      fontFamily: {
-        sans: ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-        heading: ['Poppins', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'monospace'],
-      },
-      fontSize: {
-        '2xs': ['0.625rem', { lineHeight: '0.75rem' }],
-        'xs': ['0.75rem', { lineHeight: '1rem' }],
-        'sm': ['0.875rem', { lineHeight: '1.25rem' }],
-        'base': ['1rem', { lineHeight: '1.5rem' }],
-        'lg': ['1.125rem', { lineHeight: '1.75rem' }],
-        'xl': ['1.25rem', { lineHeight: '1.75rem' }],
-        '2xl': ['1.5rem', { lineHeight: '2rem' }],
-        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
-        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
-        '5xl': ['3rem', { lineHeight: '1' }],
-        '6xl': ['3.75rem', { lineHeight: '1' }],
-        '7xl': ['4.5rem', { lineHeight: '1' }],
-        '8xl': ['6rem', { lineHeight: '1' }],
-        '9xl': ['8rem', { lineHeight: '1' }],
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        
+        // Dégradés Orange-Bleu (existants) - ADOUCIS
+        'gradient-hero': 'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #3b82f6 75%, #1e40af 100%)',
+        'gradient-card': 'linear-gradient(135deg, #fb923c 0%, #3b82f6 100%)',
+        'gradient-section': 'linear-gradient(180deg, #fb923c 0%, #3b82f6 100%)',
+        'gradient-overlay': 'linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%)',
+        
+        // NOUVEAUX DÉGRADÉS COLORÉS
+        // Dégradés Verts
+        'gradient-green': 'linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%)',
+        'gradient-emerald': 'linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%)',
+        'gradient-teal': 'linear-gradient(135deg, #14b8a6 0%, #0d9488 50%, #0f766e 100%)',
+        
+        // Dégradés Violets
+        'gradient-purple': 'linear-gradient(135deg, #a855f7 0%, #9333ea 50%, #7c3aed 100%)',
+        'gradient-violet': 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%)',
+        'gradient-indigo': 'linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%)',
+        
+        // Dégradés Roses
+        'gradient-pink': 'linear-gradient(135deg, #ec4899 0%, #db2777 50%, #be185d 100%)',
+        'gradient-rose': 'linear-gradient(135deg, #f43f5e 0%, #e11d48 50%, #be123c 100%)',
+        'gradient-fuchsia': 'linear-gradient(135deg, #d946ef 0%, #c026d3 50%, #a21caf 100%)',
+        
+        // Dégradés Jaunes/Oranges
+        'gradient-yellow': 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%)',
+        'gradient-amber': 'linear-gradient(135deg, #fcd34d 0%, #fbbf24 50%, #f59e0b 100%)',
+        'gradient-orange-warm': 'linear-gradient(135deg, #fdba74 0%, #fb923c 50%, #f97316 100%)',
+        
+        // Dégradés Bleus
+        'gradient-blue-light': 'linear-gradient(135deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%)',
+        'gradient-blue-dark': 'linear-gradient(135deg, #1e40af 0%, #1e3a8a 50%, #1e293b 100%)',
+        'gradient-cyan': 'linear-gradient(135deg, #22d3ee 0%, #06b6d4 50%, #0891b2 100%)',
+        
+        // Dégradés Multi-couleurs
+        'gradient-sunset': 'linear-gradient(135deg, #fbbf24 0%, #fb923c 25%, #ec4899 50%, #8b5cf6 75%, #06b6d4 100%)',
+        'gradient-aurora': 'linear-gradient(135deg, #10b981 0%, #06b6d4 25%, #8b5cf6 50%, #ec4899 75%, #f59e0b 100%)',
+        'gradient-ocean': 'linear-gradient(135deg, #0ea5e9 0%, #06b6d4 25%, #10b981 50%, #059669 75%, #0f766e 100%)',
+        'gradient-fire': 'linear-gradient(135deg, #fef3c7 0%, #fbbf24 25%, #f97316 50%, #dc2626 75%, #991b1b 100%)',
+        'gradient-forest': 'linear-gradient(135deg, #dcfce7 0%, #86efac 25%, #22c55e 50%, #16a34a 75%, #15803d 100%)',
+        
+        // Dégradés Subtils
+        'gradient-neutral': 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%)',
+        'gradient-warm': 'linear-gradient(135deg, #fef2f2 0%, #fecaca 50%, #fca5a5 100%)',
+        'gradient-cool': 'linear-gradient(135deg, #f0f9ff 0%, #bae6fd 50%, #7dd3fc 100%)',
+        
+        // Dégradés avec Transparence
+        'gradient-glass': 'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%)',
+        'gradient-overlay-colorful': 'linear-gradient(135deg, rgba(251, 146, 60, 0.1) 0%, rgba(59, 130, 246, 0.1) 50%, rgba(139, 92, 246, 0.1) 100%)',
+        
+        // 🌟 NOUVEAUX DÉGRADÉS INSPIRÉS DES IMAGES PARTAGÉES 🌟
+        // Dégradé Klook - Violet/Rose vers Bleu (comme sur la première image)
+        'gradient-klook': 'linear-gradient(180deg, #e879f9 0%, #c084fc 20%, #a855f7 40%, #8b5cf6 60%, #6366f1 80%, #3b82f6 100%)',
+        
+        // Dégradé Experience - Bleu vers Orange/Jaune (comme sur la seconde image)
+        'gradient-experience': 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 15%, #3b82f6 30%, #60a5fa 45%, #fbbf24 60%, #f59e0b 75%, #f97316 90%, #ea580c 100%)',
+        
+        // Dégradé Mobile App - Violet clair vers Bleu foncé
+        'gradient-mobile-app': 'linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 15%, #d8b4fe 30%, #c084fc 45%, #a855f7 60%, #8b5cf6 75%, #6366f1 90%, #1e40af 100%)',
+        
+        // Dégradé Modern UI - Rose pastel vers Bleu profond
+        'gradient-modern-ui': 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 20%, #f9a8d4 40%, #ec4899 60%, #be185d 80%, #8b5cf6 100%)',
+        
+        // Dégradé Sunset Mobile - Orange chaud vers Bleu froid
+        'gradient-sunset-mobile': 'linear-gradient(180deg, #fed7aa 0%, #fdba74 20%, #fb923c 40%, #f97316 60%, #ea580c 80%, #1e40af 100%)',
+        
+        // Dégradé Aurora Mobile - Vert émeraude vers Bleu royal
+        'gradient-aurora-mobile': 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 20%, #6ee7b7 40%, #10b981 60%, #059669 80%, #1e40af 100%)',
+        
+        // Dégradé Ocean Deep - Bleu océan vers Bleu nuit
+        'gradient-ocean-deep': 'linear-gradient(180deg, #0ea5e9 0%, #0284c7 25%, #0369a1 50%, #075985 75%, #0c4a6e 100%)',
+        
+        // Dégradé Fire Warm - Jaune doré vers Rouge chaud
+        'gradient-fire-warm': 'linear-gradient(135deg, #fef3c7 0%, #fde68a 25%, #fbbf24 50%, #f59e0b 75%, #dc2626 100%)',
+        
+        // Dégradé Forest Fresh - Vert clair vers Vert forêt
+        'gradient-forest-fresh': 'linear-gradient(180deg, #dcfce7 0%, #bbf7d0 25%, #86efac 50%, #4ade80 75%, #16a34a 100%)',
+        
+        // Dégradé Glass Modern - Transparent vers Blanc translucide
+        'gradient-glass-modern': 'linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.2) 75%, rgba(255, 255, 255, 0.25) 100%)',
       },
       animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.3s ease-out',
-        'slide-down': 'slideDown 0.3s ease-out',
-        'slide-in-left': 'slideInLeft 0.5s ease-out',
-        'slide-in-right': 'slideInRight 0.5s ease-out',
-        'scale-in': 'scaleIn 0.2s ease-out',
-        'bounce-gentle': 'bounceGentle 2s infinite',
-        'float': 'float 3s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
+        'fade-in': 'fadeIn 0.6s ease-in-out',
+        'fade-in-up': 'fadeInUp 0.8s ease-out',
+        'fade-in-down': 'fadeInDown 0.8s ease-out',
+        'slide-in-left': 'slideInLeft 0.8s ease-out',
+        'slide-in-right': 'slideInRight 0.8s ease-out',
+        'scale-up': 'scaleUp 0.3s ease-out',
+        'float': 'float 6s ease-in-out infinite',
         'shimmer': 'shimmer 2s linear infinite',
+        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+        'pulse-gentle': 'pulseGentle 3s ease-in-out infinite',
+        'gradient-shift': 'gradientShift 8s ease-in-out infinite',
+        
+        // NOUVELLES ANIMATIONS DE DÉGRADÉS
+        'gradient-flow': 'gradientFlow 6s ease-in-out infinite',
+        'gradient-rotate': 'gradientRotate 8s linear infinite',
+        'color-shift': 'colorShift 10s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
-        slideUp: {
-          '0%': { transform: 'translateY(10px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(30px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        slideDown: {
-          '0%': { transform: 'translateY(-10px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
+        fadeInDown: {
+          '0%': { opacity: '0', transform: 'translateY(-30px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         slideInLeft: {
-          '0%': { transform: 'translateX(-100%)', opacity: '0' },
-          '100%': { transform: 'translateX(0)', opacity: '1' },
+          '0%': { opacity: '0', transform: 'translateX(-30px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
         },
         slideInRight: {
-          '0%': { transform: 'translateX(100%)', opacity: '0' },
-          '100%': { transform: 'translateX(0)', opacity: '1' },
+          '0%': { opacity: '0', transform: 'translateX(30px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
         },
-        scaleIn: {
-          '0%': { transform: 'scale(0.95)', opacity: '0' },
-          '100%': { transform: 'scale(1)', opacity: '1' },
-        },
-        bounceGentle: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-5px)' },
+        scaleUp: {
+          '0%': { opacity: '0', transform: 'scale(0.9)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-20px)' },
+        },
+        bounceGentle: {
+          '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
         },
-        glow: {
-          '0%': { boxShadow: '0 0 5px rgba(34, 197, 94, 0.5)' },
-          '100%': { boxShadow: '0 0 20px rgba(34, 197, 94, 0.8)' },
+        pulseGentle: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.8' },
+        },
+        gradientShift: {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
         },
         shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
+          '0%': { backgroundPosition: '-200px 0' },
+          '100%': { backgroundPosition: 'calc(200px + 100%) 0' },
         },
+        
+        // NOUVELLES ANIMATIONS DE DÉGRADÉS
+        gradientFlow: {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
+        gradientRotate: {
+          '0%': { background: 'linear-gradient(0deg, var(--gradient-start), var(--gradient-end))' },
+          '100%': { background: 'linear-gradient(360deg, var(--gradient-start), var(--gradient-end))' },
+        },
+        colorShift: {
+          '0%, 100%': { filter: 'hue-rotate(0deg)' },
+          '50%': { filter: 'hue-rotate(180deg)' },
+        }
       },
-      spacing: {
-        '18': '4.5rem',
-        '22': '5.5rem',
-        '88': '22rem',
-        '128': '32rem',
-        '144': '36rem',
-        '160': '40rem',
-      },
-      borderRadius: {
-        '4xl': '2rem',
-        '5xl': '2.5rem',
-        '6xl': '3rem',
+      fontFamily: {
+        'sans': ['Inter', 'system-ui', 'sans-serif'],
+        'heading': ['Poppins', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-        'medium': '0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-        'large': '0 10px 40px -10px rgba(0, 0, 0, 0.15), 0 2px 10px -2px rgba(0, 0, 0, 0.05)',
-        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
-        'glow-blue': '0 0 20px rgba(14, 165, 233, 0.5)',
-        'glow-orange': '0 0 20px rgba(249, 115, 22, 0.5)',
-        'glow-green': '0 0 20px rgba(34, 197, 94, 0.5)',
-        'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)',
+        'soft': '0 2px 15px rgba(0, 0, 0, 0.08)',
+        'medium': '0 4px 25px rgba(0, 0, 0, 0.12)',
+        'large': '0 8px 40px rgba(0, 0, 0, 0.15)',
+        'glow': '0 0 20px rgba(251, 146, 60, 0.3)',
+        'glow-blue': '0 0 20px rgba(59, 130, 246, 0.3)',
+        'glow-green': '0 0 20px rgba(16, 185, 129, 0.3)',
+        'glow-purple': '0 0 20px rgba(168, 85, 247, 0.3)',
+        'glow-pink': '0 0 20px rgba(236, 72, 153, 0.3)',
       },
       backdropBlur: {
         'xs': '2px',
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'glass': 'linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0))',
-      },
+        'sm': '4px',
+        'md': '8px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '40px',
+        '3xl': '64px',
+      }
     },
   },
   plugins: [
@@ -220,10 +314,6 @@ const config: Config = {
     require('@tailwindcss/typography'),
     require('@tailwindcss/aspect-ratio'),
   ],
-  // Optimisations de production
-  future: {
-    hoverOnlyWhenSupported: true,
-  },
 }
 
 export default config
