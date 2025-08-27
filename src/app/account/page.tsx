@@ -64,16 +64,38 @@ export default function AccountPage() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    // Pour l'instant, on simule l'upload avec une URL placeholder
-    // Dans une vraie application, vous utiliseriez un service comme Cloudinary ou AWS S3
+    // Vérifier la taille du fichier (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert('La taille du fichier ne doit pas dépasser 5MB');
+      return;
+    }
+
+    // Vérifier le type de fichier
+    if (!file.type.startsWith('image/')) {
+      alert('Veuillez sélectionner un fichier image');
+      return;
+    }
+
     setUploading(true);
     
-    // Simulation d'upload
-    setTimeout(() => {
-      const mockImageUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || 'User')}&background=orange&color=fff&size=200`;
-      setFormData(prev => ({ ...prev, profileImage: mockImageUrl }));
+    try {
+      // Convertir l'image en base64 pour stockage
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const base64String = e.target?.result as string;
+        setFormData(prev => ({ ...prev, profileImage: base64String }));
+        setUploading(false);
+      };
+      reader.onerror = () => {
+        alert('Erreur lors de la lecture du fichier');
+        setUploading(false);
+      };
+      reader.readAsDataURL(file);
+    } catch (error) {
+      console.error('Erreur lors de l\'upload:', error);
+      alert('Erreur lors de l\'upload de l\'image');
       setUploading(false);
-    }, 1000);
+    }
   };
 
   const handleSave = async () => {
@@ -103,6 +125,10 @@ export default function AccountPage() {
       profileImage: user?.profileImage || ''
     });
     setEditing(false);
+  };
+
+  const handleRemoveImage = () => {
+    setFormData(prev => ({ ...prev, profileImage: '' }));
   };
 
   if (loading) {
@@ -155,21 +181,39 @@ export default function AccountPage() {
               </div>
               
               {editing && (
-                <label className="absolute bottom-0 right-0 bg-orange-500 text-white p-2 rounded-full cursor-pointer hover:bg-orange-600 transition-colors shadow-lg">
-                  <CameraIcon className="w-5 h-5" />
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    className="hidden"
-                    disabled={uploading}
-                  />
-                </label>
+                <div className="absolute bottom-0 right-0 flex space-x-1">
+                  <label className="bg-orange-500 text-white p-2 rounded-full cursor-pointer hover:bg-orange-600 transition-colors shadow-lg">
+                    <CameraIcon className="w-5 h-5" />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                      disabled={uploading}
+                    />
+                  </label>
+                  
+                  {formData.profileImage && (
+                    <button
+                      onClick={handleRemoveImage}
+                      className="bg-red-500 text-white p-2 rounded-full cursor-pointer hover:bg-red-600 transition-colors shadow-lg"
+                      title="Supprimer la photo"
+                    >
+                      <XMarkIcon className="w-5 h-5" />
+                    </button>
+                  )}
+                </div>
               )}
             </div>
             
             {uploading && (
               <p className="text-sm text-gray-500 mt-2">Upload en cours...</p>
+            )}
+            
+            {editing && (
+              <p className="text-xs text-gray-500 mt-2">
+                Cliquez sur l'icône caméra pour changer votre photo
+              </p>
             )}
           </div>
 
