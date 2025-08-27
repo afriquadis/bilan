@@ -141,11 +141,12 @@ export default function DashboardPage() {
       bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
     },
     {
-      icon: ShieldCheckIcon,
-      title: 'Sécurisé',
-      subtitle: 'Confidentiel',
-      color: 'from-orange-500 to-blue-500',
-      bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
+      icon: UserIcon,
+      title: 'Mon Compte',
+      subtitle: 'Gérer mon profil',
+      color: 'from-purple-500 to-violet-500',
+      bgColor: 'bg-gradient-to-br from-purple-50 to-violet-50',
+      href: '/account'
     }
   ];
 
@@ -209,9 +210,9 @@ export default function DashboardPage() {
               AFRIQUADIS
             </h1>
             <div className="flex items-center space-x-4">
-              <Link href="/account" className="text-gray-600 hover:text-orange-600 transition-colors">
-                <UserIcon className="w-6 h-6" />
-              </Link>
+              <span className="text-sm text-gray-600 font-medium">
+                Bonjour, {user.name ? user.name.split(' ')[0] : 'Utilisateur'}
+              </span>
               </div>
             </div>
               </div>
@@ -301,18 +302,27 @@ export default function DashboardPage() {
         <div className="mb-16">
           <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Nos Fonctionnalités</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 text-center hover:shadow-xl transition-all duration-300 hover:scale-105"
-              >
-                <div className={`w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
-                  <feature.icon className="w-8 h-8 text-white" />
-            </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{feature.title}</h3>
-                <p className="text-gray-600">{feature.subtitle}</p>
-              </div>
-            ))}
+            {features.map((feature, index) => {
+              const content = (
+                <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 text-center hover:shadow-xl transition-all duration-300 hover:scale-105">
+                  <div className={`w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
+                    <feature.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">{feature.title}</h3>
+                  <p className="text-gray-600">{feature.subtitle}</p>
+                </div>
+              );
+
+              return feature.href ? (
+                <Link key={index} href={feature.href}>
+                  {content}
+                </Link>
+              ) : (
+                <div key={index}>
+                  {content}
+                </div>
+              );
+            })}
             </div>
           </div>
 
