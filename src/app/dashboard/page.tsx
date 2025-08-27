@@ -9,6 +9,7 @@ import {
   ShoppingCartIcon,
   PhoneIcon,
   UserIcon,
+  UserGroupIcon,
   ArrowRightIcon,
   StarIcon,
   ShieldCheckIcon,
