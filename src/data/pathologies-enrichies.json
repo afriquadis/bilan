@@ -3,7 +3,7 @@
     {
       "id": "P001",
       "name": "Hypertension artérielle",
-      "symptoms": ["maux_tete_frequents", "vertiges", "fatigue", "vision_floue", "palpitations", "saignements_nez"],
+      "symptoms": ["Maux de tête fréquents", "Vertiges", "Fatigue", "Vision floue", "Palpitations", "Saignements de nez (parfois)"],
       "category": "cardiovasculaire",
       "severity": "elevee",
       "product_kit_id": "kit_001",
@@ -18,7 +18,7 @@
     {
       "id": "P002",
       "name": "Diabète",
-      "symptoms": ["soif_excessive", "urines_frequentes", "fatigue", "amaigrissement_inexpliquee", "vision_floue", "plaies_cicatrisation_lente"],
+      "symptoms": ["Soif excessive", "Urines fréquentes", "Fatigue", "Amaigrissement inexpliqué", "Vision floue", "Plaies qui cicatrisent mal"],
       "category": "metabolique",
       "severity": "elevee",
       "product_kit_id": "kit_002",
@@ -33,7 +33,7 @@
     {
       "id": "P003",
       "name": "Anémie",
-      "symptoms": ["fatigue", "palem", "essoufflement", "vertiges", "palpitations", "ongles_cassants"],
+      "symptoms": ["Fatigue", "Pâleur", "Essoufflement", "Vertiges", "Palpitations", "Ongles cassants"],
       "category": "hematologique",
       "severity": "moyenne",
       "product_kit_id": "kit_003",
@@ -48,7 +48,7 @@
     {
       "id": "P004",
       "name": "Prostate (HBP)",
-      "symptoms": ["difficulte_uriner", "besoin_frequent_uriner", "jet_urine_faible", "douleur_miction"],
+      "symptoms": ["Difficulté à uriner", "Besoin fréquent d'uriner (surtout la nuit)", "Jet d'urine faible ou interrompu", "Douleur ou brûlure à la miction"],
       "category": "urologique",
       "severity": "moyenne",
       "product_kit_id": "kit_004",
@@ -63,7 +63,7 @@
     {
       "id": "P005",
       "name": "Asthme",
-      "symptoms": ["essoufflement", "sifflements_respiratoires", "toux_persistante", "oppression_thoracique"],
+      "symptoms": ["Essoufflement", "Sifflements respiratoires", "Toux persistante", "Oppression thoracique"],
       "category": "respiratoire",
       "severity": "elevee",
       "product_kit_id": "kit_005",
@@ -78,7 +78,7 @@
     {
       "id": "P006",
       "name": "Tumeur / Cancer",
-      "symptoms": ["fatigue_persistante", "perte_poids_inexpliquee", "douleurs_localisees", "boule_masse_anormale", "saignements_inhabituels"],
+      "symptoms": ["Fatigue persistante", "Perte de poids inexpliquée", "Douleurs localisées", "Boule ou masse anormale", "Saignements inhabituels"],
       "category": "oncologique",
       "severity": "elevee",
       "product_kit_id": "kit_006",
@@ -93,7 +93,7 @@
     {
       "id": "P007",
       "name": "Perte de poids (rapide et involontaire)",
-      "symptoms": ["amaigrissement_visible", "fatigue", "faiblesse_musculaire", "perte_appetit"],
+      "symptoms": ["Amaigrissement visible", "Fatigue", "Faiblesse musculaire", "Perte d'appétit"],
       "category": "general",
       "severity": "moyenne",
       "product_kit_id": "kit_007",
@@ -108,7 +108,7 @@
     {
       "id": "P008",
       "name": "Épilepsie",
-      "symptoms": ["crises_convulsives", "perte_conscience_temporaire", "tremblements_involontaires", "regard_fixe_absence"],
+      "symptoms": ["Crises convulsives", "Perte de conscience temporaire", "Tremblements involontaires", "Regard fixe ou absence"],
       "category": "neurologique",
       "severity": "elevee",
       "product_kit_id": "kit_008",
@@ -123,7 +123,7 @@
     {
       "id": "P009",
       "name": "Hépatite",
-      "symptoms": ["fatigue", "jaunisse", "urines_foncees", "douleur_abdomen_droit", "nausees", "vomissements"],
+      "symptoms": ["Fatigue", "Jaunisse (peau et yeux jaunes)", "Urines foncées", "Douleur côté droit de l'abdomen", "Nausées / vomissements"],
       "category": "hepatique",
       "severity": "elevee",
       "product_kit_id": "kit_009",
@@ -138,7 +138,7 @@
     {
       "id": "P010",
       "name": "Ulcère",
-      "symptoms": ["douleur_estomac", "brulure_gastrique", "nausees", "perte_appetit", "ballonnements"],
+      "symptoms": ["Douleur à l'estomac", "Brûlure gastrique", "Nausées", "Perte d'appétit", "Ballonnements"],
       "category": "digestif",
       "severity": "moyenne",
       "product_kit_id": "kit_010",
@@ -153,7 +153,7 @@
     {
       "id": "P011",
       "name": "Infertilité féminine",
-      "symptoms": ["difficulte_concevoir", "cycles_menstruels_irreguliers", "douleurs_pelviennes", "regles_abondantes_faibles"],
+      "symptoms": ["Difficulté à concevoir", "Cycles menstruels irréguliers", "Douleurs pelviennes", "Règles très abondantes ou très faibles"],
       "category": "gynecologique",
       "severity": "moyenne",
       "product_kit_id": "kit_011",
@@ -168,7 +168,7 @@
     {
       "id": "P012",
       "name": "Problèmes de vision (yeux)",
-      "symptoms": ["vision_floue", "picotements", "sensibilite_lumiere", "rougeur_demangeaisons_oculaires"],
+      "symptoms": ["Vision floue", "Picotements", "Sensibilité à la lumière", "Rougeur ou démangeaisons oculaires"],
       "category": "ophtalmologique",
       "severity": "moyenne",
       "product_kit_id": "kit_012",
@@ -183,7 +183,7 @@
     {
       "id": "P013",
       "name": "Troubles de l'orgasme féminin",
-      "symptoms": ["difficulte_atteindre_orgasme", "douleur_rapports", "baisse_desir_sexuel"],
+      "symptoms": ["Difficulté à atteindre l'orgasme", "Douleur pendant les rapports", "Baisse de désir sexuel"],
       "category": "gynecologique",
       "severity": "faible",
       "product_kit_id": "kit_013",
@@ -198,7 +198,7 @@
     {
       "id": "P014",
       "name": "Arthrose",
-      "symptoms": ["douleur_articulaire", "raideur", "gonflement_articulations", "diminution_mobilite"],
+      "symptoms": ["Douleur articulaire", "Raideur", "Gonflement des articulations", "Diminution de la mobilité"],
       "category": "rhumatologique",
       "severity": "moyenne",
       "product_kit_id": "kit_014",
@@ -213,7 +213,7 @@
     {
       "id": "P015",
       "name": "Problème cardiaque",
-      "symptoms": ["douleur_poitrine", "essoufflement", "fatigue", "palpitations", "gonflement_pieds_chevilles"],
+      "symptoms": ["Douleur à la poitrine", "Essoufflement", "Fatigue", "Palpitations", "Gonflement des pieds / chevilles"],
       "category": "cardiovasculaire",
       "severity": "elevee",
       "product_kit_id": "kit_015",
@@ -228,7 +228,7 @@
     {
       "id": "P016",
       "name": "Problèmes sexuels masculins",
-      "symptoms": ["dysfunction_erectile", "ejaculation_precoce", "baisse_libido"],
+      "symptoms": ["Dysfonction érectile", "Éjaculation précoce", "Baisse de libido"],
       "category": "urologique",
       "severity": "moyenne",
       "product_kit_id": "kit_016",
@@ -243,7 +243,7 @@
     {
       "id": "P017",
       "name": "Sinusite",
-      "symptoms": ["nez_bouche", "douleur_visage", "ecoulement_nasal", "maux_tete_frontaux"],
+      "symptoms": ["Nez bouché", "Douleur au visage", "Écoulement nasal", "Maux de tête frontaux"],
       "category": "respiratoire",
       "severity": "moyenne",
       "product_kit_id": "kit_017",
@@ -258,7 +258,7 @@
     {
       "id": "P018",
       "name": "Diminution des globules rouges (Hématies)",
-      "symptoms": ["fatigue", "essoufflement", "palem", "palpitations"],
+      "symptoms": ["Fatigue", "Essoufflement", "Pâleur", "Palpitations"],
       "category": "hematologique",
       "severity": "moyenne",
       "product_kit_id": "kit_018",
@@ -273,7 +273,7 @@
     {
       "id": "P019",
       "name": "Goitre",
-      "symptoms": ["gonflement_cou", "difficulte_avaler", "sensation_etouffement", "changements_voix"],
+      "symptoms": ["Gonflement au cou", "Difficulté à avaler", "Sensation d'étouffement", "Changements de voix"],
       "category": "endocrinologique",
       "severity": "moyenne",
       "product_kit_id": "kit_019",
@@ -288,7 +288,7 @@
     {
       "id": "P020",
       "name": "Goutte",
-      "symptoms": ["douleur_articulaire_intense", "rougeur_chaleur_articulation", "gonflement"],
+      "symptoms": ["Douleur articulaire intense (souvent au gros orteil)", "Rougeur et chaleur de l'articulation", "Gonflement"],
       "category": "rhumatologique",
       "severity": "moyenne",
       "product_kit_id": "kit_020",
@@ -303,7 +303,7 @@
     {
       "id": "P021",
       "name": "Paludisme sévère",
-      "symptoms": ["forte_fievre", "frissons", "sueurs_abondantes", "fatigue_extreme", "douleur_musculaire", "confusion"],
+      "symptoms": ["Forte fièvre", "Frissons", "Sueurs abondantes", "Fatigue extrême", "Douleur musculaire", "Confusion (cas graves)"],
       "category": "infectieux",
       "severity": "elevee",
       "product_kit_id": "kit_021",
@@ -318,7 +318,7 @@
     {
       "id": "P022",
       "name": "Fatigue chronique",
-      "symptoms": ["fatigue_persistante", "manque_energie", "difficulte_concentration"],
+      "symptoms": ["Fatigue persistante malgré le repos", "Manque d'énergie", "Difficulté de concentration"],
       "category": "general",
       "severity": "moyenne",
       "product_kit_id": "kit_022",
@@ -333,7 +333,7 @@
     {
       "id": "P023",
       "name": "Baisse du système immunitaire",
-      "symptoms": ["infections_frequentes", "cicatrisation_lente", "fatigue"],
+      "symptoms": ["Infections fréquentes", "Cicatrisation lente", "Fatigue"],
       "category": "immunologique",
       "severity": "moyenne",
       "product_kit_id": "kit_023",
@@ -348,7 +348,7 @@
     {
       "id": "P024",
       "name": "Fibrome / Kyste / Myome",
-      "symptoms": ["douleurs_pelviennes", "regles_abondantes_faibles", "gonflement_bas_ventre", "douleur_rapports"],
+      "symptoms": ["Douleurs pelviennes", "Règles abondantes", "Gonflement du bas-ventre", "Douleur pendant les rapports"],
       "category": "gynecologique",
       "severity": "moyenne",
       "product_kit_id": "kit_024",
@@ -363,7 +363,7 @@
     {
       "id": "P025",
       "name": "Hernie / Hydrocèle",
-      "symptoms": ["grosseur_aine_testicules", "douleur_gene_position_debout"],
+      "symptoms": ["Grosseur au niveau de l'aine ou des testicules", "Douleur ou gêne en position debout ou à l'effort"],
       "category": "chirurgical",
       "severity": "moyenne",
       "product_kit_id": "kit_025",
@@ -378,7 +378,7 @@
     {
       "id": "P026",
       "name": "Maladies virales (SIDA, choléra, COVID, etc.)",
-      "symptoms": ["forte_fievre", "douleurs_musculaires", "fatigue", "symptomes_specifiques_virus"],
+      "symptoms": ["Fièvre", "Douleurs musculaires", "Fatigue", "Symptômes spécifiques selon le virus (diarrhée, toux, etc.)"],
       "category": "infectieux",
       "severity": "elevee",
       "product_kit_id": "kit_026",
@@ -393,7 +393,7 @@
     {
       "id": "P027",
       "name": "Épine calcanéenne",
-      "symptoms": ["douleur_talon", "sensation_piqure_pied"],
+      "symptoms": ["Douleur au talon (surtout au réveil)", "Sensation de piqûre sous le pied"],
       "category": "orthopedique",
       "severity": "moyenne",
       "product_kit_id": "kit_027",
