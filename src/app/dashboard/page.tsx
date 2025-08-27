@@ -170,10 +170,10 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100 flex items-center justify-center">
-        <div className="text-center">
+          <div className="text-center">
           <div className="w-16 h-16 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600">Chargement...</p>
-        </div>
+          </div>
       </div>
     );
   }
@@ -195,9 +195,9 @@ export default function DashboardPage() {
               <Link href="/account" className="text-gray-600 hover:text-orange-600 transition-colors">
                 <UserIcon className="w-6 h-6" />
               </Link>
-          </div>
-          </div>
-      </div>
+              </div>
+            </div>
+              </div>
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -228,7 +228,7 @@ export default function DashboardPage() {
               ))}
               </div>
             </div>
-              </div>
+          </div>
 
         {/* Accès rapide aux services */}
         <div className="mb-16">
@@ -252,7 +252,7 @@ export default function DashboardPage() {
               </Link>
             ))}
             </div>
-          </div>
+              </div>
 
         {/* Fonctionnalités principales */}
         <div className="mb-16">
@@ -265,13 +265,13 @@ export default function DashboardPage() {
               >
                 <div className={`w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
                   <feature.icon className="w-8 h-8 text-white" />
-              </div>
+            </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{feature.title}</h3>
                 <p className="text-gray-600">{feature.subtitle}</p>
-            </div>
-            ))}
               </div>
+            ))}
             </div>
+          </div>
 
         {/* Avantages */}
         <div className="mb-16">
@@ -287,10 +287,10 @@ export default function DashboardPage() {
               </div>
                 <div className="text-left flex-1">
                   <h3 className={`font-bold text-lg ${benefit.color}`}>{benefit.text}</h3>
-            </div>
-          </div>
+      </div>
+        </div>
             ))}
-          </div>
+    </div>
       </div>
 
         {/* Statistiques */}

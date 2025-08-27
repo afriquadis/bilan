@@ -22,7 +22,7 @@ const BottomNavigation = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-violet-200 shadow-xl">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-orange-200 shadow-xl">
       <div className="flex justify-around items-center h-16">
         {navigation.map((item) => {
           const isActive = pathname === item.href;

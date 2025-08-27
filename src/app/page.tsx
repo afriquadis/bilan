@@ -159,7 +159,7 @@ export default function RegisterPage() {
               {errors.general && (
                 <div className="bg-red-50 border border-red-200 rounded-xl p-4">
                   <p className="text-red-600 text-sm">{errors.general}</p>
-                </div>
+            </div>
               )}
               
               {/* Nom complet */}
@@ -210,8 +210,8 @@ export default function RegisterPage() {
                 {errors.email && (
                   <p className="mt-1 text-sm text-red-600 animate-shake">{errors.email}</p>
                 )}
-              </div>
-
+          </div>
+          
               {/* Téléphone */}
               <div>
                 <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
@@ -229,8 +229,8 @@ export default function RegisterPage() {
                     className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 hover:border-orange-300"
                     placeholder="+33 6 12 34 56 78"
                   />
-                </div>
-              </div>
+          </div>
+          </div>
           
               {/* Mot de passe */}
               <div>

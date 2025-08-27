@@ -129,7 +129,7 @@ export default function AdminPage() {
             <div>
               <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
                 AFRIQUADIS - Administration
-              </h1>
+          </h1>
               <p className="text-sm text-gray-600">Panneau d'administration</p>
             </div>
             <div className="flex items-center space-x-4">
@@ -209,7 +209,7 @@ export default function AdminPage() {
                   </div>
                   <DocumentTextIcon className="w-12 h-12 text-orange-500" />
                 </div>
-              </div>
+            </div>
               
               <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60">
                 <div className="flex items-center justify-between">
@@ -277,7 +277,7 @@ export default function AdminPage() {
                             <button className="text-red-600 hover:text-red-900">
                               <TrashIcon className="w-4 h-4" />
                             </button>
-                          </div>
+        </div>
                         </td>
                       </tr>
                     ))}
