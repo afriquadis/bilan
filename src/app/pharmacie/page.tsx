@@ -110,6 +110,7 @@ export default function PharmaciePage() {
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
+            {/* Logo et titre */}
             <div className="flex items-center space-x-3">
               <img 
                 src="/logo/afriquadis-logo.jpeg" 
@@ -124,6 +125,7 @@ export default function PharmaciePage() {
               </div>
             </div>
             
+            {/* Navigation */}
             <div className="flex items-center space-x-4">
               <button
                 onClick={() => router.push('/dashboard')}

@@ -119,7 +119,7 @@ export default function LoginPage() {
       <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           
-          {/* Titre centré */}
+          {/* Logo et titre centré */}
           <div className="text-center mb-8 animate-fade-in">
             <div className="flex justify-center mb-4">
               <div className="flex items-center space-x-3">

@@ -358,22 +358,22 @@ export default function SessionPage() {
       <header className="bg-white/95 backdrop-blur-xl shadow-xl border-b border-white/60 sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3">
-                <img 
-                  src="/logo/afriquadis-logo.jpeg" 
-                  alt="AFRIQUADIS Logo" 
-                  className="h-12 w-auto"
-                />
-                <div>
-                  <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-                    AFRIQUADIS
-                  </h1>
-                  <p className="text-sm text-gray-600 font-medium">Réseau social communautaire</p>
-                </div>
+            {/* Logo et titre */}
+            <div className="flex items-center space-x-3">
+              <img 
+                src="/logo/afriquadis-logo.jpeg" 
+                alt="AFRIQUADIS Logo" 
+                className="h-12 w-auto"
+              />
+              <div>
+                <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+                  AFRIQUADIS
+                </h1>
+                <p className="text-sm text-gray-600 font-medium">Réseau social communautaire</p>
               </div>
             </div>
             
+            {/* Profil utilisateur et navigation */}
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-blue-500 flex items-center justify-center shadow-lg">

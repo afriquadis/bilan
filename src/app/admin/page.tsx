@@ -131,6 +131,7 @@ export default function AdminPage() {
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
+            {/* Logo et titre */}
             <div className="flex items-center space-x-3">
               <img 
                 src="/logo/afriquadis-logo.jpeg" 
@@ -144,6 +145,8 @@ export default function AdminPage() {
                 <p className="text-sm text-gray-600">Panneau d'administration</p>
               </div>
             </div>
+            
+            {/* Utilisateur et déconnexion */}
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600">Connecté en tant que {user.name}</span>
               <button

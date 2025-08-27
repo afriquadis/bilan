@@ -149,10 +149,12 @@ export default function AccountPage() {
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
+            {/* Navigation et logo */}
             <div className="flex items-center space-x-4">
               <button
                 onClick={() => router.push('/dashboard')}
                 className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                title="Retour au dashboard"
               >
                 <ArrowLeftIcon className="w-6 h-6 text-gray-600" />
               </button>
