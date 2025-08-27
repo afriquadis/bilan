@@ -77,6 +77,14 @@ export default function DashboardPage() {
       description: 'Réseau social AFRIQUADIS'
     },
     {
+      id: 'pharmacie',
+      name: 'Pharmacie',
+      icon: ShoppingCartIcon,
+      color: 'bg-gradient-to-r from-green-500 to-emerald-500',
+      href: '/pharmacie',
+      description: 'Produits de santé AFRIQUADIS'
+    },
+    {
       id: 'consultation',
       name: 'Dr. AfriHealth',
       icon: ChatBubbleLeftRightIcon,

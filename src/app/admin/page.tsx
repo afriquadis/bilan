@@ -14,9 +14,11 @@ import {
   PencilIcon,
   TrashIcon,
   PlusIcon,
-  ExclamationTriangleIcon
+  ExclamationTriangleIcon,
+  CubeIcon
 } from '@heroicons/react/24/outline';
 import PathologyManagement from '@/components/PathologyManagement';
+import ProductManagement from '@/components/ProductManagement';
 
 interface User {
   id: string;
@@ -157,6 +159,7 @@ export default function AdminPage() {
               { id: 'dashboard', name: 'Tableau de bord', icon: ChartBarIcon },
               { id: 'users', name: 'Utilisateurs', icon: UserGroupIcon },
               { id: 'pathologies', name: 'Pathologies', icon: ExclamationTriangleIcon },
+              { id: 'products', name: 'Produits', icon: CubeIcon },
               { id: 'diagnostics', name: 'Diagnostics', icon: DocumentTextIcon },
               { id: 'orders', name: 'Commandes', icon: ShoppingCartIcon },
               { id: 'settings', name: 'Paramètres', icon: CogIcon }
@@ -294,6 +297,12 @@ export default function AdminPage() {
         {activeTab === 'pathologies' && (
           <div className="space-y-8">
             <PathologyManagement />
+          </div>
+        )}
+
+        {activeTab === 'products' && (
+          <div className="space-y-8">
+            <ProductManagement />
           </div>
         )}
 
