@@ -7,16 +7,17 @@ import {
   MagnifyingGlassIcon, 
   ChatBubbleLeftRightIcon,
   ShoppingCartIcon,
-  UserIcon
+  UserIcon,
+  UserGroupIcon
 } from '@heroicons/react/24/outline';
 
 const BottomNavigation = () => {
   const pathname = usePathname();
 
   const navigation = [
-    { name: 'Accueil', href: '/', icon: HomeIcon },
+    { name: 'Accueil', href: '/dashboard', icon: HomeIcon },
     { name: 'Diagnostic', href: '/diagnostic', icon: MagnifyingGlassIcon },
-    { name: 'Consultation', href: '/consultation', icon: ChatBubbleLeftRightIcon },
+    { name: 'Session', href: '/session', icon: UserGroupIcon },
     { name: 'Produits', href: '/cart', icon: ShoppingCartIcon },
     { name: 'Compte', href: '/account', icon: UserIcon },
   ];
@@ -34,8 +35,8 @@ const BottomNavigation = () => {
               href={item.href}
               className={`flex flex-col items-center justify-center flex-1 py-2 transition-all duration-300 ${
                 isActive
-                  ? 'text-[#7c3aed]'
-                  : 'text-gray-500 hover:text-[#7c3aed]'
+                  ? 'text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-blue-500'
+                  : 'text-gray-500 hover:text-orange-500'
               }`}
             >
               <Icon className={`w-6 h-6 mb-1 transition-all duration-300 ${
@@ -49,7 +50,7 @@ const BottomNavigation = () => {
               
               {/* Indicateur actif */}
               {isActive && (
-                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-[#7c3aed] rounded-t-full"></div>
+                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-t-full"></div>
               )}
             </Link>
           );

@@ -181,6 +181,31 @@ exports.Prisma.DiagnosticDraftScalarFieldEnum = {
   diagnosticDate: 'diagnosticDate'
 };
 
+exports.Prisma.PostScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  content: 'content',
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CommentScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  userId: 'userId',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LikeScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -213,7 +238,10 @@ exports.Prisma.ModelName = {
   Order: 'Order',
   Message: 'Message',
   Bilan: 'Bilan',
-  DiagnosticDraft: 'DiagnosticDraft'
+  DiagnosticDraft: 'DiagnosticDraft',
+  Post: 'Post',
+  Comment: 'Comment',
+  Like: 'Like'
 };
 
 /**

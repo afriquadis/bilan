@@ -8,7 +8,7 @@ export function middleware(request: NextRequest) {
   const publicPages = ['/', '/login'];
   
   // Pages protégées (nécessitent une authentification)
-  const protectedPages = ['/dashboard', '/diagnostic', '/consultation', '/cart', '/account', '/admin'];
+  const protectedPages = ['/dashboard', '/diagnostic', '/consultation', '/cart', '/account', '/admin', '/session'];
   
   // Vérifier si l'utilisateur est sur une page protégée
   const isProtectedPage = protectedPages.some(page => pathname.startsWith(page));

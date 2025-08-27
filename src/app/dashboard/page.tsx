@@ -68,6 +68,14 @@ export default function DashboardPage() {
       description: 'Analysez vos symptômes'
     },
     {
+      id: 'session',
+      name: 'Session Communautaire',
+      icon: UserGroupIcon,
+      color: 'bg-gradient-to-r from-blue-500 to-green-500',
+      href: '/session',
+      description: 'Réseau social AFRIQUADIS'
+    },
+    {
       id: 'consultation',
       name: 'Dr. AfriHealth',
       icon: ChatBubbleLeftRightIcon,
