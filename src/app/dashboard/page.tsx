@@ -141,12 +141,11 @@ export default function DashboardPage() {
       bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
     },
     {
-      icon: UserIcon,
-      title: 'Mon Compte',
-      subtitle: 'Gérer mon profil',
-      color: 'from-purple-500 to-violet-500',
-      bgColor: 'bg-gradient-to-br from-purple-50 to-violet-50',
-      href: '/account'
+      icon: ShieldCheckIcon,
+      title: 'Sécurisé',
+      subtitle: 'Confidentiel',
+      color: 'from-orange-500 to-blue-500',
+      bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
     }
   ];
 
@@ -247,6 +246,29 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
+
+        {/* Mon Compte - Section dédiée */}
+        <div className="mb-16">
+          <div className="max-w-md mx-auto">
+            <Link href="/account" className="group block">
+              <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-8 shadow-xl border border-white/60 hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                <div className="flex items-center space-x-6">
+                  <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-violet-500 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                    <UserIcon className="w-10 h-10 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">Mon Compte</h3>
+                    <p className="text-gray-600 mb-4 text-lg">Gérer mon profil et mes paramètres</p>
+                    <div className="flex items-center text-purple-600 group-hover:text-purple-700 transition-colors">
+                      <span className="font-semibold text-lg">Accéder</span>
+                      <ArrowRightIcon className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </div>
+        </div>
 
         {/* Services Principaux */}
         <div className="mb-16">
