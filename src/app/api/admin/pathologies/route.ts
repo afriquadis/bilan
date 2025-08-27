@@ -6,7 +6,9 @@ import { verifyToken } from '@/lib/auth';
 export async function GET(request: NextRequest) {
   try {
     // Vérifier l'authentification admin
-    const token = request.cookies.get('auth-token')?.value;
+    const authorization = request.headers.get('authorization');
+    const token = authorization?.split(' ')[1];
+    
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
@@ -53,7 +55,9 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     // Vérifier l'authentification admin
-    const token = request.cookies.get('auth-token')?.value;
+    const authorization = request.headers.get('authorization');
+    const token = authorization?.split(' ')[1];
+    
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
@@ -114,7 +118,9 @@ export async function POST(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     // Vérifier l'authentification admin
-    const token = request.cookies.get('auth-token')?.value;
+    const authorization = request.headers.get('authorization');
+    const token = authorization?.split(' ')[1];
+    
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
@@ -175,7 +181,9 @@ export async function PUT(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   try {
     // Vérifier l'authentification admin
-    const token = request.cookies.get('auth-token')?.value;
+    const authorization = request.headers.get('authorization');
+    const token = authorization?.split(' ')[1];
+    
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
