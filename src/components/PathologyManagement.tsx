@@ -58,10 +58,9 @@ export default function PathologyManagement() {
   const loadPathologies = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem('auth-token');
       const response = await fetch('/api/admin/pathologies', {
+        credentials: 'include',
         headers: {
-          'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
         }
       });
@@ -131,11 +130,10 @@ export default function PathologyManagement() {
     }
 
     try {
-      const token = localStorage.getItem('auth-token');
       const response = await fetch('/api/admin/pathologies', {
         method: 'POST',
+        credentials: 'include',
         headers: {
-          'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -170,11 +168,10 @@ export default function PathologyManagement() {
     }
 
     try {
-      const token = localStorage.getItem('auth-token');
       const response = await fetch('/api/admin/pathologies', {
         method: 'PUT',
+        credentials: 'include',
         headers: {
-          'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -208,11 +205,10 @@ export default function PathologyManagement() {
     }
 
     try {
-      const token = localStorage.getItem('auth-token');
       const response = await fetch(`/api/admin/pathologies?id=${id}`, {
         method: 'DELETE',
+        credentials: 'include',
         headers: {
-          'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
       });

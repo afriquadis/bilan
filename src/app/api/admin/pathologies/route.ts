@@ -4,9 +4,12 @@ import { verifyToken } from '@/lib/auth';
 // GET - Récupérer toutes les pathologies
 export async function GET(request: NextRequest) {
   try {
-    // Vérifier l'authentification admin
+    // Vérifier l'authentification admin (support cookies et headers)
     const authorization = request.headers.get('authorization');
-    const token = authorization?.split(' ')[1];
+    const tokenFromHeader = authorization?.split(' ')[1];
+    const tokenFromCookie = request.cookies.get('auth-token')?.value;
+    
+    const token = tokenFromHeader || tokenFromCookie;
     
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
@@ -53,9 +56,12 @@ export async function GET(request: NextRequest) {
 // POST - Ajouter une nouvelle pathologie
 export async function POST(request: NextRequest) {
   try {
-    // Vérifier l'authentification admin
+    // Vérifier l'authentification admin (support cookies et headers)
     const authorization = request.headers.get('authorization');
-    const token = authorization?.split(' ')[1];
+    const tokenFromHeader = authorization?.split(' ')[1];
+    const tokenFromCookie = request.cookies.get('auth-token')?.value;
+    
+    const token = tokenFromHeader || tokenFromCookie;
     
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
@@ -116,9 +122,12 @@ export async function POST(request: NextRequest) {
 // PUT - Modifier une pathologie existante
 export async function PUT(request: NextRequest) {
   try {
-    // Vérifier l'authentification admin
+    // Vérifier l'authentification admin (support cookies et headers)
     const authorization = request.headers.get('authorization');
-    const token = authorization?.split(' ')[1];
+    const tokenFromHeader = authorization?.split(' ')[1];
+    const tokenFromCookie = request.cookies.get('auth-token')?.value;
+    
+    const token = tokenFromHeader || tokenFromCookie;
     
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
@@ -179,9 +188,12 @@ export async function PUT(request: NextRequest) {
 // DELETE - Supprimer une pathologie
 export async function DELETE(request: NextRequest) {
   try {
-    // Vérifier l'authentification admin
+    // Vérifier l'authentification admin (support cookies et headers)
     const authorization = request.headers.get('authorization');
-    const token = authorization?.split(' ')[1];
+    const tokenFromHeader = authorization?.split(' ')[1];
+    const tokenFromCookie = request.cookies.get('auth-token')?.value;
+    
+    const token = tokenFromHeader || tokenFromCookie;
     
     if (!token) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
