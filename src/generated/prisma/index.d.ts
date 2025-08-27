@@ -1903,6 +1903,7 @@ export namespace Prisma {
     name: string | null
     phone: string | null
     passwordHash: string | null
+    profileImage: string | null
     createdAt: Date | null
     lastLogin: Date | null
     prefLang: string | null
@@ -1916,6 +1917,7 @@ export namespace Prisma {
     name: string | null
     phone: string | null
     passwordHash: string | null
+    profileImage: string | null
     createdAt: Date | null
     lastLogin: Date | null
     prefLang: string | null
@@ -1929,6 +1931,7 @@ export namespace Prisma {
     name: number
     phone: number
     passwordHash: number
+    profileImage: number
     createdAt: number
     lastLogin: number
     prefLang: number
@@ -1944,6 +1947,7 @@ export namespace Prisma {
     name?: true
     phone?: true
     passwordHash?: true
+    profileImage?: true
     createdAt?: true
     lastLogin?: true
     prefLang?: true
@@ -1957,6 +1961,7 @@ export namespace Prisma {
     name?: true
     phone?: true
     passwordHash?: true
+    profileImage?: true
     createdAt?: true
     lastLogin?: true
     prefLang?: true
@@ -1970,6 +1975,7 @@ export namespace Prisma {
     name?: true
     phone?: true
     passwordHash?: true
+    profileImage?: true
     createdAt?: true
     lastLogin?: true
     prefLang?: true
@@ -2056,6 +2062,7 @@ export namespace Prisma {
     name: string | null
     phone: string | null
     passwordHash: string | null
+    profileImage: string | null
     createdAt: Date
     lastLogin: Date
     prefLang: string
@@ -2086,6 +2093,7 @@ export namespace Prisma {
     name?: boolean
     phone?: boolean
     passwordHash?: boolean
+    profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
     prefLang?: boolean
@@ -2107,6 +2115,7 @@ export namespace Prisma {
     name?: boolean
     phone?: boolean
     passwordHash?: boolean
+    profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
     prefLang?: boolean
@@ -2120,6 +2129,7 @@ export namespace Prisma {
     name?: boolean
     phone?: boolean
     passwordHash?: boolean
+    profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
     prefLang?: boolean
@@ -2133,6 +2143,7 @@ export namespace Prisma {
     name?: boolean
     phone?: boolean
     passwordHash?: boolean
+    profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
     prefLang?: boolean
@@ -2140,7 +2151,7 @@ export namespace Prisma {
     prefNotif?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "phone" | "passwordHash" | "createdAt" | "lastLogin" | "prefLang" | "prefEmail" | "prefNotif", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "phone" | "passwordHash" | "profileImage" | "createdAt" | "lastLogin" | "prefLang" | "prefEmail" | "prefNotif", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orders?: boolean | User$ordersArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
@@ -2171,6 +2182,7 @@ export namespace Prisma {
       name: string | null
       phone: string | null
       passwordHash: string | null
+      profileImage: string | null
       createdAt: Date
       lastLogin: Date
       prefLang: string
@@ -2611,6 +2623,7 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly phone: FieldRef<"User", 'String'>
     readonly passwordHash: FieldRef<"User", 'String'>
+    readonly profileImage: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly lastLogin: FieldRef<"User", 'DateTime'>
     readonly prefLang: FieldRef<"User", 'String'>
@@ -13156,6 +13169,7 @@ export namespace Prisma {
     name: 'name',
     phone: 'phone',
     passwordHash: 'passwordHash',
+    profileImage: 'profileImage',
     createdAt: 'createdAt',
     lastLogin: 'lastLogin',
     prefLang: 'prefLang',
@@ -13388,6 +13402,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     phone?: StringNullableFilter<"User"> | string | null
     passwordHash?: StringNullableFilter<"User"> | string | null
+    profileImage?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     lastLogin?: DateTimeFilter<"User"> | Date | string
     prefLang?: StringFilter<"User"> | string
@@ -13408,6 +13423,7 @@ export namespace Prisma {
     name?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     passwordHash?: SortOrderInput | SortOrder
+    profileImage?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
     prefLang?: SortOrder
@@ -13431,6 +13447,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     phone?: StringNullableFilter<"User"> | string | null
     passwordHash?: StringNullableFilter<"User"> | string | null
+    profileImage?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     lastLogin?: DateTimeFilter<"User"> | Date | string
     prefLang?: StringFilter<"User"> | string
@@ -13451,6 +13468,7 @@ export namespace Prisma {
     name?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     passwordHash?: SortOrderInput | SortOrder
+    profileImage?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
     prefLang?: SortOrder
@@ -13470,6 +13488,7 @@ export namespace Prisma {
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
     phone?: StringNullableWithAggregatesFilter<"User"> | string | null
     passwordHash?: StringNullableWithAggregatesFilter<"User"> | string | null
+    profileImage?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     lastLogin?: DateTimeWithAggregatesFilter<"User"> | Date | string
     prefLang?: StringWithAggregatesFilter<"User"> | string
@@ -14088,6 +14107,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -14108,6 +14128,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -14128,6 +14149,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -14148,6 +14170,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -14168,6 +14191,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -14181,6 +14205,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -14194,6 +14219,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -14954,6 +14980,7 @@ export namespace Prisma {
     name?: SortOrder
     phone?: SortOrder
     passwordHash?: SortOrder
+    profileImage?: SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
     prefLang?: SortOrder
@@ -14967,6 +14994,7 @@ export namespace Prisma {
     name?: SortOrder
     phone?: SortOrder
     passwordHash?: SortOrder
+    profileImage?: SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
     prefLang?: SortOrder
@@ -14980,6 +15008,7 @@ export namespace Prisma {
     name?: SortOrder
     phone?: SortOrder
     passwordHash?: SortOrder
+    profileImage?: SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
     prefLang?: SortOrder
@@ -16928,6 +16957,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -16947,6 +16977,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17007,6 +17038,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17026,6 +17058,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17073,6 +17106,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17092,6 +17126,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17127,6 +17162,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17146,6 +17182,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17165,6 +17202,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17184,6 +17222,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17219,6 +17258,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17238,6 +17278,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17257,6 +17298,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17276,6 +17318,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17311,6 +17354,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17330,6 +17374,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17349,6 +17394,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17368,6 +17414,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17449,6 +17496,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17468,6 +17516,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17544,6 +17593,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17563,6 +17613,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17629,6 +17680,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17648,6 +17700,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17692,6 +17745,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17711,6 +17765,7 @@ export namespace Prisma {
     name?: string | null
     phone?: string | null
     passwordHash?: string | null
+    profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
     prefLang?: string
@@ -17777,6 +17832,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string
@@ -17796,6 +17852,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
     prefLang?: StringFieldUpdateOperationsInput | string

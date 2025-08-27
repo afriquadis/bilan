@@ -209,9 +209,22 @@ export default function DashboardPage() {
               AFRIQUADIS
             </h1>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-600 font-medium">
-                Bonjour, {user.name ? user.name.split(' ')[0] : 'Utilisateur'}
-              </span>
+              <Link href="/account" className="flex items-center space-x-3 hover:bg-gray-100 rounded-xl p-2 transition-colors">
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-blue-500 flex items-center justify-center shadow-lg">
+                  {user.profileImage ? (
+                    <img
+                      src={user.profileImage}
+                      alt="Photo de profil"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <UserIcon className="w-6 h-6 text-white" />
+                  )}
+                </div>
+                <span className="text-sm text-gray-600 font-medium">
+                  Bonjour, {user.name ? user.name.split(' ')[0] : 'Utilisateur'}
+                </span>
+              </Link>
               </div>
             </div>
               </div>

@@ -8,7 +8,8 @@ import {
   ShareIcon,
   PhotoIcon,
   XMarkIcon,
-  PlusIcon
+  PlusIcon,
+  UserIcon
 } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import CommentSection from '@/components/CommentSection';
@@ -17,6 +18,7 @@ interface User {
   id: string;
   name: string;
   email: string;
+  profileImage?: string;
 }
 
 interface Post {
@@ -200,9 +202,22 @@ export default function SessionPage() {
             </div>
             
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-600 font-medium">
-                Bonjour, {user.name?.split(' ')[0] || 'Utilisateur'}
-              </span>
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-blue-500 flex items-center justify-center shadow-lg">
+                  {user.profileImage ? (
+                    <img
+                      src={user.profileImage}
+                      alt="Photo de profil"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <UserIcon className="w-6 h-6 text-white" />
+                  )}
+                </div>
+                <span className="text-sm text-gray-600 font-medium">
+                  Bonjour, {user.name?.split(' ')[0] || 'Utilisateur'}
+                </span>
+              </div>
               <button
                 onClick={() => router.push('/dashboard')}
                 className="px-6 py-3 bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-xl hover:from-orange-600 hover:to-blue-600 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
