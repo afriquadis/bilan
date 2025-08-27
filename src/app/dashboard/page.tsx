@@ -122,7 +122,7 @@ export default function DashboardPage() {
     {
       icon: CogIcon,
       title: 'IA Avancée',
-      subtitle: '4 pathologies',
+      subtitle: '27 pathologies',
       color: 'from-orange-500 to-blue-500',
       bgColor: 'bg-gradient-to-br from-orange-50 to-blue-50'
     },
