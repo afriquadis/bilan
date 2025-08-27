@@ -4,7 +4,10 @@ import { useState } from 'react';
 import { 
   ChatBubbleLeftIcon,
   PaperAirplaneIcon,
-  XMarkIcon
+  XMarkIcon,
+  PencilIcon,
+  TrashIcon,
+  CheckIcon
 } from '@heroicons/react/24/outline';
 
 interface Comment {
@@ -21,9 +24,27 @@ interface CommentSectionProps {
   postId: string;
   comments: Comment[];
   onCommentAdded: () => void;
+  isAdmin?: boolean;
+  onDeleteComment?: (commentId: string) => void;
+  onEditComment?: (comment: Comment) => void;
+  onSaveCommentEdit?: (commentId: string, content: string) => void;
+  editingComment?: string | null;
+  editCommentContent?: string;
+  onEditCommentContentChange?: (content: string) => void;
 }
 
-export default function CommentSection({ postId, comments, onCommentAdded }: CommentSectionProps) {
+export default function CommentSection({ 
+  postId, 
+  comments, 
+  onCommentAdded,
+  isAdmin = false,
+  onDeleteComment,
+  onEditComment,
+  onSaveCommentEdit,
+  editingComment,
+  editCommentContent = '',
+  onEditCommentContentChange
+}: CommentSectionProps) {
   const [showComments, setShowComments] = useState(false);
   const [newComment, setNewComment] = useState('');
   const [posting, setPosting] = useState(false);
@@ -129,12 +150,58 @@ export default function CommentSection({ postId, comments, onCommentAdded }: Com
                   </div>
                   <div className="flex-1">
                     <div className="bg-gray-50 rounded-xl p-3">
-                      <p className="text-sm font-medium text-gray-900 mb-1">
-                        {comment.user.name}
-                      </p>
-                      <p className="text-sm text-gray-700">
-                        {comment.content}
-                      </p>
+                      <div className="flex items-center justify-between mb-1">
+                        <p className="text-sm font-medium text-gray-900">
+                          {comment.user.name}
+                        </p>
+                        {isAdmin && (
+                          <div className="flex items-center space-x-1">
+                            <button
+                              onClick={() => onEditComment?.(comment)}
+                              className="p-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                              title="Modifier le commentaire"
+                            >
+                              <PencilIcon className="w-3 h-3" />
+                            </button>
+                            <button
+                              onClick={() => onDeleteComment?.(comment.id)}
+                              className="p-1 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                              title="Supprimer le commentaire"
+                            >
+                              <TrashIcon className="w-3 h-3" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                      
+                      {editingComment === comment.id ? (
+                        <div className="space-y-2">
+                          <textarea
+                            value={editCommentContent}
+                            onChange={(e) => onEditCommentContentChange?.(e.target.value)}
+                            className="w-full p-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none"
+                            rows={2}
+                          />
+                          <div className="flex justify-end space-x-2">
+                            <button
+                              onClick={() => onEditComment?.(comment)}
+                              className="px-3 py-1 text-xs text-gray-600 hover:text-gray-800 transition-colors"
+                            >
+                              Annuler
+                            </button>
+                            <button
+                              onClick={() => onSaveCommentEdit?.(comment.id, editCommentContent)}
+                              className="px-3 py-1 text-xs bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-lg hover:from-orange-600 hover:to-blue-600 transition-all duration-200"
+                            >
+                              <CheckIcon className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-sm text-gray-700">
+                          {comment.content}
+                        </p>
+                      )}
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
                       {formatTimeAgo(comment.createdAt)}

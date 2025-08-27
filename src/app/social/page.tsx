@@ -9,7 +9,10 @@ import {
   PhotoIcon,
   XMarkIcon,
   PlusIcon,
-  UserIcon
+  UserIcon,
+  PencilIcon,
+  TrashIcon,
+  CheckIcon
 } from '@heroicons/react/24/outline';
 import AfriquadisLogo from '@/components/AfriquadisLogo';
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
@@ -61,6 +64,10 @@ export default function SessionPage() {
   const [uploadingImage, setUploadingImage] = useState(false);
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [posting, setPosting] = useState(false);
+  const [editingPost, setEditingPost] = useState<string | null>(null);
+  const [editingComment, setEditingComment] = useState<string | null>(null);
+  const [editPostContent, setEditPostContent] = useState('');
+  const [editCommentContent, setEditCommentContent] = useState('');
 
   useEffect(() => {
     checkAuth();
@@ -199,6 +206,123 @@ export default function SessionPage() {
       }
     } catch (error) {
       console.error('Erreur lors du like:', error);
+    }
+  };
+
+  // Fonctions admin
+  const handleDeletePost = async (postId: string) => {
+    if (!confirm('Êtes-vous sûr de vouloir supprimer ce post ?')) return;
+    
+    try {
+      const token = localStorage.getItem('auth-token');
+      const response = await fetch(`/api/admin/social/posts/${postId}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      if (response.ok) {
+        loadPosts();
+        alert('Post supprimé avec succès');
+      } else {
+        alert('Erreur lors de la suppression du post');
+      }
+    } catch (error) {
+      console.error('Erreur lors de la suppression du post:', error);
+      alert('Erreur lors de la suppression du post');
+    }
+  };
+
+  const handleEditPost = (post: Post) => {
+    setEditingPost(post.id);
+    setEditPostContent(post.content);
+  };
+
+  const handleSavePostEdit = async (postId: string) => {
+    try {
+      const token = localStorage.getItem('auth-token');
+      const response = await fetch(`/api/admin/social/posts/${postId}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          content: editPostContent
+        })
+      });
+      
+      if (response.ok) {
+        setEditingPost(null);
+        setEditPostContent('');
+        loadPosts();
+        alert('Post modifié avec succès');
+      } else {
+        alert('Erreur lors de la modification du post');
+      }
+    } catch (error) {
+      console.error('Erreur lors de la modification du post:', error);
+      alert('Erreur lors de la modification du post');
+    }
+  };
+
+  const handleDeleteComment = async (commentId: string) => {
+    if (!confirm('Êtes-vous sûr de vouloir supprimer ce commentaire ?')) return;
+    
+    try {
+      const token = localStorage.getItem('auth-token');
+      const response = await fetch(`/api/admin/social/comments/${commentId}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      if (response.ok) {
+        loadPosts();
+        alert('Commentaire supprimé avec succès');
+      } else {
+        alert('Erreur lors de la suppression du commentaire');
+      }
+    } catch (error) {
+      console.error('Erreur lors de la suppression du commentaire:', error);
+      alert('Erreur lors de la suppression du commentaire');
+    }
+  };
+
+  const handleEditComment = (comment: any) => {
+    setEditingComment(comment.id);
+    setEditCommentContent(comment.content);
+  };
+
+  const handleSaveCommentEdit = async (commentId: string, content: string) => {
+    try {
+      const token = localStorage.getItem('auth-token');
+      const response = await fetch(`/api/admin/social/comments/${commentId}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          content: content
+        })
+      });
+      
+      if (response.ok) {
+        setEditingComment(null);
+        setEditCommentContent('');
+        loadPosts();
+        alert('Commentaire modifié avec succès');
+      } else {
+        alert('Erreur lors de la modification du commentaire');
+      }
+    } catch (error) {
+      console.error('Erreur lors de la modification du commentaire:', error);
+      alert('Erreur lors de la modification du commentaire');
     }
   };
 
@@ -426,31 +550,83 @@ export default function SessionPage() {
             posts.map((post) => (
               <div key={post.id} className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-200 border border-white/60">
                 {/* Post Header */}
-                <div className="flex items-center space-x-3 mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-blue-500 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">
-                      {post.user.name.charAt(0).toUpperCase()}
-                    </span>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-blue-500 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">
+                        {post.user.name.charAt(0).toUpperCase()}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">{post.user.name}</h3>
+                      <p className="text-sm text-gray-500">{formatTimeAgo(post.createdAt)}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">{post.user.name}</h3>
-                    <p className="text-sm text-gray-500">{formatTimeAgo(post.createdAt)}</p>
-                  </div>
+                  
+                  {/* Boutons Admin */}
+                  {user?.isAdmin && (
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => handleEditPost(post)}
+                        className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors"
+                        title="Modifier le post"
+                      >
+                        <PencilIcon className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleDeletePost(post.id)}
+                        className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors"
+                        title="Supprimer le post"
+                      >
+                        <TrashIcon className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* Post Content */}
                 <div className="mb-4">
-                  <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">
-                    {post.content}
-                  </p>
-                  {post.imageUrl && (
-                    <div className="mt-4">
-                      <img
-                        src={post.imageUrl}
-                        alt="Post image"
-                        className="w-full max-w-md rounded-xl shadow-md"
+                  {editingPost === post.id ? (
+                    <div className="space-y-3">
+                      <textarea
+                        value={editPostContent}
+                        onChange={(e) => setEditPostContent(e.target.value)}
+                        className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none"
+                        rows={3}
                       />
+                      <div className="flex justify-end space-x-2">
+                        <button
+                          onClick={() => {
+                            setEditingPost(null);
+                            setEditPostContent('');
+                          }}
+                          className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+                        >
+                          Annuler
+                        </button>
+                        <button
+                          onClick={() => handleSavePostEdit(post.id)}
+                          className="px-4 py-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-xl hover:from-orange-600 hover:to-blue-600 transition-all duration-200"
+                        >
+                          <CheckIcon className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
+                  ) : (
+                    <>
+                      <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">
+                        {post.content}
+                      </p>
+                      {post.imageUrl && (
+                        <div className="mt-4">
+                          <img
+                            src={post.imageUrl}
+                            alt="Post image"
+                            className="w-full max-w-md rounded-xl shadow-md"
+                          />
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
 
@@ -475,6 +651,13 @@ export default function SessionPage() {
                       postId={post.id}
                       comments={post.comments}
                       onCommentAdded={loadPosts}
+                      isAdmin={user?.isAdmin}
+                      onDeleteComment={handleDeleteComment}
+                      onEditComment={handleEditComment}
+                      onSaveCommentEdit={handleSaveCommentEdit}
+                      editingComment={editingComment}
+                      editCommentContent={editCommentContent}
+                      onEditCommentContentChange={setEditCommentContent}
                     />
 
                     <button className="flex items-center space-x-2 text-gray-600 hover:text-green-500 transition-colors">
