@@ -69,11 +69,11 @@ export default function DashboardPage() {
       description: 'Analysez vos symptômes'
     },
     {
-      id: 'session',
-      name: 'Session Communautaire',
+      id: 'social',
+      name: 'Réseau Social',
       icon: UserGroupIcon,
       color: 'bg-gradient-to-r from-blue-500 to-green-500',
-      href: '/session',
+      href: '/social',
       description: 'Réseau social AFRIQUADIS'
     },
     {

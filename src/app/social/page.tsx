@@ -84,7 +84,7 @@ export default function SessionPage() {
   const loadPosts = async () => {
     try {
       const token = localStorage.getItem('auth-token');
-      const response = await fetch('/api/session/posts', {
+      const response = await fetch('/api/social/posts', {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -115,7 +115,7 @@ export default function SessionPage() {
         formData.append('image', newPostImage);
       }
       
-      const response = await fetch('/api/session/posts', {
+      const response = await fetch('/api/social/posts', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -139,7 +139,7 @@ export default function SessionPage() {
   const handleLike = async (postId: string) => {
     try {
       const token = localStorage.getItem('auth-token');
-      const response = await fetch(`/api/session/posts/${postId}/like`, {
+      const response = await fetch(`/api/social/posts/${postId}/like`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

@@ -37,7 +37,7 @@ export default function CommentSection({ postId, comments, onCommentAdded }: Com
     
     try {
       const token = localStorage.getItem('auth-token');
-      const response = await fetch(`/api/session/posts/${postId}/comments`, {
+      const response = await fetch(`/api/social/posts/${postId}/comments`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
