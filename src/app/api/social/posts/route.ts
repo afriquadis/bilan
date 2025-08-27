@@ -91,21 +91,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Token invalide' }, { status: 401 });
     }
 
-    // Récupérer les données du formulaire
-    const formData = await request.formData();
-    const content = formData.get('content') as string;
-    const imageFile = formData.get('image') as File;
+    // Récupérer les données JSON
+    const { content, imageUrl } = await request.json();
 
     if (!content || !content.trim()) {
       return NextResponse.json({ error: 'Le contenu est requis' }, { status: 400 });
-    }
-
-    // Traitement de l'image (optionnel)
-    let imageUrl = null;
-    if (imageFile && imageFile.size > 0) {
-      // Pour l'instant, on stocke juste le nom du fichier
-      // Dans un vrai projet, vous voudriez uploader vers un service comme AWS S3
-      imageUrl = `/uploads/${Date.now()}-${imageFile.name}`;
     }
 
     // Créer le post

@@ -57,6 +57,8 @@ export default function SessionPage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [newPostContent, setNewPostContent] = useState('');
   const [newPostImage, setNewPostImage] = useState<File | null>(null);
+  const [newPostImageUrl, setNewPostImageUrl] = useState<string>('');
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [posting, setPosting] = useState(false);
 
@@ -103,6 +105,38 @@ export default function SessionPage() {
     }
   };
 
+  const handleImageUpload = async (file: File) => {
+    setUploadingImage(true);
+    
+    try {
+      const token = localStorage.getItem('auth-token');
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        },
+        body: formData
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        setNewPostImageUrl(data.imageUrl);
+        return data.imageUrl;
+      } else {
+        throw new Error('Erreur lors de l\'upload');
+      }
+    } catch (error) {
+      console.error('Erreur lors de l\'upload de l\'image:', error);
+      alert('Erreur lors de l\'upload de l\'image');
+      return null;
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
   const handleCreatePost = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -112,23 +146,33 @@ export default function SessionPage() {
     
     try {
       const token = localStorage.getItem('auth-token');
-      const formData = new FormData();
-      formData.append('content', newPostContent);
-      if (newPostImage) {
-        formData.append('image', newPostImage);
+      
+      // Si une image est sélectionnée, l'uploader d'abord
+      let imageUrl = newPostImageUrl;
+      if (newPostImage && !newPostImageUrl) {
+        imageUrl = await handleImageUpload(newPostImage);
+        if (!imageUrl) {
+          setPosting(false);
+          return;
+        }
       }
       
       const response = await fetch('/api/social/posts', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
         },
-        body: formData
+        body: JSON.stringify({
+          content: newPostContent,
+          imageUrl: imageUrl
+        })
       });
       
       if (response.ok) {
         setNewPostContent('');
         setNewPostImage(null);
+        setNewPostImageUrl('');
         setShowCreatePost(false);
         loadPosts();
       }
@@ -279,6 +323,62 @@ export default function SessionPage() {
                     onChange={(e) => setNewPostImage(e.target.files?.[0] || null)}
                     className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   />
+                  
+                  {/* Aperçu de l'image sélectionnée */}
+                  {newPostImage && (
+                    <div className="mt-3">
+                      <p className="text-sm text-gray-600 mb-2">Aperçu de l'image :</p>
+                      <div className="relative">
+                        <img
+                          src={URL.createObjectURL(newPostImage)}
+                          alt="Aperçu"
+                          className="w-full max-w-md h-48 object-cover rounded-xl border border-gray-200"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNewPostImage(null);
+                            setNewPostImageUrl('');
+                          }}
+                          className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors"
+                        >
+                          <XMarkIcon className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Aperçu de l'image uploadée */}
+                  {newPostImageUrl && (
+                    <div className="mt-3">
+                      <p className="text-sm text-gray-600 mb-2">Image uploadée :</p>
+                      <div className="relative">
+                        <img
+                          src={newPostImageUrl}
+                          alt="Image uploadée"
+                          className="w-full max-w-md h-48 object-cover rounded-xl border border-gray-200"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNewPostImageUrl('');
+                          }}
+                          className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors"
+                        >
+                          <XMarkIcon className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {uploadingImage && (
+                    <div className="mt-3 text-center">
+                      <div className="inline-flex items-center space-x-2 text-orange-600">
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-orange-600"></div>
+                        <span className="text-sm">Upload en cours...</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex justify-end space-x-3">

@@ -36,12 +36,10 @@ export async function POST(
     }
 
     // Vérifier si l'utilisateur a déjà liké ce post
-    const existingLike = await prisma.like.findUnique({
+    const existingLike = await prisma.like.findFirst({
       where: {
-        postId_userId: {
-          postId,
-          userId: decoded.userId
-        }
+        postId,
+        userId: decoded.userId
       }
     });
 
