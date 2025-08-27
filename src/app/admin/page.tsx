@@ -17,6 +17,7 @@ import {
   ExclamationTriangleIcon,
   CubeIcon
 } from '@heroicons/react/24/outline';
+import AfriquadisLogo from '@/components/AfriquadisLogo';
 import PathologyManagement from '@/components/PathologyManagement';
 import ProductManagement from '@/components/ProductManagement';
 
@@ -130,11 +131,11 @@ export default function AdminPage() {
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <div>
-              <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-                AFRIQUADIS - Administration
-          </h1>
-              <p className="text-sm text-gray-600">Panneau d'administration</p>
+            <div className="flex items-center space-x-3">
+              <AfriquadisLogo size="md" />
+              <div>
+                <p className="text-sm text-gray-600">Panneau d'administration</p>
+              </div>
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600">Connecté en tant que {user.name}</span>

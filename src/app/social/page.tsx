@@ -11,6 +11,7 @@ import {
   PlusIcon,
   UserIcon
 } from '@heroicons/react/24/outline';
+import AfriquadisLogo from '@/components/AfriquadisLogo';
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import CommentSection from '@/components/CommentSection';
 
@@ -190,13 +191,8 @@ export default function SessionPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 rounded-full flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-xl">A</span>
-              </div>
+              <AfriquadisLogo size="lg" />
               <div>
-                <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-                  AFRIQUADIS
-                </h1>
                 <p className="text-sm text-gray-600 font-medium">Réseau social communautaire</p>
               </div>
             </div>

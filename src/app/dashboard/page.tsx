@@ -20,6 +20,7 @@ import {
   HeartIcon,
   PlayIcon
 } from '@heroicons/react/24/outline';
+import AfriquadisLogo from '@/components/AfriquadisLogo';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -205,9 +206,7 @@ export default function DashboardPage() {
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-              AFRIQUADIS
-            </h1>
+            <AfriquadisLogo size="md" />
             <div className="flex items-center space-x-4">
               <Link href="/account" className="flex items-center space-x-3 hover:bg-gray-100 rounded-xl p-2 transition-colors">
                 <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-blue-500 flex items-center justify-center shadow-lg">
@@ -273,19 +272,19 @@ export default function DashboardPage() {
                 <div className="flex items-center space-x-6">
                   <div className={`w-20 h-20 ${service.color} rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
                     <service.icon className="w-10 h-10 text-white" />
-                  </div>
-                  <div className="flex-1">
+            </div>
+              <div className="flex-1">
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{service.name}</h3>
                     <p className="text-gray-600 mb-4 text-lg">{service.description}</p>
                     <div className="flex items-center text-orange-600 group-hover:text-orange-700 transition-colors">
                       <span className="font-semibold text-lg">Accéder</span>
                       <ArrowRightIcon className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
-                    </div>
-                  </div>
-                </div>
+              </div>
+            </div>
+          </div>
               </Link>
             ))}
-          </div>
+      </div>
 
           {/* Services Secondaires */}
           <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">Autres Services</h3>
@@ -305,7 +304,7 @@ export default function DashboardPage() {
                   <span className="font-medium text-sm">Accéder</span>
                   <ArrowRightIcon className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                 </div>
-              </Link>
+          </Link>
             ))}
           </div>
         </div>
@@ -319,11 +318,11 @@ export default function DashboardPage() {
                 <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 text-center hover:shadow-xl transition-all duration-300 hover:scale-105">
                   <div className={`w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
                     <feature.icon className="w-8 h-8 text-white" />
-                  </div>
+        </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{feature.title}</h3>
                   <p className="text-gray-600">{feature.subtitle}</p>
-                </div>
-              );
+    </div>
+  );
 
               return feature.href ? (
                 <Link key={index} href={feature.href}>
