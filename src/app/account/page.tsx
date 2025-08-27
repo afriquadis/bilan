@@ -10,7 +10,7 @@ import {
   XMarkIcon,
   ArrowLeftIcon
 } from '@heroicons/react/24/outline';
-import AfriquadisLogo from '@/components/AfriquadisLogo';
+
 
 interface User {
   id: string;
@@ -156,7 +156,16 @@ export default function AccountPage() {
               >
                 <ArrowLeftIcon className="w-6 h-6 text-gray-600" />
               </button>
-              <AfriquadisLogo size="md" />
+              <div className="flex items-center space-x-3">
+                <img 
+                  src="/logo/afriquadis-logo.png" 
+                  alt="AFRIQUADIS Logo" 
+                  className="h-10 w-auto"
+                />
+                <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+                  AFRIQUADIS
+                </h1>
+              </div>
             </div>
           </div>
         </div>

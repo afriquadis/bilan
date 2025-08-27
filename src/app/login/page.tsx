@@ -14,7 +14,7 @@ import {
   ArrowRightIcon,
   UserIcon
 } from '@heroicons/react/24/outline';
-import AfriquadisLogo from '@/components/AfriquadisLogo';
+
 
 
 export default function LoginPage() {
@@ -122,7 +122,16 @@ export default function LoginPage() {
           {/* Titre centré */}
           <div className="text-center mb-8 animate-fade-in">
             <div className="flex justify-center mb-4">
-              <AfriquadisLogo size="xl" />
+              <div className="flex items-center space-x-3">
+                <img 
+                  src="/logo/afriquadis-logo.png" 
+                  alt="AFRIQUADIS Logo" 
+                  className="h-16 w-auto"
+                />
+                <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+                  AFRIQUADIS
+                </h1>
+              </div>
             </div>
             <p className="text-lg text-gray-600 mt-2">Plateforme de Diagnostic IA</p>
           </div>

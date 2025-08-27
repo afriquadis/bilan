@@ -20,7 +20,7 @@ import {
   HeartIcon,
   PlayIcon
 } from '@heroicons/react/24/outline';
-import AfriquadisLogo from '@/components/AfriquadisLogo';
+
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -205,9 +205,18 @@ export default function DashboardPage() {
       {/* Header */}
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <AfriquadisLogo size="md" />
-            <div className="flex items-center space-x-4">
+                  <div className="flex justify-between items-center py-4">
+          <div className="flex items-center space-x-3">
+            <img 
+              src="/logo/afriquadis-logo.png" 
+              alt="AFRIQUADIS Logo" 
+              className="h-10 w-auto"
+            />
+            <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+              AFRIQUADIS
+            </h1>
+          </div>
+          <div className="flex items-center space-x-4">
               <Link href="/account" className="flex items-center space-x-3 hover:bg-gray-100 rounded-xl p-2 transition-colors">
                 <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-blue-500 flex items-center justify-center shadow-lg">
                   {user.profileImage ? (
