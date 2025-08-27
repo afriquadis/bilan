@@ -275,6 +275,7 @@ export default function PathologyManagement() {
       }, 5000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [error, success]);
 
   if (loading) {
@@ -436,12 +437,16 @@ export default function PathologyManagement() {
                       <button
                         onClick={() => openEditModal(pathology)}
                         className="text-orange-600 hover:text-orange-900 transition-colors"
+                        title="Modifier cette pathologie"
+                        aria-label="Modifier cette pathologie"
                       >
                         <PencilIcon className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDelete(pathology.id)}
                         className="text-red-600 hover:text-red-900 transition-colors"
+                        title="Supprimer cette pathologie"
+                        aria-label="Supprimer cette pathologie"
                       >
                         <TrashIcon className="w-4 h-4" />
                       </button>
@@ -474,6 +479,8 @@ export default function PathologyManagement() {
                 <button
                   onClick={closeModals}
                   className="text-gray-400 hover:text-gray-600"
+                  title="Fermer"
+                  aria-label="Fermer la fenêtre"
                 >
                   <XMarkIcon className="w-6 h-6" />
                 </button>
@@ -489,6 +496,8 @@ export default function PathologyManagement() {
                     value={formData.nom}
                     onChange={(e) => handleInputChange('nom', e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    placeholder="Entrez le nom de la pathologie"
+                    aria-label="Nom de la pathologie"
                     required
                   />
                 </div>
@@ -502,6 +511,8 @@ export default function PathologyManagement() {
                     onChange={(e) => handleInputChange('description', e.target.value)}
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    placeholder="Décrivez la pathologie"
+                    aria-label="Description de la pathologie"
                     required
                   />
                 </div>
@@ -525,6 +536,8 @@ export default function PathologyManagement() {
                           type="button"
                           onClick={() => removeSymptom(index)}
                           className="ml-2 text-red-600 hover:text-red-800"
+                          title="Supprimer ce symptôme"
+                          aria-label="Supprimer ce symptôme"
                         >
                           <XMarkIcon className="w-4 h-4" />
                         </button>
@@ -549,6 +562,7 @@ export default function PathologyManagement() {
                       value={formData.gravite}
                       onChange={(e) => handleInputChange('gravite', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                      aria-label="Sélectionner la gravité"
                     >
                       <option value="faible">Faible</option>
                       <option value="modérée">Modérée</option>
@@ -565,6 +579,8 @@ export default function PathologyManagement() {
                       value={formData.categorie}
                       onChange={(e) => handleInputChange('categorie', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                      placeholder="Ex: cardiovasculaire, respiratoire, etc."
+                      aria-label="Catégorie de la pathologie"
                     />
                   </div>
                 </div>
@@ -579,6 +595,7 @@ export default function PathologyManagement() {
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
                     placeholder="Décrivez le traitement recommandé..."
+                    aria-label="Traitement recommandé"
                   />
                 </div>
 
@@ -613,6 +630,8 @@ export default function PathologyManagement() {
                 <button
                   onClick={closeModals}
                   className="text-gray-400 hover:text-gray-600"
+                  title="Fermer"
+                  aria-label="Fermer la fenêtre"
                 >
                   <XMarkIcon className="w-6 h-6" />
                 </button>
@@ -628,6 +647,8 @@ export default function PathologyManagement() {
                     value={formData.nom}
                     onChange={(e) => handleInputChange('nom', e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    placeholder="Entrez le nom de la pathologie"
+                    aria-label="Nom de la pathologie"
                     required
                   />
                 </div>
@@ -641,6 +662,8 @@ export default function PathologyManagement() {
                     onChange={(e) => handleInputChange('description', e.target.value)}
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    placeholder="Décrivez la pathologie"
+                    aria-label="Description de la pathologie"
                     required
                   />
                 </div>
@@ -664,6 +687,8 @@ export default function PathologyManagement() {
                           type="button"
                           onClick={() => removeSymptom(index)}
                           className="ml-2 text-red-600 hover:text-red-800"
+                          title="Supprimer ce symptôme"
+                          aria-label="Supprimer ce symptôme"
                         >
                           <XMarkIcon className="w-4 h-4" />
                         </button>
@@ -688,6 +713,7 @@ export default function PathologyManagement() {
                       value={formData.gravite}
                       onChange={(e) => handleInputChange('gravite', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                      aria-label="Sélectionner la gravité"
                     >
                       <option value="faible">Faible</option>
                       <option value="modérée">Modérée</option>
@@ -704,6 +730,8 @@ export default function PathologyManagement() {
                       value={formData.categorie}
                       onChange={(e) => handleInputChange('categorie', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                      placeholder="Ex: cardiovasculaire, respiratoire, etc."
+                      aria-label="Catégorie de la pathologie"
                     />
                   </div>
                 </div>
@@ -718,6 +746,7 @@ export default function PathologyManagement() {
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
                     placeholder="Décrivez le traitement recommandé..."
+                    aria-label="Traitement recommandé"
                   />
                 </div>
 
