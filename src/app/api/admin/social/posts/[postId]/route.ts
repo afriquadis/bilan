@@ -35,7 +35,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Post non trouvé' }, { status: 404 });
     }
 
-    // Supprimer le post (cascade supprimera automatiquement les likes et commentaires)
+    // Supprimer le post (la suppression en cascade supprimera automatiquement les likes et commentaires)
     await prisma.post.delete({
       where: { id: postId }
     });
