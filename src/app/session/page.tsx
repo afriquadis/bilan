@@ -193,7 +193,7 @@ export default function SessionPage() {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-                  AFRIQUADIS Session
+                  AFRIQUADIS
                 </h1>
                 <p className="text-sm text-gray-600">Réseau social communautaire</p>
               </div>
