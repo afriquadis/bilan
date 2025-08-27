@@ -18,7 +18,7 @@ const BottomNavigation = () => {
     { name: 'Accueil', href: '/dashboard', icon: HomeIcon },
     { name: 'Diagnostic', href: '/diagnostic', icon: MagnifyingGlassIcon },
     { name: 'Social', href: '/social', icon: UserGroupIcon },
-    { name: 'Pharmacie', href: '/pharmacie', icon: ShoppingCartIcon },
+    { name: 'Mes Commandes', href: '/pharmacie', icon: ShoppingCartIcon },
     { name: 'Compte', href: '/account', icon: UserIcon },
   ];
 
