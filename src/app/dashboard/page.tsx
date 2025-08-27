@@ -94,11 +94,11 @@ export default function DashboardPage() {
     },
     {
       id: 'products',
-      name: 'Produits',
+      name: 'Mes Commandes',
       icon: ShoppingCartIcon,
       color: 'bg-gradient-to-r from-orange-500 to-blue-500',
       href: '/cart',
-      description: 'Produits AFRIQUADIS'
+      description: 'Mes Commandes AFRIQUADIS'
     },
     {
       id: 'expert',
