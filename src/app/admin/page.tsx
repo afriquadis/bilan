@@ -13,8 +13,10 @@ import {
   EyeIcon,
   PencilIcon,
   TrashIcon,
-  PlusIcon
+  PlusIcon,
+  ExclamationTriangleIcon
 } from '@heroicons/react/24/outline';
+import PathologyManagement from '@/components/PathologyManagement';
 
 interface User {
   id: string;
@@ -154,6 +156,7 @@ export default function AdminPage() {
             {[
               { id: 'dashboard', name: 'Tableau de bord', icon: ChartBarIcon },
               { id: 'users', name: 'Utilisateurs', icon: UserGroupIcon },
+              { id: 'pathologies', name: 'Pathologies', icon: ExclamationTriangleIcon },
               { id: 'diagnostics', name: 'Diagnostics', icon: DocumentTextIcon },
               { id: 'orders', name: 'Commandes', icon: ShoppingCartIcon },
               { id: 'settings', name: 'Paramètres', icon: CogIcon }
@@ -277,7 +280,7 @@ export default function AdminPage() {
                             <button className="text-red-600 hover:text-red-900">
                               <TrashIcon className="w-4 h-4" />
                             </button>
-        </div>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -285,6 +288,12 @@ export default function AdminPage() {
                 </table>
               </div>
             </div>
+          </div>
+        )}
+
+        {activeTab === 'pathologies' && (
+          <div className="space-y-8">
+            <PathologyManagement />
           </div>
         )}
 
