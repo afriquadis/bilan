@@ -184,28 +184,28 @@ export default function SessionPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100">
       {/* Header */}
-      <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60 sticky top-0 z-50">
+      <header className="bg-white/95 backdrop-blur-xl shadow-xl border-b border-white/60 sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 rounded-full flex items-center justify-center">
-                <span className="text-white font-bold text-lg">A</span>
+          <div className="flex justify-between items-center py-6">
+            <div className="flex items-center space-x-4">
+              <div className="w-12 h-12 bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 rounded-full flex items-center justify-center shadow-lg">
+                <span className="text-white font-bold text-xl">A</span>
               </div>
               <div>
-                <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+                <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
                   AFRIQUADIS
                 </h1>
-                <p className="text-sm text-gray-600">Réseau social communautaire</p>
+                <p className="text-sm text-gray-600 font-medium">Réseau social communautaire</p>
               </div>
             </div>
             
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-gray-600 font-medium">
                 Bonjour, {user.name?.split(' ')[0] || 'Utilisateur'}
               </span>
               <button
                 onClick={() => router.push('/dashboard')}
-                className="px-4 py-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-xl hover:from-orange-600 hover:to-blue-600 transition-all duration-200 shadow-lg hover:shadow-xl"
+                className="px-6 py-3 bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-xl hover:from-orange-600 hover:to-blue-600 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
               >
                 Retour au Dashboard
               </button>

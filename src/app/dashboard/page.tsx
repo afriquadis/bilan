@@ -96,7 +96,7 @@ export default function DashboardPage() {
       id: 'products',
       name: 'Mes Commandes',
       icon: ShoppingCartIcon,
-      color: 'bg-gradient-to-r from-orange-500 to-blue-500',
+      color: 'bg-gradient-to-r from-purple-500 to-pink-500',
       href: '/cart',
       description: 'Mes Commandes AFRIQUADIS'
     },
@@ -247,11 +247,37 @@ export default function DashboardPage() {
             </div>
           </div>
 
-        {/* Accès rapide aux services */}
+        {/* Services Principaux */}
         <div className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Accès Rapide</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {quickAccessServices.map((service) => (
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Services Principaux</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            {quickAccessServices.slice(0, 2).map((service) => (
+              <Link
+                key={service.id}
+                href={service.href}
+                className="group bg-white/90 backdrop-blur-xl rounded-3xl p-8 shadow-xl border border-white/60 hover:shadow-2xl transition-all duration-300 hover:scale-105"
+              >
+                <div className="flex items-center space-x-6">
+                  <div className={`w-20 h-20 ${service.color} rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                    <service.icon className="w-10 h-10 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{service.name}</h3>
+                    <p className="text-gray-600 mb-4 text-lg">{service.description}</p>
+                    <div className="flex items-center text-orange-600 group-hover:text-orange-700 transition-colors">
+                      <span className="font-semibold text-lg">Accéder</span>
+                      <ArrowRightIcon className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Services Secondaires */}
+          <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">Autres Services</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {quickAccessServices.slice(2).map((service) => (
               <Link
                 key={service.id}
                 href={service.href}
@@ -259,17 +285,17 @@ export default function DashboardPage() {
               >
                 <div className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
                   <service.icon className="w-8 h-8 text-white" />
-            </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{service.name}</h3>
-                <p className="text-gray-600 mb-4">{service.description}</p>
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{service.name}</h3>
+                <p className="text-gray-600 mb-4 text-sm">{service.description}</p>
                 <div className="flex items-center text-orange-600 group-hover:text-orange-700 transition-colors">
-                  <span className="font-medium">Accéder</span>
+                  <span className="font-medium text-sm">Accéder</span>
                   <ArrowRightIcon className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
-              </div>
+                </div>
               </Link>
             ))}
-            </div>
-              </div>
+          </div>
+        </div>
 
         {/* Fonctionnalités principales */}
         <div className="mb-16">

@@ -23,8 +23,8 @@ const BottomNavigation = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-orange-200 shadow-xl">
-      <div className="flex justify-around items-center h-16">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-orange-200 shadow-2xl">
+      <div className="flex justify-around items-center h-20 px-2">
         {navigation.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -33,15 +33,19 @@ const BottomNavigation = () => {
             <Link
               key={item.name}
               href={item.href}
-              className={`flex flex-col items-center justify-center flex-1 py-2 transition-all duration-300 ${
+              className={`relative flex flex-col items-center justify-center flex-1 py-3 px-2 transition-all duration-300 rounded-xl ${
                 isActive
                   ? 'text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-blue-500'
                   : 'text-gray-500 hover:text-orange-500'
               }`}
             >
-              <Icon className={`w-6 h-6 mb-1 transition-all duration-300 ${
-                isActive ? 'scale-110' : 'scale-100'
-              }`} />
+              <div className={`p-2 rounded-xl transition-all duration-300 ${
+                isActive ? 'bg-gradient-to-r from-orange-100 to-blue-100' : ''
+              }`}>
+                <Icon className={`w-6 h-6 mb-1 transition-all duration-300 ${
+                  isActive ? 'scale-110' : 'scale-100'
+                }`} />
+              </div>
               <span className={`text-xs font-medium transition-all duration-300 ${
                 isActive ? 'font-semibold' : 'font-normal'
               }`}>
@@ -50,7 +54,7 @@ const BottomNavigation = () => {
               
               {/* Indicateur actif */}
               {isActive && (
-                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-t-full"></div>
+                <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-6 h-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full"></div>
               )}
             </Link>
           );

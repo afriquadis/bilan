@@ -136,44 +136,47 @@ export default function PharmaciePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Search and Filters */}
         <div className="mb-8">
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-            {/* Search Bar */}
-            <div className="relative flex-1 max-w-md">
-              <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Rechercher un produit..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              />
-            </div>
+          <div className="bg-white/90 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60">
+            <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
+              {/* Search Bar */}
+              <div className="relative flex-1 max-w-lg">
+                <MagnifyingGlassIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  type="text"
+                  placeholder="Rechercher un produit..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-lg"
+                />
+              </div>
 
-            {/* Filter Button */}
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center space-x-2 px-4 py-3 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
-            >
-              <FunnelIcon className="w-5 h-5 text-gray-600" />
-              <span className="text-gray-700">Filtres</span>
-            </button>
+              {/* Filter Button */}
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="flex items-center space-x-3 px-6 py-4 bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-xl hover:from-orange-600 hover:to-blue-600 transition-all duration-200 shadow-lg hover:shadow-xl"
+              >
+                <FunnelIcon className="w-5 h-5" />
+                <span className="font-medium">Filtres</span>
+              </button>
+            </div>
           </div>
 
           {/* Category Filters */}
           {showFilters && (
-            <div className="mt-4 p-4 bg-white rounded-xl shadow-lg border border-gray-200">
-              <div className="flex flex-wrap gap-2">
+            <div className="mt-6 bg-white/90 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Filtrer par catégorie</h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                 {categories.map((category) => (
                   <button
                     key={category}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    className={`px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                       selectedCategory === category
-                        ? 'bg-gradient-to-r from-orange-500 to-blue-500 text-white shadow-lg'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        ? 'bg-gradient-to-r from-orange-500 to-blue-500 text-white shadow-lg transform scale-105'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:scale-105'
                     }`}
                   >
-                    {category === 'all' ? 'Tous les produits' : category}
+                    {category === 'all' ? 'Tous' : category}
                   </button>
                 ))}
               </div>
