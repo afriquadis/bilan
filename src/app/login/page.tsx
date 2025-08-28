@@ -119,32 +119,32 @@ export default function LoginPage() {
       <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           
-          {/* Logo et titre centré */}
-          <div className="text-center mb-8 animate-fade-in">
-            <div className="flex justify-center mb-4">
-              <div className="flex items-center space-x-3">
-                <img 
-                  src="/logo/afriquadis-logo.jpeg" 
-                  alt="AFRIQUADIS Logo" 
-                  className="h-16 w-auto"
-                />
-                <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-                  AFRIQUADIS
-                </h1>
-              </div>
-            </div>
-            <p className="text-lg text-gray-600 mt-2">Plateforme de Diagnostic IA</p>
-          </div>
+
 
           {/* Carte principale */}
           <div className={`bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 p-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             
-            {/* En-tête */}
+            {/* En-tête avec logo et titre */}
             <div className="text-center mb-8">
+              {/* Logo AFRIQUADIS */}
+              <div className="flex justify-center mb-4">
+                <div className="flex items-center space-x-3">
+                  <img 
+                    src="/logo/afriquadis-logo.jpeg" 
+                    alt="AFRIQUADIS Logo" 
+                    className="h-12 w-auto"
+                  />
+                  <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+                    AFRIQUADIS
+                  </h1>
+                </div>
+              </div>
+              
+              {/* Titre et description */}
               <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <UserIcon className="w-8 h-8 text-white" />
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">Se connecter</h1>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Se connecter</h2>
               <p className="text-gray-600">Accédez à votre espace personnel AFRIQUADIS</p>
             </div>
 
