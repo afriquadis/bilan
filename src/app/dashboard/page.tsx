@@ -20,7 +20,8 @@ import {
   HeartIcon,
   PlayIcon,
   CubeIcon,
-  HomeIcon
+  HomeIcon,
+  ArrowRightOnRectangleIcon
 } from '@heroicons/react/24/outline';
 
 
@@ -313,13 +314,25 @@ export default function DashboardPage() {
               <div>
                 <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Actions</h3>
                 <div className="space-y-2">
-                  <button className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white px-4 py-2 rounded-lg hover:from-orange-600 hover:to-blue-600 transition-all duration-200 transform hover:scale-105">
+                  <Link href="/diagnostic" className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white px-4 py-2 rounded-lg hover:from-orange-600 hover:to-blue-600 transition-all duration-200 transform hover:scale-105">
                     <PlayIcon className="w-4 h-4" />
                     <span>Nouveau Diagnostic</span>
-                  </button>
-                  <button className="w-full flex items-center justify-center space-x-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-all duration-200">
+                  </Link>
+                  <Link href="/account" className="w-full flex items-center justify-center space-x-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-all duration-200">
                     <CogIcon className="w-4 h-4" />
-                    <span>Paramètres</span>
+                    <span>Modifier Profil</span>
+                  </Link>
+                  <button 
+                    onClick={() => {
+                      setShowMenu(false);
+                      // Logout functionality
+                      localStorage.removeItem('auth-token');
+                      window.location.href = '/login';
+                    }}
+                    className="w-full flex items-center justify-center space-x-2 bg-red-100 text-red-700 px-4 py-2 rounded-lg hover:bg-red-200 transition-all duration-200"
+                  >
+                    <ArrowRightOnRectangleIcon className="w-4 h-4" />
+                    <span>Se déconnecter</span>
                   </button>
                 </div>
               </div>
