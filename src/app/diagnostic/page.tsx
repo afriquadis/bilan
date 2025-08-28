@@ -153,11 +153,19 @@ export default function DiagnosticPage() {
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <div>
-              <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-                AFRIQUADIS - Diagnostic IA
-              </h1>
-              <p className="text-sm text-gray-600">Analyse médicale intelligente</p>
+            {/* Logo et titre */}
+            <div className="flex items-center space-x-3">
+              <img 
+                src="/logo/afriquadis-logo.jpeg" 
+                alt="AFRIQUADIS Logo" 
+                className="h-10 w-auto"
+              />
+              <div>
+                <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
+                  AFRIQUADIS
+                </h1>
+                <p className="text-sm text-gray-600">Diagnostic IA - Analyse médicale intelligente</p>
+              </div>
             </div>
             <button
               onClick={() => router.push('/dashboard')}
