@@ -18,7 +18,8 @@ import {
   ClockIcon,
   CheckCircleIcon,
   HeartIcon,
-  PlayIcon
+  PlayIcon,
+  CubeIcon
 } from '@heroicons/react/24/outline';
 
 
@@ -27,6 +28,7 @@ export default function DashboardPage() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [currentMessage, setCurrentMessage] = useState(0);
+  const [showOtherServices, setShowOtherServices] = useState(false);
 
   useEffect(() => {
     checkAuth();
@@ -298,26 +300,65 @@ export default function DashboardPage() {
             ))}
       </div>
 
-          {/* Services Secondaires */}
-          <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">Autres Services</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {quickAccessServices.slice(2).map((service) => (
-              <Link
-                key={service.id}
-                href={service.href}
-                className="group bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 hover:shadow-xl transition-all duration-300 hover:scale-105"
-              >
-                <div className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <service.icon className="w-8 h-8 text-white" />
+          {/* Panneau Autres Services Dépliable */}
+          <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-xl border border-white/60 overflow-hidden">
+            {/* En-tête du panneau */}
+            <button
+              onClick={() => setShowOtherServices(!showOtherServices)}
+              className="w-full p-6 flex items-center justify-between hover:bg-gray-50/50 transition-colors duration-200"
+              aria-expanded={showOtherServices ? 'true' : 'false'}
+              aria-controls="other-services-content"
+            >
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg">
+                  <CubeIcon className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{service.name}</h3>
-                <p className="text-gray-600 mb-4 text-sm">{service.description}</p>
-                <div className="flex items-center text-orange-600 group-hover:text-orange-700 transition-colors">
-                  <span className="font-medium text-sm">Accéder</span>
-                  <ArrowRightIcon className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+                <div className="text-left">
+                  <h3 className="text-xl font-bold text-gray-900">Autres Services</h3>
+                  <p className="text-gray-600 text-sm">Accédez à tous nos services complémentaires</p>
                 </div>
-          </Link>
-            ))}
+              </div>
+              <div className="flex items-center space-x-3">
+                <span className="text-sm text-gray-500 font-medium">
+                  {showOtherServices ? 'Masquer' : 'Afficher'}
+                </span>
+                <div className={`w-6 h-6 transition-transform duration-300 ${showOtherServices ? 'rotate-180' : ''}`}>
+                  <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </button>
+
+            {/* Contenu dépliable */}
+            <div
+              id="other-services-content"
+              className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                showOtherServices ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+              }`}
+            >
+              <div className="px-6 pb-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {quickAccessServices.slice(2).map((service) => (
+                    <Link
+                      key={service.id}
+                      href={service.href}
+                      className="group bg-gradient-to-br from-gray-50 to-white rounded-2xl p-4 shadow-md border border-gray-100 hover:shadow-lg transition-all duration-300 hover:scale-105 hover:border-orange-200"
+                    >
+                      <div className={`w-12 h-12 ${service.color} rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                        <service.icon className="w-6 h-6 text-white" />
+                      </div>
+                      <h4 className="text-base font-semibold text-gray-900 mb-2">{service.name}</h4>
+                      <p className="text-gray-600 text-xs mb-3 leading-relaxed">{service.description}</p>
+                      <div className="flex items-center text-orange-600 group-hover:text-orange-700 transition-colors">
+                        <span className="font-medium text-xs">Accéder</span>
+                        <ArrowRightIcon className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform duration-300" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
