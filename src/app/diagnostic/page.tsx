@@ -12,9 +12,9 @@ import {
   ClockIcon,
   ExclamationTriangleIcon,
   HeartIcon,
-  BrainIcon,
+  CpuChipIcon,
   EyeIcon,
-  HandIcon,
+  WrenchScrewdriverIcon,
   ShieldCheckIcon,
   SparklesIcon
 } from '@heroicons/react/24/outline';
@@ -147,10 +147,10 @@ export default function DiagnosticPage() {
   const categories = [
     { id: 'general', name: 'Général', icon: UserIcon, color: 'from-blue-500 to-cyan-500' },
     { id: 'cardiovascular', name: 'Cardiovasculaire', icon: HeartIcon, color: 'from-red-500 to-pink-500' },
-    { id: 'respiratory', name: 'Respiratoire', icon: BrainIcon, color: 'from-green-500 to-emerald-500' },
-    { id: 'digestive', name: 'Digestif', icon: HandIcon, color: 'from-yellow-500 to-orange-500' },
-    { id: 'neurological', name: 'Neurologique', icon: BrainIcon, color: 'from-purple-500 to-indigo-500' },
-    { id: 'musculoskeletal', name: 'Musculo-squelettique', icon: HandIcon, color: 'from-gray-500 to-slate-500' },
+    { id: 'respiratory', name: 'Respiratoire', icon: CpuChipIcon, color: 'from-green-500 to-emerald-500' },
+    { id: 'digestive', name: 'Digestif', icon: WrenchScrewdriverIcon, color: 'from-yellow-500 to-orange-500' },
+    { id: 'neurological', name: 'Neurologique', icon: CpuChipIcon, color: 'from-purple-500 to-indigo-500' },
+    { id: 'musculoskeletal', name: 'Musculo-squelettique', icon: WrenchScrewdriverIcon, color: 'from-gray-500 to-slate-500' },
     { id: 'dermatological', name: 'Dermatologique', icon: EyeIcon, color: 'from-teal-500 to-cyan-500' },
     { id: 'urological', name: 'Urologique', icon: ShieldCheckIcon, color: 'from-blue-500 to-indigo-500' },
     { id: 'gynecological', name: 'Gynécologique', icon: HeartIcon, color: 'from-pink-500 to-rose-500' }
