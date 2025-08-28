@@ -3,6 +3,9 @@
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 
+import { generateDiagnosticPDF } from '@/utils/pdfGenerator';
+import { saveBilan, Bilan } from '@/utils/bilanManager';
+
 import {
   DocumentArrowDownIcon,
   BookmarkIcon, useState, useEffect } from 'react';
@@ -467,163 +470,60 @@ export default function DiagnosticPage() {
       .slice(0, Math.max(3, Math.min(6, possiblePathologies.length)));
   };
 
-  const generatePDF = async () => {
+  const handleGeneratePDF = async () => {
     try {
-      const pdf = new jsPDF('p', 'mm', 'a4');
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 20;
-      let yPosition = margin;
-
-      // En-tête avec logo AFRIQUADIS
-      pdf.setFillColor(255, 140, 0); // Orange
-      pdf.rect(0, 0, pageWidth, 40, 'F');
-      
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(24);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('AFRIQUADIS', pageWidth / 2, 25, { align: 'center' });
-      
-      pdf.setTextColor(0, 0, 0);
-      pdf.setFontSize(16);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('RAPPORT DE DIAGNOSTIC MÉDICAL', pageWidth / 2, 60, { align: 'center' });
-
-      yPosition = 80;
-
-      // Informations du patient
-      pdf.setFontSize(14);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('INFORMATIONS DU PATIENT', margin, yPosition);
-      yPosition += 10;
-
-      pdf.setFontSize(12);
-      pdf.setFont('helvetica', 'normal');
-      pdf.text(`Nom: ${patientInfo.name}`, margin, yPosition);
-      yPosition += 8;
-      pdf.text(`Âge: ${patientInfo.age} ans`, margin, yPosition);
-      yPosition += 8;
-      pdf.text(`Genre: ${patientInfo.gender === 'male' ? 'Homme' : 'Femme'}`, margin, yPosition);
-      yPosition += 8;
-      pdf.text(`Téléphone: ${patientInfo.phone || 'Non renseigné'}`, margin, yPosition);
-      yPosition += 8;
-      pdf.text(`Poids: ${patientInfo.weight || 'Non renseigné'} kg`, margin, yPosition);
-      yPosition += 8;
-      pdf.text(`Taille: ${patientInfo.height || 'Non renseigné'} cm`, margin, yPosition);
-      yPosition += 15;
-
-      // Symptômes sélectionnés
-      pdf.setFontSize(14);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('SYMPTÔMES SÉLECTIONNÉS', margin, yPosition);
-      yPosition += 10;
-
-      pdf.setFontSize(12);
-      pdf.setFont('helvetica', 'normal');
-      const selectedSymptomsList = selectedSymptoms.map(id => {
+      const symptomsList = selectedSymptoms.map(id => {
         const symptom = Object.values(symptomsByCategory)
           .flat()
           .find(s => s.id === id);
         return symptom ? symptom.name : id;
       });
-      
-      selectedSymptomsList.forEach((symptom, index) => {
-        if (yPosition > pageHeight - 100) {
-          pdf.addPage();
-          yPosition = margin;
-        }
-        pdf.text(`• ${symptom}`, margin + 5, yPosition);
-        yPosition += 8;
-      });
 
-      yPosition += 15;
+      const success = generateDiagnosticPDF(
+        patientInfo,
+        selectedSymptoms,
+        diagnosticResults,
+        symptomsList
+      );
 
-      // Résultats du diagnostic
-      pdf.setFontSize(14);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('RÉSULTATS DU DIAGNOSTIC IA', margin, yPosition);
-      yPosition += 15;
-
-      diagnosticResults.forEach((result, index) => {
-        if (yPosition > pageHeight - 150) {
-          pdf.addPage();
-          yPosition = margin;
-        }
-
-        pdf.setFontSize(13);
-        pdf.setFont('helvetica', 'bold');
-        pdf.text(`${index + 1}. ${result.name}`, margin, yPosition);
-        yPosition += 8;
-
-        pdf.setFontSize(11);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`Confiance: ${result.confidence}% | Sévérité: ${result.severity} | Catégorie: ${result.category}`, margin, yPosition);
-        yPosition += 8;
-
-        pdf.text(`Description: ${result.description}`, margin, yPosition);
-        yPosition += 8;
-
-        // Kit AFRIQUADIS
-        pdf.setFontSize(12);
-        pdf.setFont('helvetica', 'bold');
-        pdf.text(`Kit AFRIQUADIS: ${result.afriquadisKit.name}`, margin, yPosition);
-        yPosition += 8;
-
-        pdf.setFontSize(11);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`Prix: ${result.afriquadisKit.price}`, margin, yPosition);
-        yPosition += 8;
-
-        pdf.text(`Produits inclus:`, margin, yPosition);
-        yPosition += 8;
-
-        result.afriquadisKit.products.forEach(product => {
-          pdf.text(`  • ${product}`, margin + 5, yPosition);
-          yPosition += 6;
-        });
-
-        yPosition += 10;
-      });
-
-      // Pied de page
-      const currentDate = new Date().toLocaleDateString('fr-FR');
-      pdf.setFontSize(10);
-      pdf.setTextColor(128, 128, 128);
-      pdf.text(`Généré le ${currentDate} par AFRIQUADIS Diagnostic IA`, pageWidth / 2, pageHeight - 10, { align: 'center' });
-
-      // Télécharger le PDF
-      pdf.save(`diagnostic-afriquadis-${patientInfo.name}-${currentDate}.pdf`);
+      if (success) {
+        alert('PDF généré avec succès !');
+      } else {
+        alert('Erreur lors de la génération du PDF');
+      }
     } catch (error) {
       console.error('Erreur lors de la génération du PDF:', error);
       alert('Erreur lors de la génération du PDF');
     }
   };
 
-  const saveBilan = () => {
+  const handleSaveBilan = () => {
     try {
-      const bilan = {
+      const symptomsList = selectedSymptoms.map(id => {
+        const symptom = Object.values(symptomsByCategory)
+          .flat()
+          .find(s => s.id === id);
+        return symptom ? symptom.name : id;
+      });
+
+      const bilan: Bilan = {
         id: Date.now().toString(),
         patientInfo,
         selectedSymptoms,
         diagnosticResults,
         timestamp: new Date().toISOString(),
-        symptomsList: selectedSymptoms.map(id => {
-          const symptom = Object.values(symptomsByCategory)
-            .flat()
-            .find(s => s.id === id);
-          return symptom ? symptom.name : id;
-        })
+        symptomsList
       };
 
-      // Sauvegarder dans localStorage
-      const savedBilans = JSON.parse(localStorage.getItem('afriquadis-bilans') || '[]');
-      savedBilans.push(bilan);
-      localStorage.setItem('afriquadis-bilans', JSON.stringify(savedBilans));
-
-      // Mettre à jour les sessions
-      setDiagnosticSessions(prev => [bilan, ...prev]);
-
-      alert('Bilan sauvegardé avec succès !');
+      const success = saveBilan(bilan);
+      
+      if (success) {
+        // Mettre à jour les sessions
+        setDiagnosticSessions(prev => [bilan, ...prev]);
+        alert('Bilan sauvegardé avec succès !');
+      } else {
+        alert('Erreur lors de la sauvegarde du bilan');
+      }
     } catch (error) {
       console.error('Erreur lors de la sauvegarde:', error);
       alert('Erreur lors de la sauvegarde du bilan');
@@ -964,7 +864,7 @@ export default function DiagnosticPage() {
               
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
-                  onClick={generatePDF}
+                  onClick={handleGeneratePDF}
                   className="flex items-center space-x-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all duration-200 transform hover:scale-105"
                 >
                   <DocumentArrowDownIcon className="w-5 h-5" />
@@ -972,7 +872,7 @@ export default function DiagnosticPage() {
                 </button>
                 
                 <button
-                  onClick={saveBilan}
+                  onClick={handleSaveBilan}
                   className="flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all duration-200 transform hover:scale-105"
                 >
                   <BookmarkIcon className="w-5 h-5" />
