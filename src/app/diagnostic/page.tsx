@@ -29,3 +29,26 @@ interface Symptom {
   severity: 'low' | 'medium' | 'high';
   description: string;
 }
+
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
+interface Pathology {
+  id: string;
+  name: string;
+  description: string;
+  symptoms: string[];
+  confidence: number;
+  severity: string;
+  category: string;
+  recommendations: string[];
+  afriquadisKit: {
+    id: string;
+    name: string;
+    description: string;
+    products: string[];
+    price: string;
+  };
+  prevention: string[];
+  emergency: boolean;
+}
