@@ -345,18 +345,18 @@ export default function DashboardPage() {
         
         {/* Message de bienvenue */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600 mb-4">
-            Bienvenue {user.name ? user.name.split(' ')[0] : 'sur AFRIQUADIS'}
-          </h1>
           <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/60 max-w-2xl mx-auto">
-            <div className="flex items-center justify-center space-x-3">
+            <div className="flex items-center justify-center space-x-3 mb-4">
               <SparklesIcon className="w-6 h-6 text-orange-500" />
-              <p className="text-lg text-gray-700 font-medium">
-                {messages[currentMessage]}
-              </p>
+              <h2 className="text-2xl font-bold text-gray-900">
+                Bienvenue {user.name ? user.name.split(' ')[0] : 'sur AFRIQUADIS'}
+              </h2>
             </div>
+            <p className="text-lg text-gray-700 font-medium mb-4">
+              {messages[currentMessage]}
+            </p>
             {/* Indicateurs de progression */}
-            <div className="flex justify-center space-x-2 mt-4">
+            <div className="flex justify-center space-x-2">
               {messages.map((_, index) => (
                 <button
                   key={index}
@@ -367,9 +367,9 @@ export default function DashboardPage() {
                   onClick={() => setCurrentMessage(index)}
                 />
               ))}
-              </div>
             </div>
           </div>
+        </div>
 
         {/* Services Principaux */}
         <div className="mb-16">
