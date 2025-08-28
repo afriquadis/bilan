@@ -19,7 +19,8 @@ import {
   CheckCircleIcon,
   HeartIcon,
   PlayIcon,
-  CubeIcon
+  CubeIcon,
+  HomeIcon
 } from '@heroicons/react/24/outline';
 
 
@@ -29,6 +30,7 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [currentMessage, setCurrentMessage] = useState(0);
   const [showOtherServices, setShowOtherServices] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
 
   useEffect(() => {
     checkAuth();
@@ -220,10 +222,31 @@ export default function DashboardPage() {
               </h1>
             </div>
             
-            {/* Profil utilisateur */}
-            <div className="flex items-center space-x-4">
-              <Link href="/account" className="flex items-center space-x-3 hover:bg-gray-100 rounded-xl p-2 transition-colors">
-                <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-blue-500 flex items-center justify-center shadow-lg">
+            {/* Bouton de menu et profil utilisateur */}
+            <div className="flex items-center space-x-3">
+              {/* Bouton de menu */}
+              <button
+                onClick={() => setShowMenu(!showMenu)}
+                className="p-2 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+                aria-label="Menu principal"
+                aria-expanded={showMenu ? 'true' : 'false'}
+              >
+                <div className="flex flex-col space-y-1">
+                  <div className={`w-6 h-0.5 bg-gray-600 transition-all duration-300 group-hover:bg-orange-500 ${
+                    showMenu ? 'rotate-45 translate-y-1.5' : ''
+                  }`}></div>
+                  <div className={`w-6 h-0.5 bg-gray-600 transition-all duration-300 group-hover:bg-orange-500 ${
+                    showMenu ? 'opacity-0' : ''
+                  }`}></div>
+                  <div className={`w-6 h-0.5 bg-gray-600 transition-all duration-300 group-hover:bg-orange-500 ${
+                    showMenu ? '-rotate-45 -translate-y-1.5' : ''
+                  }`}></div>
+                </div>
+              </button>
+
+              {/* Profil utilisateur compact */}
+              <Link href="/account" className="flex items-center space-x-2 hover:bg-gray-100 rounded-xl p-2 transition-colors">
+                <div className="w-8 h-8 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-blue-500 flex items-center justify-center shadow-lg">
                   {user.profileImage ? (
                     <img
                       src={user.profileImage}
@@ -231,17 +254,79 @@ export default function DashboardPage() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <UserIcon className="w-6 h-6 text-white" />
+                    <UserIcon className="w-4 h-4 text-white" />
                   )}
                 </div>
-                <span className="text-sm text-gray-600 font-medium">
-                  Bonjour, {user.name ? user.name.split(' ')[0] : 'Utilisateur'}
+                <span className="text-sm text-gray-600 font-medium hidden sm:block">
+                  {user.name ? user.name.split(' ')[0] : 'Utilisateur'}
                 </span>
               </Link>
             </div>
           </div>
         </div>
       </header>
+
+      {/* Menu dépliable */}
+      {showMenu && (
+        <div className="bg-white/95 backdrop-blur-xl shadow-xl border-b border-white/60 transition-all duration-300 ease-in-out">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Navigation rapide */}
+              <div>
+                <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Navigation</h3>
+                <div className="space-y-2">
+                  <Link href="/dashboard" className="flex items-center space-x-2 text-gray-600 hover:text-orange-600 transition-colors p-2 rounded-lg hover:bg-orange-50">
+                    <HomeIcon className="w-4 h-4" />
+                    <span>Dashboard</span>
+                  </Link>
+                  <Link href="/diagnostic" className="flex items-center space-x-2 text-gray-600 hover:text-orange-600 transition-colors p-2 rounded-lg hover:bg-orange-50">
+                    <MagnifyingGlassIcon className="w-4 h-4" />
+                    <span>Diagnostic IA</span>
+                  </Link>
+                  <Link href="/social" className="flex items-center space-x-2 text-gray-600 hover:text-orange-600 transition-colors p-2 rounded-lg hover:bg-orange-50">
+                    <ChatBubbleLeftRightIcon className="w-4 h-4" />
+                    <span>Réseau Social</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Services */}
+              <div>
+                <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Services</h3>
+                <div className="space-y-2">
+                  <Link href="/pharmacie" className="flex items-center space-x-2 text-gray-600 hover:text-orange-600 transition-colors p-2 rounded-lg hover:bg-orange-50">
+                    <ShoppingCartIcon className="w-4 h-4" />
+                    <span>Pharmacie</span>
+                  </Link>
+                  <Link href="/consultation" className="flex items-center space-x-2 text-gray-600 hover:text-orange-600 transition-colors p-2 rounded-lg hover:bg-orange-50">
+                    <ChatBubbleLeftRightIcon className="w-4 h-4" />
+                    <span>Dr. AfriHealth</span>
+                  </Link>
+                  <Link href="/account" className="flex items-center space-x-2 text-gray-600 hover:text-orange-600 transition-colors p-2 rounded-lg hover:bg-orange-50">
+                    <UserIcon className="w-4 h-4" />
+                    <span>Mon Compte</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Actions rapides */}
+              <div>
+                <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Actions</h3>
+                <div className="space-y-2">
+                  <button className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white px-4 py-2 rounded-lg hover:from-orange-600 hover:to-blue-600 transition-all duration-200 transform hover:scale-105">
+                    <PlayIcon className="w-4 h-4" />
+                    <span>Nouveau Diagnostic</span>
+                  </button>
+                  <button className="w-full flex items-center justify-center space-x-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-all duration-200">
+                    <CogIcon className="w-4 h-4" />
+                    <span>Paramètres</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
