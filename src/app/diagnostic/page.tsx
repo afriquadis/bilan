@@ -21,3 +21,11 @@ import {
   ShieldCheckIcon,
   SparklesIcon
 } from '@heroicons/react/24/outline';
+
+interface Symptom {
+  id: string;
+  name: string;
+  category: string;
+  severity: 'low' | 'medium' | 'high';
+  description: string;
+}
