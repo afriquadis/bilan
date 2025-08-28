@@ -560,6 +560,8 @@ export default function DiagnosticPage() {
                   value={patientInfo.gender}
                   onChange={(e) => setPatientInfo(prev => ({ ...prev, gender: e.target.value }))}
                   className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  title="Sélectionner le genre du patient"
+                  aria-label="Genre du patient"
                 >
                   <option value="">Sélectionner</option>
                   <option value="male">Homme</option>
@@ -728,6 +730,8 @@ export default function DiagnosticPage() {
                         <button
                           onClick={() => handleSymptomToggle(symptomId)}
                           className="text-orange-600 hover:text-orange-800"
+                          title="Retirer ce symptôme"
+                          aria-label={`Retirer le symptôme ${symptom.name}`}
                         >
                           <XCircleIcon className="w-4 h-4" />
                         </button>
