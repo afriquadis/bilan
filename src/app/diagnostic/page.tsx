@@ -1,8 +1,23 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { 
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+
+import {
+  DocumentArrowDownIcon,
+  BookmarkIcon, useState, useEffect } from 'react';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+
+import {
+  DocumentArrowDownIcon,
+  BookmarkIcon, useRouter } from 'next/navigation';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+
+import {
+  DocumentArrowDownIcon,
+  BookmarkIcon, 
   MagnifyingGlassIcon,
   CheckCircleIcon,
   XCircleIcon,
@@ -16,8 +31,12 @@ import {
   EyeIcon,
   WrenchScrewdriverIcon,
   ShieldCheckIcon,
-  SparklesIcon
+  SparklesIcon,
+  DocumentArrowDownIcon,
+  BookmarkIcon
 } from '@heroicons/react/24/outline';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 interface Symptom {
   id: string;
@@ -242,89 +261,91 @@ export default function DiagnosticPage() {
         afriquadisKit: {
           id: 'kit_malaria_001',
           name: 'Kit Anti-Paludisme AFRIQUADIS',
-          description: 'Traitement naturel et préventif contre le paludisme',
+          description: 'Traitement naturel et préventif du paludisme',
           products: [
-            'Artemisia annua (extrait concentré)',
-            'Vitamine C naturelle',
-            'Complexe anti-oxydant',
-            'Immunostimulant naturel'
+            'Artemisia annua concentrée',
+            'Quinine naturelle',
+            'Vitamines et minéraux',
+            'Antioxydants naturels'
           ],
           price: '45 000 FCFA'
         },
         prevention: [
-          'Utiliser des moustiquaires imprégnées',
-          'Éviter les zones humides le soir',
+          'Utiliser des moustiquaires',
+          'Éviter les zones humides',
           'Porter des vêtements longs',
-          'Utiliser des répulsifs naturels'
+          'Utiliser des répulsifs naturels',
+          'Surveillance médicale'
         ],
         emergency: true
       },
       {
         id: 'typhoid',
         name: 'Fièvre typhoïde',
-        description: 'Infection bactérienne causée par Salmonella typhi, transmise par l\'eau et les aliments contaminés.',
+        description: 'Infection bactérienne causée par Salmonella typhi, caractérisée par une fièvre élevée et des troubles digestifs.',
         symptoms: symptoms,
         confidence: 78,
         severity: 'élevée',
         category: 'infectieuse',
         recommendations: [
-          'Hospitalisation recommandée',
           'Antibiothérapie adaptée',
           'Hydratation intensive',
           'Repos strict',
-          'Surveillance des complications'
+          'Surveillance des constantes',
+          'Isolement recommandé'
         ],
         afriquadisKit: {
           id: 'kit_typhoid_001',
           name: 'Kit Anti-Typhoïde AFRIQUADIS',
-          description: 'Traitement naturel et préventif de la fièvre typhoïde',
+          description: 'Traitement naturel de la fièvre typhoïde',
           products: [
-            'Extrait de pépins de pamplemousse',
-            'Probiotiques naturels',
-            'Complexe immunitaire',
-            'Détoxifiant hépatique'
+            'Extrait d\'ail concentré',
+            'Probiotiques gastro-résistants',
+            'Vitamine C naturelle',
+            'Antibactériens naturels'
           ],
           price: '38 000 FCFA'
         },
         prevention: [
-          'Boire de l\'eau potable',
-          'Bien cuire les aliments',
-          'Se laver les mains régulièrement',
-          'Éviter les aliments crus'
+          'Hygiène alimentaire stricte',
+          'Eau potable uniquement',
+          'Vaccination recommandée',
+          'Surveillance sanitaire',
+          'Éducation à l\'hygiène'
         ],
         emergency: true
       },
       {
         id: 'hypertension',
-        name: 'Hypertension artérielle',
+        name: 'Hypertension',
         description: 'Élévation anormale de la pression artérielle, facteur de risque cardiovasculaire majeur.',
         symptoms: symptoms,
         confidence: 72,
         severity: 'élevée',
         category: 'cardiovasculaire',
         recommendations: [
-          'Surveillance tensionnelle régulière',
-          'Modification du mode de vie',
-          'Réduction du sel alimentaire',
+          'Contrôle tensionnel régulier',
+          'Régime pauvre en sel',
           'Exercice physique modéré',
-          'Gestion du stress'
+          'Gestion du stress',
+          'Surveillance médicale'
         ],
         afriquadisKit: {
           id: 'kit_hypertension_001',
           name: 'Kit Anti-Hypertension AFRIQUADIS',
-          description: 'Traitement naturel de l\'hypertension artérielle',
+          description: 'Régulation naturelle de la tension artérielle',
           products: [
-            'Extrait d\'ail concentré',
-            'Oméga-3 naturels',
-            'Complexe magnésium-potassium',
+            'Extrait d\'olivier',
+            'Magnésium naturel',
+            'Omega-3 concentré',
             'Antioxydants naturels'
           ],
           price: '52 000 FCFA'
         },
         prevention: [
           'Alimentation équilibrée',
+          'Réduction du sel',
           'Exercice régulier',
-          'Limitation du sel',
           'Gestion du poids',
           'Arrêt du tabac'
         ],
@@ -352,7 +373,7 @@ export default function DiagnosticPage() {
           products: [
             'Extrait de cannelle concentré',
             'Chrome picolinate',
-            'Complexe de fibres solubles',
+            'Complexe de fibres solubules',
             'Antioxydants naturels'
           ],
           price: '42 000 FCFA'
@@ -440,7 +461,173 @@ export default function DiagnosticPage() {
       }
     ];
 
-    return possiblePathologies;
+    // Retourner au moins 3 pathologies avec les scores les plus élevés
+    return possiblePathologies
+      .sort((a, b) => b.confidence - a.confidence)
+      .slice(0, Math.max(3, Math.min(6, possiblePathologies.length)));
+  };
+
+  const generatePDF = async () => {
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 20;
+      let yPosition = margin;
+
+      // En-tête avec logo AFRIQUADIS
+      pdf.setFillColor(255, 140, 0); // Orange
+      pdf.rect(0, 0, pageWidth, 40, 'F');
+      
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(24);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('AFRIQUADIS', pageWidth / 2, 25, { align: 'center' });
+      
+      pdf.setTextColor(0, 0, 0);
+      pdf.setFontSize(16);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('RAPPORT DE DIAGNOSTIC MÉDICAL', pageWidth / 2, 60, { align: 'center' });
+
+      yPosition = 80;
+
+      // Informations du patient
+      pdf.setFontSize(14);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('INFORMATIONS DU PATIENT', margin, yPosition);
+      yPosition += 10;
+
+      pdf.setFontSize(12);
+      pdf.setFont('helvetica', 'normal');
+      pdf.text(`Nom: ${patientInfo.name}`, margin, yPosition);
+      yPosition += 8;
+      pdf.text(`Âge: ${patientInfo.age} ans`, margin, yPosition);
+      yPosition += 8;
+      pdf.text(`Genre: ${patientInfo.gender === 'male' ? 'Homme' : 'Femme'}`, margin, yPosition);
+      yPosition += 8;
+      pdf.text(`Téléphone: ${patientInfo.phone || 'Non renseigné'}`, margin, yPosition);
+      yPosition += 8;
+      pdf.text(`Poids: ${patientInfo.weight || 'Non renseigné'} kg`, margin, yPosition);
+      yPosition += 8;
+      pdf.text(`Taille: ${patientInfo.height || 'Non renseigné'} cm`, margin, yPosition);
+      yPosition += 15;
+
+      // Symptômes sélectionnés
+      pdf.setFontSize(14);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('SYMPTÔMES SÉLECTIONNÉS', margin, yPosition);
+      yPosition += 10;
+
+      pdf.setFontSize(12);
+      pdf.setFont('helvetica', 'normal');
+      const selectedSymptomsList = selectedSymptoms.map(id => {
+        const symptom = Object.values(symptomsByCategory)
+          .flat()
+          .find(s => s.id === id);
+        return symptom ? symptom.name : id;
+      });
+      
+      selectedSymptomsList.forEach((symptom, index) => {
+        if (yPosition > pageHeight - 100) {
+          pdf.addPage();
+          yPosition = margin;
+        }
+        pdf.text(`• ${symptom}`, margin + 5, yPosition);
+        yPosition += 8;
+      });
+
+      yPosition += 15;
+
+      // Résultats du diagnostic
+      pdf.setFontSize(14);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('RÉSULTATS DU DIAGNOSTIC IA', margin, yPosition);
+      yPosition += 15;
+
+      diagnosticResults.forEach((result, index) => {
+        if (yPosition > pageHeight - 150) {
+          pdf.addPage();
+          yPosition = margin;
+        }
+
+        pdf.setFontSize(13);
+        pdf.setFont('helvetica', 'bold');
+        pdf.text(`${index + 1}. ${result.name}`, margin, yPosition);
+        yPosition += 8;
+
+        pdf.setFontSize(11);
+        pdf.setFont('helvetica', 'normal');
+        pdf.text(`Confiance: ${result.confidence}% | Sévérité: ${result.severity} | Catégorie: ${result.category}`, margin, yPosition);
+        yPosition += 8;
+
+        pdf.text(`Description: ${result.description}`, margin, yPosition);
+        yPosition += 8;
+
+        // Kit AFRIQUADIS
+        pdf.setFontSize(12);
+        pdf.setFont('helvetica', 'bold');
+        pdf.text(`Kit AFRIQUADIS: ${result.afriquadisKit.name}`, margin, yPosition);
+        yPosition += 8;
+
+        pdf.setFontSize(11);
+        pdf.setFont('helvetica', 'normal');
+        pdf.text(`Prix: ${result.afriquadisKit.price}`, margin, yPosition);
+        yPosition += 8;
+
+        pdf.text(`Produits inclus:`, margin, yPosition);
+        yPosition += 8;
+
+        result.afriquadisKit.products.forEach(product => {
+          pdf.text(`  • ${product}`, margin + 5, yPosition);
+          yPosition += 6;
+        });
+
+        yPosition += 10;
+      });
+
+      // Pied de page
+      const currentDate = new Date().toLocaleDateString('fr-FR');
+      pdf.setFontSize(10);
+      pdf.setTextColor(128, 128, 128);
+      pdf.text(`Généré le ${currentDate} par AFRIQUADIS Diagnostic IA`, pageWidth / 2, pageHeight - 10, { align: 'center' });
+
+      // Télécharger le PDF
+      pdf.save(`diagnostic-afriquadis-${patientInfo.name}-${currentDate}.pdf`);
+    } catch (error) {
+      console.error('Erreur lors de la génération du PDF:', error);
+      alert('Erreur lors de la génération du PDF');
+    }
+  };
+
+  const saveBilan = () => {
+    try {
+      const bilan = {
+        id: Date.now().toString(),
+        patientInfo,
+        selectedSymptoms,
+        diagnosticResults,
+        timestamp: new Date().toISOString(),
+        symptomsList: selectedSymptoms.map(id => {
+          const symptom = Object.values(symptomsByCategory)
+            .flat()
+            .find(s => s.id === id);
+          return symptom ? symptom.name : id;
+        })
+      };
+
+      // Sauvegarder dans localStorage
+      const savedBilans = JSON.parse(localStorage.getItem('afriquadis-bilans') || '[]');
+      savedBilans.push(bilan);
+      localStorage.setItem('afriquadis-bilans', JSON.stringify(savedBilans));
+
+      // Mettre à jour les sessions
+      setDiagnosticSessions(prev => [bilan, ...prev]);
+
+      alert('Bilan sauvegardé avec succès !');
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde:', error);
+      alert('Erreur lors de la sauvegarde du bilan');
+    }
   };
 
   const getSeverityColor = (severity: string) => {
@@ -764,34 +951,86 @@ export default function DiagnosticPage() {
         {/* Étape 3: Résultats et prescriptions */}
         {currentStep === 3 && diagnosticResults.length > 0 && (
           <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 p-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Résultats du diagnostic IA</h2>
-            
+            {/* En-tête avec boutons d'action */}
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+              <div>
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-blue-600 bg-clip-text text-transparent">
+                  Résultats du Diagnostic IA
+                </h2>
+                <p className="text-gray-600 mt-2">
+                  Analyse basée sur {selectedSymptoms.length} symptôme(s) sélectionné(s)
+                </p>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  onClick={generatePDF}
+                  className="flex items-center space-x-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all duration-200 transform hover:scale-105"
+                >
+                  <DocumentArrowDownIcon className="w-5 h-5" />
+                  <span>Télécharger PDF</span>
+                </button>
+                
+                <button
+                  onClick={saveBilan}
+                  className="flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all duration-200 transform hover:scale-105"
+                >
+                  <BookmarkIcon className="w-5 h-5" />
+                  <span>Sauvegarder</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Résultats détaillés */}
             <div className="space-y-8">
               {diagnosticResults.map((result, index) => (
-                <div key={result.id} className="bg-gradient-to-r from-orange-50 to-blue-50 rounded-2xl p-6 border border-orange-200">
+                <div key={result.id} className="bg-gradient-to-br from-orange-50 via-white to-blue-50 rounded-2xl p-8 border border-orange-200 shadow-lg hover:shadow-xl transition-all duration-300">
                   {/* En-tête de la pathologie */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900">{result.name}</h3>
-                      <p className="text-sm text-gray-600 capitalize">{result.category} • Sévérité: {result.severity}</p>
+                  <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-3 mb-2">
+                        <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+                        <h3 className="text-2xl font-bold text-gray-900">{result.name}</h3>
+                      </div>
+                      <div className="flex flex-wrap gap-3 text-sm">
+                        <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full font-medium capitalize">
+                          {result.category}
+                        </span>
+                        <span className={`px-3 py-1 rounded-full font-medium ${
+                          result.severity === 'élevée' ? 'bg-red-100 text-red-800' :
+                          result.severity === 'moyenne' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-green-100 text-green-800'
+                        }`}>
+                          Sévérité: {result.severity}
+                        </span>
+                        <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full font-medium">
+                          Confiance: {result.confidence}%
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircleIcon className="w-6 h-6 text-green-500" />
-                      <span className="text-sm font-medium text-gray-600">
-                        Confiance: {result.confidence}%
-                      </span>
-                    </div>
+                    
+                    {result.emergency && (
+                      <div className="flex items-center space-x-2 bg-red-100 text-red-800 px-4 py-2 rounded-full">
+                        <ExclamationTriangleIcon className="w-5 h-5" />
+                        <span className="font-semibold">URGENCE MÉDICALE</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-700 mb-4">{result.description}</p>
+                  <div className="bg-white/80 rounded-xl p-4 mb-6 border border-gray-200">
+                    <p className="text-gray-700 leading-relaxed">{result.description}</p>
+                  </div>
 
                   {/* Symptômes correspondants */}
-                  <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-gray-800 mb-2">Symptômes correspondants:</h4>
+                  <div className="mb-6">
+                    <h4 className="text-lg font-semibold text-gray-800 mb-3 flex items-center space-x-2">
+                      <EyeIcon className="w-5 h-5 text-blue-500" />
+                      <span>Symptômes correspondants</span>
+                    </h4>
                     <div className="flex flex-wrap gap-2">
                       {result.symptoms.map((symptom, idx) => (
-                        <span key={idx} className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                        <span key={idx} className="px-3 py-2 bg-blue-100 text-blue-800 text-sm rounded-full border border-blue-200">
                           {symptom}
                         </span>
                       ))}
@@ -799,99 +1038,104 @@ export default function DiagnosticPage() {
                   </div>
 
                   {/* Kit AFRIQUADIS */}
-                  <div className="bg-white rounded-xl p-4 mb-4 border border-orange-200">
-                    <div className="flex items-center space-x-2 mb-3">
-                      <SparklesIcon className="w-5 h-5 text-orange-500" />
-                      <h4 className="text-lg font-semibold text-gray-900">Kit AFRIQUADIS Recommandé</h4>
-                    </div>
-                    <div className="space-y-3">
-                      <div>
-                        <h5 className="font-medium text-gray-800">{result.afriquadisKit.name}</h5>
-                        <p className="text-sm text-gray-600">{result.afriquadisKit.description}</p>
+                  <div className="bg-gradient-to-r from-orange-100 to-blue-100 rounded-2xl p-6 border border-orange-300 mb-6">
+                    <div className="flex items-center space-x-3 mb-4">
+                      <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full flex items-center justify-center">
+                        <SparklesIcon className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h6 className="text-sm font-medium text-gray-700 mb-1">Produits inclus:</h6>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          {result.afriquadisKit.products.map((product, idx) => (
-                            <li key={idx} className="flex items-center space-x-2">
-                              <CheckCircleIcon className="w-4 h-4 text-green-500" />
-                              <span>{product}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-gray-200">
-                        <span className="text-lg font-bold text-orange-600">{result.afriquadisKit.price}</span>
-                        <button className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-4 py-2 rounded-lg hover:shadow-lg transition-all duration-200">
-                          Commander le kit
-                        </button>
+                        <h4 className="text-xl font-bold text-gray-900">Kit AFRIQUADIS Recommandé</h4>
+                        <p className="text-gray-600">Traitement naturel et efficace</p>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Recommandations */}
-                  <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-gray-800 mb-2">Recommandations médicales:</h4>
-                    <div className="space-y-2">
-                      {result.recommendations.map((recommendation, idx) => (
-                        <div key={idx} className="flex items-start space-x-2">
-                          <CheckCircleIcon className="w-4 h-4 text-green-500 mt-0.5" />
-                          <span className="text-sm text-gray-700">{recommendation}</span>
+                    
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-bold text-gray-800 text-lg mb-2">{result.afriquadisKit.name}</h5>
+                        <p className="text-gray-700 mb-4">{result.afriquadisKit.description}</p>
+                        
+                        <div className="bg-white/80 rounded-xl p-4">
+                          <h6 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Produits inclus:</h6>
+                          <ul className="space-y-2">
+                            {result.afriquadisKit.products.map((product, idx) => (
+                              <li key={idx} className="flex items-center space-x-3">
+                                <CheckCircleIcon className="w-5 h-5 text-green-500 flex-shrink-0" />
+                                <span className="text-gray-700">{product}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Prévention */}
-                  <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-gray-800 mb-2">Mesures de prévention:</h4>
-                    <div className="space-y-2">
-                      {result.prevention.map((prevention, idx) => (
-                        <div key={idx} className="flex items-start space-x-2">
-                          <ShieldCheckIcon className="w-4 h-4 text-blue-500 mt-0.5" />
-                          <span className="text-sm text-gray-700">{prevention}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Alerte d'urgence */}
-                  {result.emergency && (
-                    <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-                      <div className="flex items-center space-x-2">
-                        <ExclamationTriangleIcon className="w-5 h-5 text-red-500" />
-                        <span className="font-medium text-red-800">⚠️ URGENCE MÉDICALE</span>
                       </div>
-                      <p className="text-sm text-red-700 mt-2">
-                        Cette pathologie nécessite une consultation médicale immédiate. 
-                        Consultez un médecin dès que possible.
-                      </p>
+                      
+                      <div className="flex flex-col justify-between">
+                        <div className="bg-white/80 rounded-xl p-4 text-center">
+                          <div className="text-3xl font-bold text-orange-600 mb-2">
+                            {result.afriquadisKit.price}
+                          </div>
+                          <p className="text-gray-600 text-sm">Prix du kit complet</p>
+                        </div>
+                        
+                        <div className="bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-xl p-4 text-center">
+                          <button className="w-full bg-white/20 hover:bg-white/30 transition-colors duration-200 rounded-lg py-2 font-semibold">
+                            Commander le Kit
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                  )}
+                  </div>
+
+                  {/* Recommandations et prévention */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="bg-white/80 rounded-xl p-4 border border-gray-200">
+                      <h5 className="font-semibold text-gray-800 mb-3 flex items-center space-x-2">
+                        <CheckCircleIcon className="w-5 h-5 text-green-500" />
+                        <span>Recommandations médicales</span>
+                      </h5>
+                      <ul className="space-y-2">
+                        {result.recommendations.map((rec, idx) => (
+                          <li key={idx} className="flex items-start space-x-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-gray-700 text-sm">{rec}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-white/80 rounded-xl p-4 border border-gray-200">
+                      <h5 className="font-semibold text-gray-800 mb-3 flex items-center space-x-2">
+                        <ShieldCheckIcon className="w-5 h-5 text-blue-500" />
+                        <span>Mesures de prévention</span>
+                      </h5>
+                      <ul className="space-y-2">
+                        {result.prevention.map((prev, idx) => (
+                          <li key={idx} className="flex items-start space-x-2">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-gray-700 text-sm">{prev}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               ))}
+            </div>
+
+            {/* Boutons de navigation */}
+            <div className="flex justify-between mt-8 pt-6 border-t border-gray-200">
+              <button
+                onClick={() => setCurrentStep(2)}
+                className="px-6 py-3 text-gray-600 hover:text-gray-900 transition-colors flex items-center space-x-2"
+              >
+                <ArrowRightIcon className="w-5 h-5 rotate-180" />
+                <span>Retour aux symptômes</span>
+              </button>
               
-              {/* Actions */}
-              <div className="flex justify-between pt-6 border-t border-gray-200">
-                <button
-                  onClick={() => {
-                    setCurrentStep(1);
-                    setDiagnosticResults([]);
-                    setSelectedSymptoms([]);
-                    setPatientInfo({ name: '', age: '', gender: '', phone: '', weight: '', height: '', medicalHistory: '', allergies: '', currentMedications: '' });
-                  }}
-                  className="px-6 py-3 text-gray-600 hover:text-gray-900 transition-colors"
-                >
-                  Nouveau diagnostic
-                </button>
-                <button
-                  onClick={() => router.push('/dashboard')}
-                  className="flex items-center space-x-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all duration-200"
-                >
-                  <span>Retour au tableau de bord</span>
-                  <ArrowRightIcon className="w-5 h-5" />
-                </button>
-              </div>
+              <button
+                onClick={() => setCurrentStep(1)}
+                className="px-6 py-3 bg-gradient-to-r from-gray-500 to-gray-600 text-white rounded-xl hover:shadow-lg transition-all duration-200"
+              >
+                Nouveau diagnostic
+              </button>
             </div>
           </div>
         )}
