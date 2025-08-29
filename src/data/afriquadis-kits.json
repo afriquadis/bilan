@@ -1,0 +1,562 @@
+{
+  "kits": {
+    "hypertension": {
+      "id": "kit_hypertension_001",
+      "name": "Kit Hypertension Artérielle AFRIQUADIS",
+      "description": "Traitement naturel et préventif de l'hypertension artérielle",
+      "category": "cardiovasculaire",
+              "products": [
+          "CARDIOMAIDE",
+          "REA",
+          "PALUDOXYNE",
+          "THE KADEAUT",
+          "DIABETHYZOLE",
+          "CALCIUMYNOZE"
+        ],
+      "price": "65 000 FCFA",
+      "indications": "Hypertension artérielle, problèmes cardiovasculaires",
+      "duration": "3 mois"
+    },
+    "diabete": {
+      "id": "kit_diabete_001",
+      "name": "Kit Diabète AFRIQUADIS",
+      "description": "Traitement naturel et préventif du diabète",
+      "category": "endocrinien",
+              "products": [
+          "DIABETHYZOLE",
+          "HBP",
+          "REA",
+          "THE KADEAUT",
+          "CARDIOMAIDE",
+          "PALUDOXYNE"
+        ],
+      "price": "58 000 FCFA",
+      "indications": "Diabète, troubles glycémiques",
+      "duration": "3 mois"
+    },
+    "anemie": {
+      "id": "kit_anemie_001",
+      "name": "Kit Anémie AFRIQUADIS",
+      "description": "Traitement naturel de l'anémie et des carences",
+      "category": "hématologique",
+              "products": [
+          "HEMATODYNE",
+          "TGZ",
+          "THE FERTILIA",
+          "POLYVITAMINOLE"
+        ],
+      "price": "42 000 FCFA",
+      "indications": "Anémie, carences en fer et vitamines",
+      "duration": "2 mois"
+    },
+    "prostate": {
+      "id": "kit_prostate_001",
+      "name": "Kit Prostate AFRIQUADIS",
+      "description": "Traitement naturel des problèmes de prostate",
+      "category": "urologique",
+              "products": [
+          "THE CANCERYZOLE",
+          "REA",
+          "DT6",
+          "HBP",
+          "CARDIOMAIDE",
+          "THE RESTFORT"
+        ],
+      "price": "55 000 FCFA",
+      "indications": "Problèmes de prostate, hypertrophie bénigne",
+      "duration": "3 mois"
+    },
+    "asthme": {
+      "id": "kit_asthme_001",
+      "name": "Kit Asthme AFRIQUADIS",
+      "description": "Traitement naturel de l'asthme et des troubles respiratoires",
+      "category": "respiratoire",
+              "products": [
+          "CARDIOMAIDE",
+          "TGZ",
+          "THE KADEAUT",
+          "MERE DES POMMADES"
+        ],
+      "price": "48 000 FCFA",
+      "indications": "Asthme, troubles respiratoires",
+      "duration": "3 mois"
+    },
+    "cancer": {
+      "id": "kit_cancer_001",
+      "name": "Kit Tumeur/Cancer AFRIQUADIS",
+      "description": "Traitement naturel de support et préventif",
+      "category": "oncologique",
+              "products": [
+          "THE CANCERYZOLE",
+          "HBP",
+          "TGZ",
+          "REA",
+          "HEMATODYNE",
+          "THE JUVENYQUA",
+          "PALUDOXYNE",
+          "DEPARASYTHOMIL",
+          "POLYVITAMINOLE"
+        ],
+      "price": "85 000 FCFA",
+      "indications": "Tumeurs, cancer, prévention",
+      "duration": "6 mois"
+    },
+    "paludisme": {
+      "id": "kit_paludisme_001",
+      "name": "Kit Paludisme Sévère AFRIQUADIS",
+      "description": "Traitement naturel et préventif du paludisme",
+      "category": "infectieuse",
+              "products": [
+          "PALUDOXYNE",
+          "HEMATODYNE",
+          "REA"
+        ],
+      "price": "38 000 FCFA",
+      "indications": "Paludisme, fièvres tropicales",
+      "duration": "1 mois"
+    },
+    "perte-poids": {
+      "id": "kit_perte_poids_001",
+      "name": "Kit Perte de Poids AFRIQUADIS",
+      "description": "Traitement naturel pour la perte de poids et le métabolisme",
+      "category": "métabolique",
+      "products": [
+        "Curifera",
+        "Diabétyzole",
+        "Thé Juvéniqua",
+        "Déparazytomil",
+        "Polyvitaminole"
+      ],
+      "price": "52 000 FCFA",
+      "indications": "Perte de poids, métabolisme, obésité",
+      "duration": "3 mois"
+    },
+    "epilepsie": {
+      "id": "kit_epilepsie_001",
+      "name": "Kit Épilepsie AFRIQUADIS",
+      "description": "Traitement naturel de l'épilepsie et des troubles neurologiques",
+      "category": "neurologique",
+      "products": [
+        "Cardiomaide",
+        "REA",
+        "TGZ",
+        "Thé Quyérat"
+      ],
+      "price": "45 000 FCFA",
+      "indications": "Épilepsie, troubles neurologiques",
+      "duration": "6 mois"
+    },
+    "hepatite": {
+      "id": "kit_hepatite_001",
+      "name": "Kit Hépatite AFRIQUADIS",
+      "description": "Traitement naturel de l'hépatite et des troubles hépatiques",
+      "category": "hépatique",
+      "products": [
+        "Néphromédus",
+        "REA",
+        "TGZ",
+        "Curifera",
+        "Thé Juvényqua",
+        "Déparazytomil",
+        "HBP",
+        "Polyverode – Air Plus"
+      ],
+      "price": "68 000 FCFA",
+      "indications": "Hépatite, troubles hépatiques",
+      "duration": "4 mois"
+    },
+    "ulcere": {
+      "id": "kit_ulcere_001",
+      "name": "Kit Ulcère AFRIQUADIS",
+      "description": "Traitement naturel des ulcères et troubles gastriques",
+      "category": "digestif",
+      "products": [
+        "HBP",
+        "TGZ",
+        "Déparazytomil",
+        "Thé Restfort"
+      ],
+      "price": "38 000 FCFA",
+      "indications": "Ulcères, troubles gastriques",
+      "duration": "2 mois"
+    },
+    "fecondite-feminine": {
+      "id": "kit_fecondite_001",
+      "name": "Kit Fécondité Féminine AFRIQUADIS",
+      "description": "Traitement naturel de la fertilité féminine",
+      "category": "gynécologique",
+      "products": [
+        "Thé Fertilia",
+        "Cardiomaide",
+        "Déparazytomil",
+        "TGZ",
+        "HBP"
+      ],
+      "price": "55 000 FCFA",
+      "indications": "Fertilité féminine, problèmes de conception",
+      "duration": "4 mois"
+    },
+    "yeux": {
+      "id": "kit_yeux_001",
+      "name": "Kit des Yeux AFRIQUADIS",
+      "description": "Traitement naturel des problèmes oculaires",
+      "category": "ophtalmologique",
+      "products": [
+        "Paludoxyne",
+        "Cardiomaide",
+        "Polyvitaminole",
+        "HBP"
+      ],
+      "price": "42 000 FCFA",
+      "indications": "Problèmes oculaires, vision",
+      "duration": "3 mois"
+    },
+    "orgasme-feminin": {
+      "id": "kit_orgasme_001",
+      "name": "Kit Orgasme Féminin AFRIQUADIS",
+      "description": "Traitement naturel de la libido féminine",
+      "category": "gynécologique",
+      "products": [
+        "TOB",
+        "HBP",
+        "Thé Fertilia"
+      ],
+      "price": "35 000 FCFA",
+      "indications": "Libido féminine, plaisir sexuel",
+      "duration": "2 mois"
+    },
+    "arthrose": {
+      "id": "kit_arthrose_001",
+      "name": "Kit Arthrose AFRIQUADIS",
+      "description": "Traitement naturel de l'arthrose et des douleurs articulaires",
+      "category": "rhumatologique",
+      "products": [
+        "HBP",
+        "Thé Kadeaut",
+        "REA",
+        "Cardiomaide",
+        "Calciuminoze",
+        "Mère des Pommades"
+      ],
+      "price": "62 000 FCFA",
+      "indications": "Arthrose, douleurs articulaires",
+      "duration": "4 mois"
+    },
+    "probleme-cardiaque": {
+      "id": "kit_cardiaque_001",
+      "name": "Kit Problème Cardiaque AFRIQUADIS",
+      "description": "Traitement naturel des problèmes cardiaques",
+      "category": "cardiovasculaire",
+      "products": [
+        "REA",
+        "Cardiomaide",
+        "Thé Kadeaut"
+      ],
+      "price": "45 000 FCFA",
+      "indications": "Problèmes cardiaques, insuffisance cardiaque",
+      "duration": "3 mois"
+    },
+    "probleme-sexuel-homme": {
+      "id": "kit_sexuel_homme_001",
+      "name": "Kit Problème Sexuel Homme AFRIQUADIS",
+      "description": "Traitement naturel des problèmes sexuels masculins",
+      "category": "urologique",
+      "products": [
+        "HBP",
+        "DT6",
+        "Calciuminoze",
+        "Fertilia"
+      ],
+      "price": "48 000 FCFA",
+      "indications": "Problèmes sexuels masculins, fertilité",
+      "duration": "3 mois"
+    },
+    "sinusite": {
+      "id": "kit_sinusite_001",
+      "name": "Kit Sinusite AFRIQUADIS",
+      "description": "Traitement naturel de la sinusite et des problèmes ORL",
+      "category": "ORL",
+      "products": [
+        "TGZ",
+        "HBP",
+        "Thé Restfort"
+      ],
+      "price": "32 000 FCFA",
+      "indications": "Sinusite, problèmes ORL",
+      "duration": "2 mois"
+    },
+    "hematie": {
+      "id": "kit_hematie_001",
+      "name": "Kit Hématie AFRIQUADIS",
+      "description": "Traitement naturel des problèmes sanguins",
+      "category": "hématologique",
+      "products": [
+        "Hématodyne",
+        "REA",
+        "Calciumynoze",
+        "Thé Kadeaut"
+      ],
+      "price": "45 000 FCFA",
+      "indications": "Problèmes sanguins, anémie",
+      "duration": "3 mois"
+    },
+    "goitre": {
+      "id": "kit_goitre_001",
+      "name": "Kit Goitre AFRIQUADIS",
+      "description": "Traitement naturel du goitre et des problèmes thyroïdiens",
+      "category": "endocrinien",
+      "products": [
+        "Déparazythomil",
+        "Polyvitaminole",
+        "TGZ",
+        "Thé Juvéniqua",
+        "HBP"
+      ],
+      "price": "52 000 FCFA",
+      "indications": "Goitre, problèmes thyroïdiens",
+      "duration": "4 mois"
+    },
+    "goutte": {
+      "id": "kit_goutte_001",
+      "name": "Kit Goutte AFRIQUADIS",
+      "description": "Traitement naturel de la goutte et des problèmes articulaires",
+      "category": "rhumatologique",
+      "products": [
+        "Néphromédus",
+        "HBP",
+        "Thé Juvéniqua",
+        "Mère des Pommades"
+      ],
+      "price": "48 000 FCFA",
+      "indications": "Goutte, problèmes articulaires",
+      "duration": "3 mois"
+    },
+    "fatigue-chronique": {
+      "id": "kit_fatigue_001",
+      "name": "Kit Fatigue Chronique AFRIQUADIS",
+      "description": "Traitement naturel de la fatigue chronique",
+      "category": "général",
+      "products": [
+        "Paludoxyne",
+        "REA",
+        "Thé Quyérat"
+      ],
+      "price": "38 000 FCFA",
+      "indications": "Fatigue chronique, asthénie",
+      "duration": "2 mois"
+    },
+    "systeme-immunitaire": {
+      "id": "kit_immunitaire_001",
+      "name": "Kit Système Immunitaire AFRIQUADIS",
+      "description": "Renforcement du système immunitaire",
+      "category": "immunologique",
+      "products": [
+        "TGZ",
+        "REA",
+        "Thé Restfort"
+      ],
+      "price": "42 000 FCFA",
+      "indications": "Renforcement immunitaire, prévention",
+      "duration": "3 mois"
+    },
+    "fibrome-kyste-myome": {
+      "id": "kit_fibrome_001",
+      "name": "Kit Fibrome, Kyste, Myome AFRIQUADIS",
+      "description": "Traitement naturel des fibromes, kystes et myomes",
+      "category": "gynécologique",
+      "products": [
+        "HBP",
+        "TGZ",
+        "Hématodyne",
+        "Cardiomaide",
+        "Thé Restfort"
+      ],
+      "price": "65 000 FCFA",
+      "indications": "Fibromes, kystes, myomes",
+      "duration": "4 mois"
+    },
+    "hernie-hydrocele": {
+      "id": "kit_hernie_001",
+      "name": "Kit Hernie, Hydrocèle AFRIQUADIS",
+      "description": "Traitement naturel des hernies et hydrocèles",
+      "category": "chirurgical",
+      "products": [
+        "HBP",
+        "TGZ",
+        "DT6",
+        "Cardiomaide",
+        "Calciumynoze",
+        "Thé Fertilia"
+      ],
+      "price": "58 000 FCFA",
+      "indications": "Hernies, hydrocèles",
+      "duration": "4 mois"
+    },
+    "maladies-virales": {
+      "id": "kit_virales_001",
+      "name": "Kit Maladies Virales AFRIQUADIS",
+      "description": "Traitement naturel des maladies virales (Sida, Choléra, COVID, etc.)",
+      "category": "infectieuse",
+      "products": [
+        "Canceryzol",
+        "Polyverode Air Plus",
+        "Déparazytomil",
+        "Polyvitaminole",
+        "REA",
+        "HBP",
+        "Hématodyne"
+      ],
+      "price": "75 000 FCFA",
+      "indications": "Maladies virales, infections",
+      "duration": "6 mois"
+    },
+    "epine-calcaneenne": {
+      "id": "kit_epine_001",
+      "name": "Kit Épine Calcanéenne AFRIQUADIS",
+      "description": "Traitement naturel de l'épine calcanéenne",
+      "category": "orthopédique",
+      "products": [
+        "Polyverode Air Plus",
+        "Polyvitaminole",
+        "Déparazytomil",
+        "REA",
+        "Mère des Pommades"
+      ],
+      "price": "48 000 FCFA",
+      "indications": "Épine calcanéenne, douleurs plantaires",
+      "duration": "3 mois"
+    }
+  },
+  "produits": {
+    "NEPHROMEDUS": {
+      "description": "Produit pour les problèmes rénaux",
+      "categorie": "néphrologique",
+      "prix": "18 000 FCFA"
+    },
+    "CARDIOMAIDE": {
+      "description": "Produit cardiovasculaire naturel",
+      "categorie": "cardiovasculaire",
+      "prix": "18 000 FCFA"
+    },
+    "CALCIUMYNOZE": {
+      "description": "Supplément calcique naturel",
+      "categorie": "orthopédique",
+      "prix": "12 000 FCFA"
+    },
+    "HEMATODYNE": {
+      "description": "Stimulant hématopoïétique naturel",
+      "categorie": "hématologique",
+      "prix": "6 750 FCFA"
+    },
+    "PALUDOXYNE": {
+      "description": "Antipaludique naturel",
+      "categorie": "infectieuse",
+      "prix": "6 750 FCFA"
+    },
+    "HBP": {
+      "description": "BIPROGESTHYLINE - Produit pour hypertrophie bénigne de la prostate",
+      "categorie": "urologique",
+      "prix": "18 000 FCFA"
+    },
+    "DT6": {
+      "description": "PHORXYGEXE - Détoxifiant et tonifiant",
+      "categorie": "général",
+      "prix": "11 250 FCFA"
+    },
+    "TGZ": {
+      "description": "TRIGLOBUPHAZIDE - Tonifiant général et immunostimulant",
+      "categorie": "immunologique",
+      "prix": "18 000 FCFA"
+    },
+    "DIABETHYZOLE": {
+      "description": "Régulateur glycémique naturel",
+      "categorie": "endocrinien",
+      "prix": "18 000 FCFA"
+    },
+    "CURIFERA": {
+      "description": "Produit pour la perte de poids",
+      "categorie": "métabolique",
+      "prix": "6 750 FCFA"
+    },
+    "TOB": {
+      "description": "Trilybidinole Orgazmycine Bio - Produit pour l'orgasme féminin",
+      "categorie": "gynécologique",
+      "prix": "9 000 FCFA"
+    },
+    "REA": {
+      "description": "Renfordizyme Arthroliazyde - Remède énergisant et antioxydant",
+      "categorie": "général",
+      "prix": "18 000 FCFA"
+    },
+    "POLYVITAMINOLE": {
+      "description": "Complexe multivitaminé naturel",
+      "categorie": "général",
+      "prix": "9 000 FCFA"
+    },
+    "POLYVERODE AIR PLUS": {
+      "description": "Produit pour les problèmes respiratoires",
+      "categorie": "respiratoire",
+      "prix": "12 000 FCFA"
+    },
+    "DEPARASYTHOMIL": {
+      "description": "Antiparasitaire naturel",
+      "categorie": "infectieuse",
+      "prix": "6 750 FCFA"
+    },
+    "THE KADEAUT": {
+      "description": "Thé thérapeutique naturel",
+      "categorie": "thérapeutique",
+      "prix": "6 750 FCFA"
+    },
+    "THE JUVENYQUA": {
+      "description": "Thé rajeunissant et vitalisant",
+      "categorie": "thérapeutique",
+      "prix": "6 750 FCFA"
+    },
+    "THE RESTFORT": {
+      "description": "Thé de repos et de fortification",
+      "categorie": "thérapeutique",
+      "prix": "6 750 FCFA"
+    },
+    "THE QUEYRAT": {
+      "description": "Thé pour la fatigue chronique",
+      "categorie": "thérapeutique",
+      "prix": "6 750 FCFA"
+    },
+    "THE FERTILIA": {
+      "description": "Thé pour la fertilité",
+      "categorie": "thérapeutique",
+      "prix": "6 750 FCFA"
+    },
+    "THE CANCERYZOLE": {
+      "description": "Thé anticancéreux naturel",
+      "categorie": "thérapeutique",
+      "prix": "18 000 FCFA"
+    },
+    "MIEL DE PALAIS": {
+      "description": "Miel thérapeutique de palais",
+      "categorie": "miel",
+      "prix": "7 500 FCFA"
+    },
+    "MIEL DE MERE": {
+      "description": "Miel thérapeutique de mère",
+      "categorie": "miel",
+      "prix": "6 750 FCFA"
+    },
+    "MIEL DE MIRE": {
+      "description": "Miel thérapeutique de mire",
+      "categorie": "miel",
+      "prix": "6 750 FCFA"
+    },
+    "MERE DES POMMADES": {
+      "description": "Pommade thérapeutique naturelle",
+      "categorie": "dermatologique",
+      "prix": "1 500 FCFA"
+    },
+    "BAUME DE THEIRE": {
+      "description": "Baume thérapeutique naturel",
+      "categorie": "dermatologique",
+      "prix": "7 500 FCFA"
+    }
+  }
+}

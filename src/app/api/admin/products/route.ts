@@ -57,6 +57,34 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }
 
+    const contentType = request.headers.get('content-type');
+    
+    if (contentType?.includes('application/json')) {
+      // Import de produits AFRIQUADIS via JSON
+      const productData = await request.json();
+      
+      if (!productData.name || !productData.description || productData.price === undefined || !productData.category || productData.stock === undefined) {
+        return NextResponse.json({ error: 'Tous les champs sont requis' }, { status: 400 });
+      }
+
+      const product = await prisma.product.create({
+        data: {
+          name: productData.name.trim(),
+          description: productData.description.trim(),
+          price: productData.price,
+          category: productData.category.trim(),
+          stock: productData.stock,
+          imageUrl: productData.imageUrl || null
+        }
+      });
+
+      return NextResponse.json({ 
+        success: true, 
+        product,
+        message: 'Produit AFRIQUADIS créé avec succès'
+      });
+    } else {
+      // Création normale via FormData
     const formData = await request.formData();
     const name = formData.get('name') as string;
     const description = formData.get('description') as string;
@@ -93,6 +121,7 @@ export async function POST(request: NextRequest) {
       product,
       message: 'Produit créé avec succès'
     });
+    }
 
   } catch (error) {
     console.error('Erreur lors de la création du produit:', error);

@@ -25,7 +25,8 @@
     "production:start": "set NODE_ENV=production && npm run start",
     "docker:build": "docker build -t afriquadis-bilan-express .",
     "docker:run": "docker run -p 3000:3000 afriquadis-bilan-express",
-    "icons:gen": "node scripts/generate-icons.mjs"
+    "icons:gen": "node scripts/generate-icons.mjs",
+    "import:afriquadis": "node scripts/import-afriquadis-products.js"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

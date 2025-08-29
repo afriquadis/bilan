@@ -21,7 +21,9 @@ import {
   PlayIcon,
   CubeIcon,
   HomeIcon,
-  ArrowRightOnRectangleIcon
+  ArrowRightOnRectangleIcon,
+  DocumentTextIcon,
+  Squares2X2Icon
 } from '@heroicons/react/24/outline';
 
 
@@ -75,6 +77,14 @@ export default function DashboardPage() {
       description: 'Analysez vos symptômes'
     },
     {
+      id: 'bilans',
+      name: 'Mes Bilans',
+      icon: DocumentTextIcon,
+      color: 'bg-gradient-to-r from-emerald-500 to-teal-500',
+      href: '/dashboard/bilans',
+      description: 'Historique des diagnostics'
+    },
+    {
       id: 'social',
       name: 'Réseau Social',
       icon: UserGroupIcon,
@@ -89,6 +99,14 @@ export default function DashboardPage() {
       color: 'bg-gradient-to-r from-green-500 to-emerald-500',
       href: '/pharmacie',
       description: 'Produits de santé AFRIQUADIS'
+    },
+    {
+      id: 'catalogue',
+      name: 'Catalogue AFRIQUADIS',
+      icon: Squares2X2Icon,
+      color: 'bg-gradient-to-r from-purple-500 to-pink-500',
+      href: '/catalogue',
+      description: 'Tous nos produits et kits'
     },
     {
       id: 'consultation',
