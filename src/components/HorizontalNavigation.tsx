@@ -39,7 +39,7 @@ export default function HorizontalNavigation({ children }: HorizontalNavigationP
   // Gestion du swipe tactile et souris
   const handleTouchStart = (e: React.TouchEvent) => {
     setIsDragging(true);
-    setStartX(e.touches[0].pageX - (containerRef.current?.offsetLeft || 0);
+    setStartX(e.touches[0].pageX - (containerRef.current?.offsetLeft || 0));
     setScrollLeft(containerRef.current?.scrollLeft || 0);
   };
 
@@ -163,7 +163,6 @@ export default function HorizontalNavigation({ children }: HorizontalNavigationP
       <div 
         ref={containerRef}
         className="flex overflow-x-scroll snap-x snap-mandatory scrollbar-hide"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}

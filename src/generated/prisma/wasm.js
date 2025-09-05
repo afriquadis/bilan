@@ -126,9 +126,18 @@ exports.Prisma.UserScalarFieldEnum = {
   profileImage: 'profileImage',
   createdAt: 'createdAt',
   lastLogin: 'lastLogin',
+  isActive: 'isActive',
+  role: 'role',
   prefLang: 'prefLang',
   prefEmail: 'prefEmail',
-  prefNotif: 'prefNotif'
+  prefNotif: 'prefNotif',
+  prefTheme: 'prefTheme',
+  loginAttempts: 'loginAttempts',
+  lockedUntil: 'lockedUntil',
+  passwordChangedAt: 'passwordChangedAt',
+  lastPasswordReset: 'lastPasswordReset',
+  twoFactorEnabled: 'twoFactorEnabled',
+  twoFactorSecret: 'twoFactorSecret'
 };
 
 exports.Prisma.OrderItemScalarFieldEnum = {
@@ -207,6 +216,37 @@ exports.Prisma.LikeScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.UploadedFileScalarFieldEnum = {
+  id: 'id',
+  filename: 'filename',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  size: 'size',
+  path: 'path',
+  url: 'url',
+  userId: 'userId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SystemLogScalarFieldEnum = {
+  id: 'id',
+  level: 'level',
+  message: 'message',
+  context: 'context',
+  timestamp: 'timestamp',
+  userId: 'userId'
+};
+
+exports.Prisma.APIMetricScalarFieldEnum = {
+  id: 'id',
+  endpoint: 'endpoint',
+  method: 'method',
+  responseTime: 'responseTime',
+  statusCode: 'statusCode',
+  userId: 'userId',
+  timestamp: 'timestamp'
+};
+
 exports.Prisma.ProductScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -220,12 +260,55 @@ exports.Prisma.ProductScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.PathologyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  symptoms: 'symptoms',
+  category: 'category',
+  severity: 'severity',
+  productKitId: 'productKitId',
+  advice: 'advice',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isActive: 'isActive'
+};
+
+exports.Prisma.ProductKitScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  products: 'products',
+  totalPrice: 'totalPrice',
+  currency: 'currency',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SymptomScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  category: 'category',
+  severity: 'severity',
+  pathologies: 'pathologies',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isActive: 'isActive'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
 };
 
 exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
 };
 
@@ -244,7 +327,12 @@ exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 };
-
+exports.UserRole = exports.$Enums.UserRole = {
+  PATIENT: 'PATIENT',
+  ADMIN: 'ADMIN',
+  DOCTOR: 'DOCTOR',
+  COUNSELOR: 'COUNSELOR'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',
@@ -256,7 +344,13 @@ exports.Prisma.ModelName = {
   Post: 'Post',
   Comment: 'Comment',
   Like: 'Like',
-  Product: 'Product'
+  UploadedFile: 'UploadedFile',
+  SystemLog: 'SystemLog',
+  APIMetric: 'APIMetric',
+  Product: 'Product',
+  Pathology: 'Pathology',
+  ProductKit: 'ProductKit',
+  Symptom: 'Symptom'
 };
 
 /**

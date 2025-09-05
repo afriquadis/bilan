@@ -1,6 +1,4 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
+// Schema AFRIQUADIS complet avec toutes les fonctionnalités
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated/prisma"
@@ -20,11 +18,24 @@ model User {
   profileImage String?
   createdAt    DateTime @default(now())
   lastLogin    DateTime @default(now())
-  // preferences simplifiées
-  prefLang     String   @default("fr")
-  prefEmail    Boolean  @default(false)
-  prefNotif    Boolean  @default(true)
+  isActive     Boolean  @default(true)
+  role         UserRole @default(PATIENT)
 
+  // Préférences
+  prefLang  String  @default("fr")
+  prefEmail Boolean @default(false)
+  prefNotif Boolean @default(true)
+  prefTheme String  @default("light")
+
+  // Champs de sécurité
+  loginAttempts     Int       @default(0)
+  lockedUntil       DateTime?
+  passwordChangedAt DateTime  @default(now())
+  lastPasswordReset DateTime?
+  twoFactorEnabled  Boolean   @default(false)
+  twoFactorSecret   String?
+
+  // Relations
   orders      Order[]
   messages    Message[]
   bilans      Bilan[]
@@ -32,6 +43,17 @@ model User {
   posts       Post[]
   comments    Comment[]
   likes       Like[]
+
+  @@index([email])
+  @@index([isActive])
+  @@index([role])
+}
+
+enum UserRole {
+  PATIENT
+  ADMIN
+  DOCTOR
+  COUNSELOR
 }
 
 model OrderItem {
@@ -127,6 +149,48 @@ model Like {
   @@unique([postId, userId])
 }
 
+model UploadedFile {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  path         String
+  url          String
+  userId       String?
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([mimeType])
+}
+
+model SystemLog {
+  id        String   @id @default(cuid())
+  level     String // 'info', 'warn', 'error'
+  message   String
+  context   Json?
+  timestamp DateTime @default(now())
+  userId    String?
+
+  @@index([level])
+  @@index([timestamp])
+  @@index([userId])
+}
+
+model APIMetric {
+  id           String   @id @default(cuid())
+  endpoint     String
+  method       String
+  responseTime Int
+  statusCode   Int
+  userId       String?
+  timestamp    DateTime @default(now())
+
+  @@index([endpoint])
+  @@index([timestamp])
+  @@index([statusCode])
+}
+
 model Product {
   id          String   @id @default(cuid())
   name        String
@@ -140,4 +204,57 @@ model Product {
   updatedAt   DateTime @updatedAt
 
   orderItems OrderItem[]
+
+  @@index([category])
+  @@index([isActive])
+  @@index([price])
+}
+
+model Pathology {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  symptoms     Json
+  category     String
+  severity     String
+  productKitId String?
+  advice       Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  isActive     Boolean  @default(true)
+
+  @@index([category])
+  @@index([severity])
+  @@index([isActive])
+}
+
+model ProductKit {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  products    Json
+  totalPrice  Float
+  currency    String   @default("XOF")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([totalPrice])
+}
+
+model Symptom {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  category    String
+  severity    String
+  pathologies Json // Array of pathology IDs
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  isActive    Boolean  @default(true)
+
+  @@index([category])
+  @@index([severity])
+  @@index([isActive])
 }

@@ -61,7 +61,7 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith('/admin')) {
     const providedToken = url.searchParams.get('t');
     const hasCookie = request.cookies.get('admin_auth')?.value === '1';
-    
+
     // Validation du token admin
     if (providedToken && validateAdminToken(providedToken)) {
       url.searchParams.delete('t');

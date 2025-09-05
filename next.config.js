@@ -19,6 +19,15 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  // Configuration de base pour Vercel
+  trailingSlash: false,
+  // Désactiver Prisma pour Vercel
+  experimental: {
+    serverComponentsExternalPackages: process.env.NODE_ENV === 'production' ? ['@prisma/client'] : [],
+    // Configuration pour Vercel
+    workerThreads: false,
+    cpus: 1,
+  },
 };
 
 module.exports = nextConfig;

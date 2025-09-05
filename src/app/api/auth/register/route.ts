@@ -1,29 +1,53 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createUser, generateToken, setAuthCookie } from '@/lib/auth';
+import { createUser, generateToken, setAuthCookie, getClientIP } from '@/lib/auth';
+import { validatePassword, VALIDATION_SCHEMAS, sanitizeInput, logSecurityEvent } from '@/lib/security';
+import { authRateLimiter } from '@/lib/rateLimit';
 import { prisma } from '@/lib/prisma';
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, password, phone } = await request.json();
+    // Application du rate limiting pour l'authentification
+    const rateLimitResult = authRateLimiter(request);
+    if (rateLimitResult.status === 429) {
+      return rateLimitResult;
+    }
 
-    // Validation
-    if (!name || !email || !password) {
+    const { name, email, password, phone } = await request.json();
+    const ip = getClientIP(request);
+
+    // Sanitisation des entrées
+    const sanitizedName = sanitizeInput(name);
+    const sanitizedEmail = sanitizeInput(email.toLowerCase().trim());
+    const sanitizedPhone = phone ? sanitizeInput(phone) : undefined;
+
+    // Validation avec schéma Zod
+    try {
+      VALIDATION_SCHEMAS.USER_CREATE.parse({
+        name: sanitizedName,
+        email: sanitizedEmail,
+        password,
+        phone: sanitizedPhone
+      });
+    } catch (error: any) {
+      logSecurityEvent('Invalid registration data', { email: sanitizedEmail, ip, errors: error.errors }, 'warn');
       return NextResponse.json(
-        { error: 'Nom, email et mot de passe requis' },
+        { error: 'Données invalides', details: error.errors },
         { status: 400 }
       );
     }
 
-    if (password.length < 6) {
+    // Validation avancée du mot de passe
+    const passwordValidation = validatePassword(password);
+    if (!passwordValidation.isValid) {
       return NextResponse.json(
-        { error: 'Le mot de passe doit contenir au moins 6 caractères' },
+        { error: 'Mot de passe non conforme', details: passwordValidation.errors },
         { status: 400 }
       );
     }
 
     // Vérifier si l'utilisateur existe déjà
     const existingUser = await prisma.user.findUnique({
-      where: { email }
+      where: { email: sanitizedEmail }
     });
 
     if (existingUser) {
@@ -33,16 +57,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Créer l'utilisateur
+    // Créer l'utilisateur avec les données sanitisées
     const user = await createUser({
-      name,
-      email,
+      name: sanitizedName,
+      email: sanitizedEmail,
       password,
-      phone
+      phone: sanitizedPhone
     });
 
-    // Générer le token
-    const token = generateToken(user);
+    // Log de sécurité pour la création réussie
+    logSecurityEvent('User registration successful', { 
+      userId: user.id, 
+      email: sanitizedEmail, 
+      ip 
+    }, 'info');
+
+    // Générer le token avec l'IP
+    const token = generateToken(user, ip);
 
     // Créer la réponse
     const response = NextResponse.json({

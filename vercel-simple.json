@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "env": {
+    "JWT_SECRET": "afriquadis-super-secret-jwt-key-2024-production-secure",
+    "NODE_ENV": "production",
+    "ADMIN_TOKENS": "AFRIQUADIS-ADMIN-2024,ADMIN-SECURE-TOKEN-2",
+    "DOMAIN": "afriquadis-bilan-express.vercel.app",
+    "DATABASE_URL": "postgresql://temp:temp@temp:5432/temp"
+  }
+}

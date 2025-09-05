@@ -15,6 +15,7 @@ import Button from './Button';
 import { useSession, signOut } from 'next-auth/react';
 import { motion } from 'framer-motion';
 import LanguageSelector from './LanguageSelector';
+import { ThemeToggle } from './ThemeProvider';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -99,6 +100,9 @@ const Header = () => {
               onChange={setLanguage}
               variant="header"
             />
+
+            {/* Bouton de thème */}
+            <ThemeToggle />
 
             {/* Bouton de notification */}
             <button

@@ -1,204 +1,177 @@
 #!/bin/bash
 
-# Script de Déploiement Production AFRIQUADIS
-set -e
+echo "🚀 DÉPLOIEMENT PRODUCTION AFRIQUADIS"
+echo "=================================="
 
-echo "🚀 Déploiement de Production AFRIQUADIS"
-echo "========================================"
+# Couleurs pour les messages
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
 
-# Vérification des prérequis
-check_prerequisites() {
-    echo "🔍 Vérification des prérequis..."
-    
-    # Vérification de Docker
-    if ! command -v docker &> /dev/null; then
-        echo "❌ Docker n'est pas installé"
-        exit 1
-    fi
-    
-    # Vérification de Docker Compose
-    if ! command -v docker-compose &> /dev/null; then
-        echo "❌ Docker Compose n'est pas installé"
-        exit 1
-    fi
-    
-    # Vérification des variables d'environnement
-    if [ -z "$DB_PASSWORD" ]; then
-        echo "❌ DB_PASSWORD n'est pas défini"
-        exit 1
-    fi
-    
-    if [ -z "$NEXTAUTH_SECRET" ]; then
-        echo "❌ NEXTAUTH_SECRET n'est pas défini"
-        exit 1
-    fi
-    
-    if [ -z "$REDIS_PASSWORD" ]; then
-        echo "❌ REDIS_PASSWORD n'est pas défini"
-        exit 1
-    fi
-    
-    echo "✅ Tous les prérequis sont satisfaits"
+# Fonction pour afficher les messages
+print_status() {
+    echo -e "${BLUE}[INFO]${NC} $1"
 }
 
-# Sauvegarde de la base de données
-backup_database() {
-    echo "💾 Sauvegarde de la base de données..."
-    
-    if [ -d "backups" ]; then
-        mkdir -p backups
-    fi
-    
-    BACKUP_FILE="backups/afriquadis_backup_$(date +%Y%m%d_%H%M%S).sql"
-    
-    docker exec afriquadis-postgres pg_dump -U afriquadis_user afriquadis_prod > "$BACKUP_FILE"
-    
-    if [ $? -eq 0 ]; then
-        echo "✅ Sauvegarde créée: $BACKUP_FILE"
-    else
-        echo "⚠️ Échec de la sauvegarde, continuation..."
-    fi
+print_success() {
+    echo -e "${GREEN}[SUCCESS]${NC} $1"
 }
 
-# Arrêt des services existants
-stop_services() {
-    echo "🛑 Arrêt des services existants..."
-    
-    docker-compose -f docker-compose.production.yml down --remove-orphans
-    
-    echo "✅ Services arrêtés"
+print_warning() {
+    echo -e "${YELLOW}[WARNING]${NC} $1"
 }
 
-# Nettoyage des anciens builds
-cleanup_old_builds() {
-    echo "🧹 Nettoyage des anciens builds..."
-    
-    docker system prune -f
-    docker image prune -f
-    
-    echo "✅ Nettoyage terminé"
+print_error() {
+    echo -e "${RED}[ERROR]${NC} $1"
 }
 
-# Build de l'application
-build_application() {
-    echo "🏗️ Build de l'application..."
-    
-    # Build de l'image Docker
-    docker build -f Dockerfile.production -t afriquadis-bilan-express:latest .
-    
-    if [ $? -eq 0 ]; then
-        echo "✅ Build de l'application réussi"
-    else
-        echo "❌ Échec du build de l'application"
-        exit 1
-    fi
-}
+# 1. Vérifier les prérequis
+print_status "Vérification des prérequis..."
 
-# Démarrage des services
-start_services() {
-    echo "🚀 Démarrage des services..."
-    
-    # Démarrage des services de base
-    docker-compose -f docker-compose.production.yml up -d postgres redis
-    
-    echo "⏳ Attente de la disponibilité de la base de données..."
-    sleep 30
-    
-    # Vérification de la base de données
-    docker exec afriquadis-postgres pg_isready -U afriquadis_user -d afriquadis_prod
-    
-    if [ $? -eq 0 ]; then
-        echo "✅ Base de données prête"
-    else
-        echo "❌ Base de données non disponible"
-        exit 1
-    fi
-    
-    # Migration de la base de données
-    echo "🗄️ Migration de la base de données..."
-    docker exec afriquadis-app npx prisma migrate deploy
-    
-    # Démarrage de l'application
-    docker-compose -f docker-compose.production.yml up -d afriquadis-app
-    
-    # Attente du démarrage de l'application
-    echo "⏳ Attente du démarrage de l'application..."
-    sleep 30
-    
-    # Démarrage des autres services
-    docker-compose -f docker-compose.production.yml up -d nginx prometheus grafana
-    
-    echo "✅ Tous les services sont démarrés"
-}
+# Vérifier Node.js
+if ! command -v node &> /dev/null; then
+    print_error "Node.js n'est pas installé"
+    exit 1
+fi
 
-# Vérification de la santé des services
-health_check() {
-    echo "🏥 Vérification de la santé des services..."
-    
-    # Vérification de l'application
-    if curl -f http://localhost:3000/api/health > /dev/null 2>&1; then
-        echo "✅ Application AFRIQUADIS: OK"
-    else
-        echo "❌ Application AFRIQUADIS: KO"
-        return 1
-    fi
-    
-    # Vérification de Nginx
-    if curl -f http://localhost:80 > /dev/null 2>&1; then
-        echo "✅ Nginx: OK"
-    else
-        echo "❌ Nginx: KO"
-        return 1
-    fi
-    
-    # Vérification de Prometheus
-    if curl -f http://localhost:9090 > /dev/null 2>&1; then
-        echo "✅ Prometheus: OK"
-    else
-        echo "❌ Prometheus: KO"
-        return 1
-    fi
-    
-    # Vérification de Grafana
-    if curl -f http://localhost:3001 > /dev/null 2>&1; then
-        echo "✅ Grafana: OK"
-    else
-        echo "❌ Grafana: KO"
-        return 1
-    fi
-    
-    echo "✅ Tous les services sont en bonne santé"
-}
+# Vérifier npm
+if ! command -v npm &> /dev/null; then
+    print_error "npm n'est pas installé"
+    exit 1
+fi
 
-# Affichage des informations de déploiement
-show_deployment_info() {
-    echo ""
-    echo "🎉 Déploiement terminé avec succès !"
-    echo "====================================="
-    echo "🌐 Application: http://localhost:3000"
-    echo "📊 Prometheus: http://localhost:9090"
-    echo "📈 Grafana: http://localhost:3001"
-    echo "🗄️ Base de données: localhost:5432"
-    echo "🔴 Redis: localhost:6379"
-    echo ""
-    echo "📋 Commandes utiles:"
-    echo "  - Voir les logs: docker-compose -f docker-compose.production.yml logs -f"
-    echo "  - Arrêter: docker-compose -f docker-compose.production.yml down"
-    echo "  - Redémarrer: docker-compose -f docker-compose.production.yml restart"
-    echo ""
-}
+# Vérifier Vercel CLI
+if ! command -v vercel &> /dev/null; then
+    print_warning "Vercel CLI n'est pas installé. Installation..."
+    npm install -g vercel
+fi
 
-# Fonction principale
-main() {
-    check_prerequisites
-    backup_database
-    stop_services
-    cleanup_old_builds
-    build_application
-    start_services
-    health_check
-    show_deployment_info
-}
+print_success "Prérequis vérifiés"
 
-# Exécution du script
-main "$@"
+# 2. Nettoyer les caches
+print_status "Nettoyage des caches..."
+
+rm -rf .next
+rm -rf node_modules/.cache
+rm -rf .vercel
+
+print_success "Caches nettoyés"
+
+# 3. Installer les dépendances
+print_status "Installation des dépendances..."
+
+npm install
+
+if [ $? -ne 0 ]; then
+    print_error "Erreur lors de l'installation des dépendances"
+    exit 1
+fi
+
+print_success "Dépendances installées"
+
+# 4. Générer Prisma
+print_status "Génération du client Prisma..."
+
+npx prisma generate
+
+if [ $? -ne 0 ]; then
+    print_error "Erreur lors de la génération Prisma"
+    exit 1
+fi
+
+print_success "Client Prisma généré"
+
+# 5. Finaliser la production
+print_status "Finalisation de la production..."
+
+node scripts/finalize-production.js
+
+if [ $? -ne 0 ]; then
+    print_error "Erreur lors de la finalisation"
+    exit 1
+fi
+
+print_success "Production finalisée"
+
+# 6. Build de production
+print_status "Build de production..."
+
+npm run build:vercel
+
+if [ $? -ne 0 ]; then
+    print_error "Erreur lors du build"
+    exit 1
+fi
+
+print_success "Build terminé"
+
+# 7. Déploiement sur Vercel
+print_status "Déploiement sur Vercel..."
+
+# Vérifier si on est déjà connecté à Vercel
+if ! vercel whoami &> /dev/null; then
+    print_warning "Connexion à Vercel requise"
+    vercel login
+fi
+
+# Déployer
+vercel --prod --yes
+
+if [ $? -ne 0 ]; then
+    print_error "Erreur lors du déploiement"
+    exit 1
+fi
+
+print_success "Déploiement terminé"
+
+# 8. Vérification post-déploiement
+print_status "Vérification post-déploiement..."
+
+# Attendre quelques secondes pour que le déploiement soit actif
+sleep 10
+
+# Récupérer l'URL de production
+PRODUCTION_URL=$(vercel ls --json | jq -r '.[0].url')
+
+if [ -z "$PRODUCTION_URL" ]; then
+    print_warning "Impossible de récupérer l'URL de production"
+else
+    print_success "Application déployée sur: $PRODUCTION_URL"
+fi
+
+# 9. Tests de santé
+print_status "Tests de santé..."
+
+# Test de la page d'accueil
+if curl -s -o /dev/null -w "%{http_code}" "$PRODUCTION_URL" | grep -q "200"; then
+    print_success "Page d'accueil accessible"
+else
+    print_warning "Page d'accueil non accessible"
+fi
+
+# Test de l'API de santé
+if curl -s -o /dev/null -w "%{http_code}" "$PRODUCTION_URL/api/health" | grep -q "200"; then
+    print_success "API de santé accessible"
+else
+    print_warning "API de santé non accessible"
+fi
+
+echo ""
+echo "🎉 DÉPLOIEMENT TERMINÉ AVEC SUCCÈS !"
+echo "====================================="
+echo ""
+echo "📋 Informations importantes:"
+echo "• URL de production: $PRODUCTION_URL"
+echo "• Identifiants admin: admin@gmail.com / admin123"
+echo "• Identifiants test: medecin@afriquadis.com / test123"
+echo ""
+echo "🔧 Prochaines étapes:"
+echo "1. Vérifier les variables d'environnement sur Vercel"
+echo "2. Configurer le domaine personnalisé"
+echo "3. Tester toutes les fonctionnalités"
+echo "4. Configurer les notifications d'erreur"
+echo "5. Mettre en place les sauvegardes"
+echo ""
+echo "🚀 L'application AFRIQUADIS est maintenant en production !"

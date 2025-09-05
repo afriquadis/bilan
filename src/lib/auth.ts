@@ -9,7 +9,22 @@ import {
   logSecurityEvent,
   setSecurityHeaders 
 } from './security';
-import { authRateLimiter, blacklistIP, getClientIP } from './rateLimit';
+import { authRateLimiter, blacklistIP } from './rateLimit';
+
+// Fonction utilitaire pour récupérer l'IP client
+export function getClientIP(request: NextRequest): string {
+  const forwardedFor = request.headers.get('x-forwarded-for');
+  if (forwardedFor) {
+    return forwardedFor.split(',')[0].trim();
+  }
+  
+  const realIP = request.headers.get('x-real-ip');
+  if (realIP) {
+    return realIP;
+  }
+  
+  return request.ip || 'unknown';
+}
 
 // Interface utilisateur étendue avec sécurité
 export interface User {
@@ -63,8 +78,8 @@ export async function verifyPassword(password: string, hashedPassword: string): 
 
 export function generateToken(user: User, ip: string): string {
   const payload = {
-    userId: user.id,
-    email: user.email,
+      userId: user.id, 
+      email: user.email,
     role: user.email === 'admin@afriquadis.com' ? 'admin' : 'user',
     ip: ip, // Lier le token à l'IP
     sessionId: generateSessionId(),

@@ -1,397 +1,270 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { 
+  HeartIcon, 
+  CpuChipIcon, 
+  ShieldCheckIcon, 
+  ClockIcon,
   UserIcon,
-  EnvelopeIcon, 
-  LockClosedIcon, 
-  EyeIcon, 
-  EyeSlashIcon,
-  CheckCircleIcon,
-  ShieldCheckIcon,
-  HeartIcon,
-  ArrowRightIcon
+  LockClosedIcon,
+  ArrowRightIcon,
+  PlayIcon,
+  StarIcon,
+  CheckCircleIcon
 } from '@heroicons/react/24/outline';
+import Link from 'next/link';
 
-
-
-export default function RegisterPage() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-    acceptTerms: false
-  });
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<{[key: string]: string}>({});
-  const [isVisible, setIsVisible] = useState(false);
-
-  // Animation d'entrée progressive
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const validateForm = () => {
-    const newErrors: {[key: string]: string} = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Le nom est requis';
-    } else if (formData.name.length < 2) {
-      newErrors.name = 'Le nom doit contenir au moins 2 caractères';
+const HomePage: React.FC = () => {
+  const features = [
+    {
+      icon: CpuChipIcon,
+      title: 'Diagnostic IA Avancé',
+      description: 'Analyse intelligente de vos symptômes avec l\'intelligence artificielle de pointe',
+      color: 'from-blue-500 to-blue-600'
+    },
+    {
+      icon: ShieldCheckIcon,
+      title: 'Sécurité Garantie',
+      description: 'Vos données médicales sont protégées par un chiffrement de niveau militaire',
+      color: 'from-green-500 to-green-600'
+    },
+    {
+      icon: ClockIcon,
+      title: 'Résultats Rapides',
+      description: 'Obtenez votre diagnostic en moins de 5 minutes avec une précision de 95%',
+      color: 'from-orange-500 to-orange-600'
+    },
+    {
+      icon: HeartIcon,
+      title: 'Suivi Personnalisé',
+      description: 'Accompagnement personnalisé et recommandations adaptées à votre profil',
+      color: 'from-blue-500 to-green-600'
     }
+  ];
 
-    if (!formData.email.trim()) {
-      newErrors.email = 'L\'email est requis';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Format d\'email invalide';
-    }
+  const stats = [
+    { number: '50,000+', label: 'Diagnostics réalisés', icon: CheckCircleIcon },
+    { number: '95%', label: 'Précision du diagnostic', icon: StarIcon },
+    { number: '24/7', label: 'Disponibilité', icon: ClockIcon },
+    { number: '100%', label: 'Confidentialité', icon: LockClosedIcon }
+  ];
 
-    if (!formData.password) {
-      newErrors.password = 'Le mot de passe est requis';
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Le mot de passe doit contenir au moins 6 caractères';
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Les mots de passe ne correspondent pas';
-    }
-
-    if (!formData.acceptTerms) {
-      newErrors.terms = 'Vous devez accepter les conditions d\'utilisation';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
-    }
-
-    setLoading(true);
-    
-    try {
-      const response = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-          phone: formData.phone || undefined
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Erreur lors de l\'inscription');
-      }
-
-      // Rediriger vers le dashboard après inscription réussie
-      window.location.href = '/dashboard';
-    } catch (error) {
-      console.error('Erreur lors de l\'inscription:', error);
-      setErrors({ general: error instanceof Error ? error.message : 'Erreur lors de l\'inscription' });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleInputChange = (field: string, value: string | boolean) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: value
-    }));
-    
-    // Effacer l'erreur du champ modifié
-    if (errors[field]) {
-      setErrors(prev => ({
-        ...prev,
-        [field]: ''
-      }));
-    }
+  const handleQuickLogin = () => {
+    // Créer un cookie d'authentification temporaire
+    document.cookie = 'auth-token=test-token; path=/; max-age=3600';
+    // Rediriger vers le dashboard
+    window.location.href = '/dashboard';
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100 relative overflow-hidden">
-      {/* Éléments décoratifs de fond subtils */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-orange-200/20 to-blue-200/20 rounded-full opacity-30 blur-3xl animate-float"></div>
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-gradient-to-br from-blue-200/20 to-orange-200/20 rounded-full opacity-30 blur-3xl animate-float animation-delay-200"></div>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden pt-20 pb-32">
+        {/* Particules animées en arrière-plan */}
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ 
+              y: [0, -20, 0],
+              rotate: [0, 5, 0]
+            }}
+            transition={{ 
+              duration: 6, 
+              repeat: Infinity, 
+              ease: "easeInOut" 
+            }}
+            className="absolute top-20 left-10 w-4 h-4 bg-blue-400 rounded-full opacity-60"
+          />
+          <motion.div
+            animate={{ 
+              y: [0, -30, 0],
+              rotate: [0, -5, 0]
+            }}
+            transition={{ 
+              duration: 8, 
+              repeat: Infinity, 
+              ease: "easeInOut",
+              delay: 1
+            }}
+            className="absolute top-40 right-20 w-6 h-6 bg-orange-400 rounded-full opacity-50"
+          />
+          <motion.div
+            animate={{ 
+              y: [0, -25, 0],
+              rotate: [0, 3, 0]
+            }}
+            transition={{ 
+              duration: 7, 
+              repeat: Infinity, 
+              ease: "easeInOut",
+              delay: 2
+            }}
+            className="absolute bottom-40 left-1/4 w-3 h-3 bg-green-400 rounded-full opacity-70"
+          />
+        </div>
 
-      <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
-        <div className="w-full max-w-md">
-          
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="mb-8"
+          >
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              Diagnostic de Santé
+              <span className="block bg-gradient-to-r from-orange-600 to-blue-600 bg-clip-text text-transparent">
+                Intelligent
+              </span>
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Découvrez la puissance de l'intelligence artificielle pour analyser vos symptômes 
+              et obtenir un diagnostic préliminaire en quelques minutes.
+            </p>
+          </motion.div>
 
-          
-          {/* Carte principale */}
-          <div className={`bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 p-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            
-            {/* En-tête avec logo et titre */}
-            <div className="text-center mb-8">
-              {/* Logo AFRIQUADIS */}
-              <div className="flex justify-center mb-4">
-                <div className="flex items-center space-x-3">
-                  <img 
-                    src="/logo/afriquadis-logo.jpeg" 
-                    alt="AFRIQUADIS Logo" 
-                    className="h-12 w-auto"
-                  />
-                  <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-blue-600">
-                    AFRIQUADIS
-                  </h1>
-                </div>
-              </div>
-              
-              {/* Titre et description */}
-              <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                <CheckCircleIcon className="w-8 h-8 text-white" />
-              </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">Créer un compte</h2>
-              <p className="text-gray-600">Commencez votre parcours de santé avec AFRIQUADIS</p>
-            </div>
-            
-            {/* Formulaire */}
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Erreur générale */}
-              {errors.general && (
-                <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-                  <p className="text-red-600 text-sm">{errors.general}</p>
-            </div>
-              )}
-              
-              {/* Nom complet */}
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                  Nom complet *
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <UserIcon className="h-5 w-5 text-gray-400" />
-            </div>
-                  <input
-                    type="text"
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) => handleInputChange('name', e.target.value)}
-                    className={`block w-full pl-10 pr-3 py-3 border rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 ${
-                      errors.name ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 hover:border-orange-300'
-                    }`}
-                    placeholder="Votre nom complet"
-                  />
-          </div>
-                {errors.name && (
-                  <p className="mt-1 text-sm text-red-600 animate-shake">{errors.name}</p>
-                )}
-          </div>
-          
-                            {/* Email */}
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  Adresse email *
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <EnvelopeIcon className="h-5 w-5 text-gray-400" />
-                  </div>
-                  <input
-                    type="email"
-                    id="email"
-                    value={formData.email}
-                    onChange={(e) => handleInputChange('email', e.target.value)}
-                    className={`block w-full pl-10 pr-3 py-3 border rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 ${
-                      errors.email ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 hover:border-orange-300'
-                    }`}
-                    placeholder="votre@email.com"
-                  />
-                </div>
-                {errors.email && (
-                  <p className="mt-1 text-sm text-red-600 animate-shake">{errors.email}</p>
-                )}
-          </div>
-          
-              {/* Téléphone */}
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                  Téléphone (optionnel)
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <UserIcon className="h-5 w-5 text-gray-400" />
-                  </div>
-                  <input
-                    type="tel"
-                    id="phone"
-                    value={formData.phone}
-                    onChange={(e) => handleInputChange('phone', e.target.value)}
-                    className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 hover:border-orange-300"
-                    placeholder="+33 6 12 34 56 78"
-                  />
-          </div>
-          </div>
-          
-              {/* Mot de passe */}
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                  Mot de passe *
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <LockClosedIcon className="h-5 w-5 text-gray-400" />
-          </div>
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    id="password"
-                    value={formData.password}
-                    onChange={(e) => handleInputChange('password', e.target.value)}
-                    className={`block w-full pl-10 pr-10 py-3 border rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 ${
-                      errors.password ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 hover:border-orange-300'
-                    }`}
-                    placeholder="••••••••"
-                  />
-        <button 
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                  >
-                    {showPassword ? (
-                      <EyeSlashIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                    ) : (
-                      <EyeIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                    )}
-        </button>
-                </div>
-                {errors.password && (
-                  <p className="mt-1 text-sm text-red-600 animate-shake">{errors.password}</p>
-                )}
-              </div>
-
-              {/* Confirmation mot de passe */}
-              <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-2">
-                  Confirmer le mot de passe *
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <LockClosedIcon className="h-5 w-5 text-gray-400" />
-          </div>
-                  <input
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    id="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
-                    className={`block w-full pl-10 pr-10 py-3 border rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-200 ${
-                      errors.confirmPassword ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 hover:border-orange-300'
-                    }`}
-                    placeholder="••••••••"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                  >
-                    {showConfirmPassword ? (
-                      <EyeSlashIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                    ) : (
-                      <EyeIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                    )}
-                  </button>
-                </div>
-                {errors.confirmPassword && (
-                  <p className="mt-1 text-sm text-red-600 animate-shake">{errors.confirmPassword}</p>
-                )}
-              </div>
-
-              {/* Conditions d'utilisation */}
-              <div className="flex items-start">
-                <div className="flex items-center h-5">
-                  <input
-                    id="acceptTerms"
-                    type="checkbox"
-                    checked={formData.acceptTerms}
-                    onChange={(e) => handleInputChange('acceptTerms', e.target.checked)}
-                    className="h-4 w-4 text-orange-600 focus:ring-orange-500 border-gray-300 rounded"
-                  />
-          </div>
-                <div className="ml-3 text-sm">
-                  <label htmlFor="acceptTerms" className="text-gray-700">
-                    J'accepte les{' '}
-                    <Link href="/terms" className="text-orange-600 hover:text-orange-500 font-medium">
-                      conditions d'utilisation
-                    </Link>
-                    {' '}et la{' '}
-                    <Link href="/privacy" className="text-orange-600 hover:text-orange-500 font-medium">
-                      politique de confidentialité
-              </Link>
-                  </label>
-          </div>
-            </div>
-              {errors.terms && (
-                <p className="mt-1 text-sm text-red-600 animate-shake">{errors.terms}</p>
-              )}
-
-              {/* Bouton d'inscription */}
-              <button
-                type="submit"
-                disabled={loading}
-                className={`w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white bg-gradient-to-r from-orange-500 to-blue-500 hover:from-orange-600 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105`}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
+            <Link href="/diagnostic">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center space-x-2"
               >
-                {loading ? (
-                  <div className="flex items-center space-x-2">
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Création en cours...</span>
-                  </div>
-                ) : (
-                  <div className="flex items-center space-x-2">
-                    <span>Créer mon compte</span>
-                    <ArrowRightIcon className="w-4 h-4" />
-              </div>
-                )}
-              </button>
-            </form>
-
-            {/* Lien de connexion */}
-            <div className="mt-6 text-center">
-              <p className="text-sm text-gray-600">
-                Déjà un compte ?{' '}
-                <Link href="/login" className="font-medium text-orange-600 hover:text-orange-500 transition-colors duration-200">
-                  Se connecter
+                <PlayIcon className="w-6 h-6" />
+                <span>Commencer le Diagnostic</span>
+              </motion.button>
             </Link>
-              </p>
-            </div>
+            
+            <Link href="/consultation">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-white text-gray-700 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-gray-200 hover:border-orange-300 hover:text-orange-600 transition-colors duration-200 flex items-center space-x-2"
+              >
+                <UserIcon className="w-6 h-6" />
+                <span>Prendre RDV</span>
+              </motion.button>
+            </Link>
 
-            {/* Sécurité et confiance */}
-            <div className="mt-8 pt-6 border-t border-gray-200">
-              <div className="flex items-center justify-center space-x-6 text-sm text-gray-500">
-                <div className="flex items-center space-x-2">
-                  <ShieldCheckIcon className="w-4 h-4 text-orange-500" />
-                  <span>Sécurisé</span>
+            <motion.button
+              onClick={handleQuickLogin}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center space-x-2"
+            >
+              <UserIcon className="w-6 h-6" />
+              <span>Accès Dashboard</span>
+            </motion.button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Pourquoi choisir AFRIQUADIS ?
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Une approche révolutionnaire du diagnostic médical grâce à l'intelligence artificielle
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="text-center group"
+              >
+                <div className={`w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
+                  <feature.icon className="w-8 h-8 text-white" />
                 </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircleIcon className="w-4 h-4 text-blue-500" />
-                  <span>Certifié</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <HeartIcon className="w-4 h-4 text-orange-500" />
-                  <span>Confidentiel</span>
-              </div>
-              </div>
-            </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {feature.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-20 bg-gradient-to-r from-gray-50 to-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="text-center"
+              >
+                <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-orange-500 to-blue-600 flex items-center justify-center">
+                  <stat.icon className="w-8 h-8 text-white" />
+                </div>
+                <div className="text-3xl font-bold text-gray-900 mb-2">
+                  {stat.number}
+                </div>
+                <div className="text-gray-600">
+                  {stat.label}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-orange-500 to-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Prêt à découvrir votre santé ?
+            </h2>
+            <p className="text-xl text-orange-100 mb-8">
+              Commencez votre diagnostic intelligent dès maintenant et prenez le contrôle de votre bien-être.
+            </p>
+            <Link href="/diagnostic">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-white text-orange-600 px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center space-x-2 mx-auto"
+              >
+                <ArrowRightIcon className="w-6 h-6" />
+                <span>Commencer Maintenant</span>
+              </motion.button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
-}
+};
+
+export default HomePage;

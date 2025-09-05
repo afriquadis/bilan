@@ -59,10 +59,59 @@ export type Comment = $Result.DefaultSelection<Prisma.$CommentPayload>
  */
 export type Like = $Result.DefaultSelection<Prisma.$LikePayload>
 /**
+ * Model UploadedFile
+ * 
+ */
+export type UploadedFile = $Result.DefaultSelection<Prisma.$UploadedFilePayload>
+/**
+ * Model SystemLog
+ * 
+ */
+export type SystemLog = $Result.DefaultSelection<Prisma.$SystemLogPayload>
+/**
+ * Model APIMetric
+ * 
+ */
+export type APIMetric = $Result.DefaultSelection<Prisma.$APIMetricPayload>
+/**
  * Model Product
  * 
  */
 export type Product = $Result.DefaultSelection<Prisma.$ProductPayload>
+/**
+ * Model Pathology
+ * 
+ */
+export type Pathology = $Result.DefaultSelection<Prisma.$PathologyPayload>
+/**
+ * Model ProductKit
+ * 
+ */
+export type ProductKit = $Result.DefaultSelection<Prisma.$ProductKitPayload>
+/**
+ * Model Symptom
+ * 
+ */
+export type Symptom = $Result.DefaultSelection<Prisma.$SymptomPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const UserRole: {
+  PATIENT: 'PATIENT',
+  ADMIN: 'ADMIN',
+  DOCTOR: 'DOCTOR',
+  COUNSELOR: 'COUNSELOR'
+};
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+}
+
+export type UserRole = $Enums.UserRole
+
+export const UserRole: typeof $Enums.UserRole
 
 /**
  * ##  Prisma Client ʲˢ
@@ -280,6 +329,36 @@ export class PrismaClient<
   get like(): Prisma.LikeDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.uploadedFile`: Exposes CRUD operations for the **UploadedFile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UploadedFiles
+    * const uploadedFiles = await prisma.uploadedFile.findMany()
+    * ```
+    */
+  get uploadedFile(): Prisma.UploadedFileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.systemLog`: Exposes CRUD operations for the **SystemLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SystemLogs
+    * const systemLogs = await prisma.systemLog.findMany()
+    * ```
+    */
+  get systemLog(): Prisma.SystemLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aPIMetric`: Exposes CRUD operations for the **APIMetric** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more APIMetrics
+    * const aPIMetrics = await prisma.aPIMetric.findMany()
+    * ```
+    */
+  get aPIMetric(): Prisma.APIMetricDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.product`: Exposes CRUD operations for the **Product** model.
     * Example usage:
     * ```ts
@@ -288,6 +367,36 @@ export class PrismaClient<
     * ```
     */
   get product(): Prisma.ProductDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pathology`: Exposes CRUD operations for the **Pathology** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Pathologies
+    * const pathologies = await prisma.pathology.findMany()
+    * ```
+    */
+  get pathology(): Prisma.PathologyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productKit`: Exposes CRUD operations for the **ProductKit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductKits
+    * const productKits = await prisma.productKit.findMany()
+    * ```
+    */
+  get productKit(): Prisma.ProductKitDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.symptom`: Exposes CRUD operations for the **Symptom** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Symptoms
+    * const symptoms = await prisma.symptom.findMany()
+    * ```
+    */
+  get symptom(): Prisma.SymptomDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -737,7 +846,13 @@ export namespace Prisma {
     Post: 'Post',
     Comment: 'Comment',
     Like: 'Like',
-    Product: 'Product'
+    UploadedFile: 'UploadedFile',
+    SystemLog: 'SystemLog',
+    APIMetric: 'APIMetric',
+    Product: 'Product',
+    Pathology: 'Pathology',
+    ProductKit: 'ProductKit',
+    Symptom: 'Symptom'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -756,7 +871,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "orderItem" | "order" | "message" | "bilan" | "diagnosticDraft" | "post" | "comment" | "like" | "product"
+      modelProps: "user" | "orderItem" | "order" | "message" | "bilan" | "diagnosticDraft" | "post" | "comment" | "like" | "uploadedFile" | "systemLog" | "aPIMetric" | "product" | "pathology" | "productKit" | "symptom"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1426,6 +1541,228 @@ export namespace Prisma {
           }
         }
       }
+      UploadedFile: {
+        payload: Prisma.$UploadedFilePayload<ExtArgs>
+        fields: Prisma.UploadedFileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UploadedFileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UploadedFileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>
+          }
+          findFirst: {
+            args: Prisma.UploadedFileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UploadedFileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>
+          }
+          findMany: {
+            args: Prisma.UploadedFileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>[]
+          }
+          create: {
+            args: Prisma.UploadedFileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>
+          }
+          createMany: {
+            args: Prisma.UploadedFileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UploadedFileCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>[]
+          }
+          delete: {
+            args: Prisma.UploadedFileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>
+          }
+          update: {
+            args: Prisma.UploadedFileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>
+          }
+          deleteMany: {
+            args: Prisma.UploadedFileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UploadedFileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UploadedFileUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>[]
+          }
+          upsert: {
+            args: Prisma.UploadedFileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedFilePayload>
+          }
+          aggregate: {
+            args: Prisma.UploadedFileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUploadedFile>
+          }
+          groupBy: {
+            args: Prisma.UploadedFileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UploadedFileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UploadedFileCountArgs<ExtArgs>
+            result: $Utils.Optional<UploadedFileCountAggregateOutputType> | number
+          }
+        }
+      }
+      SystemLog: {
+        payload: Prisma.$SystemLogPayload<ExtArgs>
+        fields: Prisma.SystemLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SystemLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SystemLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>
+          }
+          findFirst: {
+            args: Prisma.SystemLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SystemLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>
+          }
+          findMany: {
+            args: Prisma.SystemLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>[]
+          }
+          create: {
+            args: Prisma.SystemLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>
+          }
+          createMany: {
+            args: Prisma.SystemLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SystemLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>[]
+          }
+          delete: {
+            args: Prisma.SystemLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>
+          }
+          update: {
+            args: Prisma.SystemLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.SystemLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SystemLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SystemLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.SystemLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemLogPayload>
+          }
+          aggregate: {
+            args: Prisma.SystemLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSystemLog>
+          }
+          groupBy: {
+            args: Prisma.SystemLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SystemLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SystemLogCountArgs<ExtArgs>
+            result: $Utils.Optional<SystemLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      APIMetric: {
+        payload: Prisma.$APIMetricPayload<ExtArgs>
+        fields: Prisma.APIMetricFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.APIMetricFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.APIMetricFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>
+          }
+          findFirst: {
+            args: Prisma.APIMetricFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.APIMetricFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>
+          }
+          findMany: {
+            args: Prisma.APIMetricFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>[]
+          }
+          create: {
+            args: Prisma.APIMetricCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>
+          }
+          createMany: {
+            args: Prisma.APIMetricCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.APIMetricCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>[]
+          }
+          delete: {
+            args: Prisma.APIMetricDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>
+          }
+          update: {
+            args: Prisma.APIMetricUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>
+          }
+          deleteMany: {
+            args: Prisma.APIMetricDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.APIMetricUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.APIMetricUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>[]
+          }
+          upsert: {
+            args: Prisma.APIMetricUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$APIMetricPayload>
+          }
+          aggregate: {
+            args: Prisma.APIMetricAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAPIMetric>
+          }
+          groupBy: {
+            args: Prisma.APIMetricGroupByArgs<ExtArgs>
+            result: $Utils.Optional<APIMetricGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.APIMetricCountArgs<ExtArgs>
+            result: $Utils.Optional<APIMetricCountAggregateOutputType> | number
+          }
+        }
+      }
       Product: {
         payload: Prisma.$ProductPayload<ExtArgs>
         fields: Prisma.ProductFieldRefs
@@ -1497,6 +1834,228 @@ export namespace Prisma {
           count: {
             args: Prisma.ProductCountArgs<ExtArgs>
             result: $Utils.Optional<ProductCountAggregateOutputType> | number
+          }
+        }
+      }
+      Pathology: {
+        payload: Prisma.$PathologyPayload<ExtArgs>
+        fields: Prisma.PathologyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PathologyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PathologyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>
+          }
+          findFirst: {
+            args: Prisma.PathologyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PathologyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>
+          }
+          findMany: {
+            args: Prisma.PathologyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>[]
+          }
+          create: {
+            args: Prisma.PathologyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>
+          }
+          createMany: {
+            args: Prisma.PathologyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PathologyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>[]
+          }
+          delete: {
+            args: Prisma.PathologyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>
+          }
+          update: {
+            args: Prisma.PathologyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>
+          }
+          deleteMany: {
+            args: Prisma.PathologyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PathologyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PathologyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>[]
+          }
+          upsert: {
+            args: Prisma.PathologyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PathologyPayload>
+          }
+          aggregate: {
+            args: Prisma.PathologyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePathology>
+          }
+          groupBy: {
+            args: Prisma.PathologyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PathologyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PathologyCountArgs<ExtArgs>
+            result: $Utils.Optional<PathologyCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductKit: {
+        payload: Prisma.$ProductKitPayload<ExtArgs>
+        fields: Prisma.ProductKitFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductKitFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductKitFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductKitFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductKitFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>
+          }
+          findMany: {
+            args: Prisma.ProductKitFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>[]
+          }
+          create: {
+            args: Prisma.ProductKitCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>
+          }
+          createMany: {
+            args: Prisma.ProductKitCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductKitCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductKitDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>
+          }
+          update: {
+            args: Prisma.ProductKitUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductKitDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductKitUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductKitUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductKitUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductKitPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductKitAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductKit>
+          }
+          groupBy: {
+            args: Prisma.ProductKitGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductKitGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductKitCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductKitCountAggregateOutputType> | number
+          }
+        }
+      }
+      Symptom: {
+        payload: Prisma.$SymptomPayload<ExtArgs>
+        fields: Prisma.SymptomFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SymptomFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SymptomFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>
+          }
+          findFirst: {
+            args: Prisma.SymptomFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SymptomFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>
+          }
+          findMany: {
+            args: Prisma.SymptomFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>[]
+          }
+          create: {
+            args: Prisma.SymptomCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>
+          }
+          createMany: {
+            args: Prisma.SymptomCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SymptomCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>[]
+          }
+          delete: {
+            args: Prisma.SymptomDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>
+          }
+          update: {
+            args: Prisma.SymptomUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>
+          }
+          deleteMany: {
+            args: Prisma.SymptomDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SymptomUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SymptomUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>[]
+          }
+          upsert: {
+            args: Prisma.SymptomUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SymptomPayload>
+          }
+          aggregate: {
+            args: Prisma.SymptomAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSymptom>
+          }
+          groupBy: {
+            args: Prisma.SymptomGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SymptomGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SymptomCountArgs<ExtArgs>
+            result: $Utils.Optional<SymptomCountAggregateOutputType> | number
           }
         }
       }
@@ -1601,7 +2160,13 @@ export namespace Prisma {
     post?: PostOmit
     comment?: CommentOmit
     like?: LikeOmit
+    uploadedFile?: UploadedFileOmit
+    systemLog?: SystemLogOmit
+    aPIMetric?: APIMetricOmit
     product?: ProductOmit
+    pathology?: PathologyOmit
+    productKit?: ProductKitOmit
+    symptom?: SymptomOmit
   }
 
   /* Types for Logging */
@@ -1893,8 +2458,18 @@ export namespace Prisma {
 
   export type AggregateUser = {
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserAvgAggregateOutputType = {
+    loginAttempts: number | null
+  }
+
+  export type UserSumAggregateOutputType = {
+    loginAttempts: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -1906,9 +2481,18 @@ export namespace Prisma {
     profileImage: string | null
     createdAt: Date | null
     lastLogin: Date | null
+    isActive: boolean | null
+    role: $Enums.UserRole | null
     prefLang: string | null
     prefEmail: boolean | null
     prefNotif: boolean | null
+    prefTheme: string | null
+    loginAttempts: number | null
+    lockedUntil: Date | null
+    passwordChangedAt: Date | null
+    lastPasswordReset: Date | null
+    twoFactorEnabled: boolean | null
+    twoFactorSecret: string | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1920,9 +2504,18 @@ export namespace Prisma {
     profileImage: string | null
     createdAt: Date | null
     lastLogin: Date | null
+    isActive: boolean | null
+    role: $Enums.UserRole | null
     prefLang: string | null
     prefEmail: boolean | null
     prefNotif: boolean | null
+    prefTheme: string | null
+    loginAttempts: number | null
+    lockedUntil: Date | null
+    passwordChangedAt: Date | null
+    lastPasswordReset: Date | null
+    twoFactorEnabled: boolean | null
+    twoFactorSecret: string | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1934,12 +2527,29 @@ export namespace Prisma {
     profileImage: number
     createdAt: number
     lastLogin: number
+    isActive: number
+    role: number
     prefLang: number
     prefEmail: number
     prefNotif: number
+    prefTheme: number
+    loginAttempts: number
+    lockedUntil: number
+    passwordChangedAt: number
+    lastPasswordReset: number
+    twoFactorEnabled: number
+    twoFactorSecret: number
     _all: number
   }
 
+
+  export type UserAvgAggregateInputType = {
+    loginAttempts?: true
+  }
+
+  export type UserSumAggregateInputType = {
+    loginAttempts?: true
+  }
 
   export type UserMinAggregateInputType = {
     id?: true
@@ -1950,9 +2560,18 @@ export namespace Prisma {
     profileImage?: true
     createdAt?: true
     lastLogin?: true
+    isActive?: true
+    role?: true
     prefLang?: true
     prefEmail?: true
     prefNotif?: true
+    prefTheme?: true
+    loginAttempts?: true
+    lockedUntil?: true
+    passwordChangedAt?: true
+    lastPasswordReset?: true
+    twoFactorEnabled?: true
+    twoFactorSecret?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1964,9 +2583,18 @@ export namespace Prisma {
     profileImage?: true
     createdAt?: true
     lastLogin?: true
+    isActive?: true
+    role?: true
     prefLang?: true
     prefEmail?: true
     prefNotif?: true
+    prefTheme?: true
+    loginAttempts?: true
+    lockedUntil?: true
+    passwordChangedAt?: true
+    lastPasswordReset?: true
+    twoFactorEnabled?: true
+    twoFactorSecret?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1978,9 +2606,18 @@ export namespace Prisma {
     profileImage?: true
     createdAt?: true
     lastLogin?: true
+    isActive?: true
+    role?: true
     prefLang?: true
     prefEmail?: true
     prefNotif?: true
+    prefTheme?: true
+    loginAttempts?: true
+    lockedUntil?: true
+    passwordChangedAt?: true
+    lastPasswordReset?: true
+    twoFactorEnabled?: true
+    twoFactorSecret?: true
     _all?: true
   }
 
@@ -2022,6 +2659,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: UserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
@@ -2052,6 +2701,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: UserCountAggregateInputType | true
+    _avg?: UserAvgAggregateInputType
+    _sum?: UserSumAggregateInputType
     _min?: UserMinAggregateInputType
     _max?: UserMaxAggregateInputType
   }
@@ -2065,10 +2716,21 @@ export namespace Prisma {
     profileImage: string | null
     createdAt: Date
     lastLogin: Date
+    isActive: boolean
+    role: $Enums.UserRole
     prefLang: string
     prefEmail: boolean
     prefNotif: boolean
+    prefTheme: string
+    loginAttempts: number
+    lockedUntil: Date | null
+    passwordChangedAt: Date
+    lastPasswordReset: Date | null
+    twoFactorEnabled: boolean
+    twoFactorSecret: string | null
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
   }
@@ -2096,9 +2758,18 @@ export namespace Prisma {
     profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
+    isActive?: boolean
+    role?: boolean
     prefLang?: boolean
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: boolean
+    loginAttempts?: boolean
+    lockedUntil?: boolean
+    passwordChangedAt?: boolean
+    lastPasswordReset?: boolean
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: boolean
     orders?: boolean | User$ordersArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
     bilans?: boolean | User$bilansArgs<ExtArgs>
@@ -2118,9 +2789,18 @@ export namespace Prisma {
     profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
+    isActive?: boolean
+    role?: boolean
     prefLang?: boolean
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: boolean
+    loginAttempts?: boolean
+    lockedUntil?: boolean
+    passwordChangedAt?: boolean
+    lastPasswordReset?: boolean
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -2132,9 +2812,18 @@ export namespace Prisma {
     profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
+    isActive?: boolean
+    role?: boolean
     prefLang?: boolean
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: boolean
+    loginAttempts?: boolean
+    lockedUntil?: boolean
+    passwordChangedAt?: boolean
+    lastPasswordReset?: boolean
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -2146,12 +2835,21 @@ export namespace Prisma {
     profileImage?: boolean
     createdAt?: boolean
     lastLogin?: boolean
+    isActive?: boolean
+    role?: boolean
     prefLang?: boolean
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: boolean
+    loginAttempts?: boolean
+    lockedUntil?: boolean
+    passwordChangedAt?: boolean
+    lastPasswordReset?: boolean
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "phone" | "passwordHash" | "profileImage" | "createdAt" | "lastLogin" | "prefLang" | "prefEmail" | "prefNotif", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "phone" | "passwordHash" | "profileImage" | "createdAt" | "lastLogin" | "isActive" | "role" | "prefLang" | "prefEmail" | "prefNotif" | "prefTheme" | "loginAttempts" | "lockedUntil" | "passwordChangedAt" | "lastPasswordReset" | "twoFactorEnabled" | "twoFactorSecret", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orders?: boolean | User$ordersArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
@@ -2185,9 +2883,18 @@ export namespace Prisma {
       profileImage: string | null
       createdAt: Date
       lastLogin: Date
+      isActive: boolean
+      role: $Enums.UserRole
       prefLang: string
       prefEmail: boolean
       prefNotif: boolean
+      prefTheme: string
+      loginAttempts: number
+      lockedUntil: Date | null
+      passwordChangedAt: Date
+      lastPasswordReset: Date | null
+      twoFactorEnabled: boolean
+      twoFactorSecret: string | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -2626,9 +3333,18 @@ export namespace Prisma {
     readonly profileImage: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly lastLogin: FieldRef<"User", 'DateTime'>
+    readonly isActive: FieldRef<"User", 'Boolean'>
+    readonly role: FieldRef<"User", 'UserRole'>
     readonly prefLang: FieldRef<"User", 'String'>
     readonly prefEmail: FieldRef<"User", 'Boolean'>
     readonly prefNotif: FieldRef<"User", 'Boolean'>
+    readonly prefTheme: FieldRef<"User", 'String'>
+    readonly loginAttempts: FieldRef<"User", 'Int'>
+    readonly lockedUntil: FieldRef<"User", 'DateTime'>
+    readonly passwordChangedAt: FieldRef<"User", 'DateTime'>
+    readonly lastPasswordReset: FieldRef<"User", 'DateTime'>
+    readonly twoFactorEnabled: FieldRef<"User", 'Boolean'>
+    readonly twoFactorSecret: FieldRef<"User", 'String'>
   }
     
 
@@ -11982,6 +12698,3144 @@ export namespace Prisma {
 
 
   /**
+   * Model UploadedFile
+   */
+
+  export type AggregateUploadedFile = {
+    _count: UploadedFileCountAggregateOutputType | null
+    _avg: UploadedFileAvgAggregateOutputType | null
+    _sum: UploadedFileSumAggregateOutputType | null
+    _min: UploadedFileMinAggregateOutputType | null
+    _max: UploadedFileMaxAggregateOutputType | null
+  }
+
+  export type UploadedFileAvgAggregateOutputType = {
+    size: number | null
+  }
+
+  export type UploadedFileSumAggregateOutputType = {
+    size: number | null
+  }
+
+  export type UploadedFileMinAggregateOutputType = {
+    id: string | null
+    filename: string | null
+    originalName: string | null
+    mimeType: string | null
+    size: number | null
+    path: string | null
+    url: string | null
+    userId: string | null
+    createdAt: Date | null
+  }
+
+  export type UploadedFileMaxAggregateOutputType = {
+    id: string | null
+    filename: string | null
+    originalName: string | null
+    mimeType: string | null
+    size: number | null
+    path: string | null
+    url: string | null
+    userId: string | null
+    createdAt: Date | null
+  }
+
+  export type UploadedFileCountAggregateOutputType = {
+    id: number
+    filename: number
+    originalName: number
+    mimeType: number
+    size: number
+    path: number
+    url: number
+    userId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type UploadedFileAvgAggregateInputType = {
+    size?: true
+  }
+
+  export type UploadedFileSumAggregateInputType = {
+    size?: true
+  }
+
+  export type UploadedFileMinAggregateInputType = {
+    id?: true
+    filename?: true
+    originalName?: true
+    mimeType?: true
+    size?: true
+    path?: true
+    url?: true
+    userId?: true
+    createdAt?: true
+  }
+
+  export type UploadedFileMaxAggregateInputType = {
+    id?: true
+    filename?: true
+    originalName?: true
+    mimeType?: true
+    size?: true
+    path?: true
+    url?: true
+    userId?: true
+    createdAt?: true
+  }
+
+  export type UploadedFileCountAggregateInputType = {
+    id?: true
+    filename?: true
+    originalName?: true
+    mimeType?: true
+    size?: true
+    path?: true
+    url?: true
+    userId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type UploadedFileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UploadedFile to aggregate.
+     */
+    where?: UploadedFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedFiles to fetch.
+     */
+    orderBy?: UploadedFileOrderByWithRelationInput | UploadedFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UploadedFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedFiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UploadedFiles
+    **/
+    _count?: true | UploadedFileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UploadedFileAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UploadedFileSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UploadedFileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UploadedFileMaxAggregateInputType
+  }
+
+  export type GetUploadedFileAggregateType<T extends UploadedFileAggregateArgs> = {
+        [P in keyof T & keyof AggregateUploadedFile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUploadedFile[P]>
+      : GetScalarType<T[P], AggregateUploadedFile[P]>
+  }
+
+
+
+
+  export type UploadedFileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UploadedFileWhereInput
+    orderBy?: UploadedFileOrderByWithAggregationInput | UploadedFileOrderByWithAggregationInput[]
+    by: UploadedFileScalarFieldEnum[] | UploadedFileScalarFieldEnum
+    having?: UploadedFileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UploadedFileCountAggregateInputType | true
+    _avg?: UploadedFileAvgAggregateInputType
+    _sum?: UploadedFileSumAggregateInputType
+    _min?: UploadedFileMinAggregateInputType
+    _max?: UploadedFileMaxAggregateInputType
+  }
+
+  export type UploadedFileGroupByOutputType = {
+    id: string
+    filename: string
+    originalName: string
+    mimeType: string
+    size: number
+    path: string
+    url: string
+    userId: string | null
+    createdAt: Date
+    _count: UploadedFileCountAggregateOutputType | null
+    _avg: UploadedFileAvgAggregateOutputType | null
+    _sum: UploadedFileSumAggregateOutputType | null
+    _min: UploadedFileMinAggregateOutputType | null
+    _max: UploadedFileMaxAggregateOutputType | null
+  }
+
+  type GetUploadedFileGroupByPayload<T extends UploadedFileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UploadedFileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UploadedFileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UploadedFileGroupByOutputType[P]>
+            : GetScalarType<T[P], UploadedFileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UploadedFileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    filename?: boolean
+    originalName?: boolean
+    mimeType?: boolean
+    size?: boolean
+    path?: boolean
+    url?: boolean
+    userId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["uploadedFile"]>
+
+  export type UploadedFileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    filename?: boolean
+    originalName?: boolean
+    mimeType?: boolean
+    size?: boolean
+    path?: boolean
+    url?: boolean
+    userId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["uploadedFile"]>
+
+  export type UploadedFileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    filename?: boolean
+    originalName?: boolean
+    mimeType?: boolean
+    size?: boolean
+    path?: boolean
+    url?: boolean
+    userId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["uploadedFile"]>
+
+  export type UploadedFileSelectScalar = {
+    id?: boolean
+    filename?: boolean
+    originalName?: boolean
+    mimeType?: boolean
+    size?: boolean
+    path?: boolean
+    url?: boolean
+    userId?: boolean
+    createdAt?: boolean
+  }
+
+  export type UploadedFileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "filename" | "originalName" | "mimeType" | "size" | "path" | "url" | "userId" | "createdAt", ExtArgs["result"]["uploadedFile"]>
+
+  export type $UploadedFilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UploadedFile"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      filename: string
+      originalName: string
+      mimeType: string
+      size: number
+      path: string
+      url: string
+      userId: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["uploadedFile"]>
+    composites: {}
+  }
+
+  type UploadedFileGetPayload<S extends boolean | null | undefined | UploadedFileDefaultArgs> = $Result.GetResult<Prisma.$UploadedFilePayload, S>
+
+  type UploadedFileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UploadedFileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UploadedFileCountAggregateInputType | true
+    }
+
+  export interface UploadedFileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UploadedFile'], meta: { name: 'UploadedFile' } }
+    /**
+     * Find zero or one UploadedFile that matches the filter.
+     * @param {UploadedFileFindUniqueArgs} args - Arguments to find a UploadedFile
+     * @example
+     * // Get one UploadedFile
+     * const uploadedFile = await prisma.uploadedFile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UploadedFileFindUniqueArgs>(args: SelectSubset<T, UploadedFileFindUniqueArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UploadedFile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UploadedFileFindUniqueOrThrowArgs} args - Arguments to find a UploadedFile
+     * @example
+     * // Get one UploadedFile
+     * const uploadedFile = await prisma.uploadedFile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UploadedFileFindUniqueOrThrowArgs>(args: SelectSubset<T, UploadedFileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UploadedFile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedFileFindFirstArgs} args - Arguments to find a UploadedFile
+     * @example
+     * // Get one UploadedFile
+     * const uploadedFile = await prisma.uploadedFile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UploadedFileFindFirstArgs>(args?: SelectSubset<T, UploadedFileFindFirstArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UploadedFile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedFileFindFirstOrThrowArgs} args - Arguments to find a UploadedFile
+     * @example
+     * // Get one UploadedFile
+     * const uploadedFile = await prisma.uploadedFile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UploadedFileFindFirstOrThrowArgs>(args?: SelectSubset<T, UploadedFileFindFirstOrThrowArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UploadedFiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedFileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UploadedFiles
+     * const uploadedFiles = await prisma.uploadedFile.findMany()
+     * 
+     * // Get first 10 UploadedFiles
+     * const uploadedFiles = await prisma.uploadedFile.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const uploadedFileWithIdOnly = await prisma.uploadedFile.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UploadedFileFindManyArgs>(args?: SelectSubset<T, UploadedFileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UploadedFile.
+     * @param {UploadedFileCreateArgs} args - Arguments to create a UploadedFile.
+     * @example
+     * // Create one UploadedFile
+     * const UploadedFile = await prisma.uploadedFile.create({
+     *   data: {
+     *     // ... data to create a UploadedFile
+     *   }
+     * })
+     * 
+     */
+    create<T extends UploadedFileCreateArgs>(args: SelectSubset<T, UploadedFileCreateArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UploadedFiles.
+     * @param {UploadedFileCreateManyArgs} args - Arguments to create many UploadedFiles.
+     * @example
+     * // Create many UploadedFiles
+     * const uploadedFile = await prisma.uploadedFile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UploadedFileCreateManyArgs>(args?: SelectSubset<T, UploadedFileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UploadedFiles and returns the data saved in the database.
+     * @param {UploadedFileCreateManyAndReturnArgs} args - Arguments to create many UploadedFiles.
+     * @example
+     * // Create many UploadedFiles
+     * const uploadedFile = await prisma.uploadedFile.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UploadedFiles and only return the `id`
+     * const uploadedFileWithIdOnly = await prisma.uploadedFile.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UploadedFileCreateManyAndReturnArgs>(args?: SelectSubset<T, UploadedFileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UploadedFile.
+     * @param {UploadedFileDeleteArgs} args - Arguments to delete one UploadedFile.
+     * @example
+     * // Delete one UploadedFile
+     * const UploadedFile = await prisma.uploadedFile.delete({
+     *   where: {
+     *     // ... filter to delete one UploadedFile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UploadedFileDeleteArgs>(args: SelectSubset<T, UploadedFileDeleteArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UploadedFile.
+     * @param {UploadedFileUpdateArgs} args - Arguments to update one UploadedFile.
+     * @example
+     * // Update one UploadedFile
+     * const uploadedFile = await prisma.uploadedFile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UploadedFileUpdateArgs>(args: SelectSubset<T, UploadedFileUpdateArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UploadedFiles.
+     * @param {UploadedFileDeleteManyArgs} args - Arguments to filter UploadedFiles to delete.
+     * @example
+     * // Delete a few UploadedFiles
+     * const { count } = await prisma.uploadedFile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UploadedFileDeleteManyArgs>(args?: SelectSubset<T, UploadedFileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UploadedFiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedFileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UploadedFiles
+     * const uploadedFile = await prisma.uploadedFile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UploadedFileUpdateManyArgs>(args: SelectSubset<T, UploadedFileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UploadedFiles and returns the data updated in the database.
+     * @param {UploadedFileUpdateManyAndReturnArgs} args - Arguments to update many UploadedFiles.
+     * @example
+     * // Update many UploadedFiles
+     * const uploadedFile = await prisma.uploadedFile.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UploadedFiles and only return the `id`
+     * const uploadedFileWithIdOnly = await prisma.uploadedFile.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UploadedFileUpdateManyAndReturnArgs>(args: SelectSubset<T, UploadedFileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UploadedFile.
+     * @param {UploadedFileUpsertArgs} args - Arguments to update or create a UploadedFile.
+     * @example
+     * // Update or create a UploadedFile
+     * const uploadedFile = await prisma.uploadedFile.upsert({
+     *   create: {
+     *     // ... data to create a UploadedFile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UploadedFile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UploadedFileUpsertArgs>(args: SelectSubset<T, UploadedFileUpsertArgs<ExtArgs>>): Prisma__UploadedFileClient<$Result.GetResult<Prisma.$UploadedFilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UploadedFiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedFileCountArgs} args - Arguments to filter UploadedFiles to count.
+     * @example
+     * // Count the number of UploadedFiles
+     * const count = await prisma.uploadedFile.count({
+     *   where: {
+     *     // ... the filter for the UploadedFiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends UploadedFileCountArgs>(
+      args?: Subset<T, UploadedFileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UploadedFileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UploadedFile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedFileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UploadedFileAggregateArgs>(args: Subset<T, UploadedFileAggregateArgs>): Prisma.PrismaPromise<GetUploadedFileAggregateType<T>>
+
+    /**
+     * Group by UploadedFile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedFileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UploadedFileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UploadedFileGroupByArgs['orderBy'] }
+        : { orderBy?: UploadedFileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UploadedFileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUploadedFileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UploadedFile model
+   */
+  readonly fields: UploadedFileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UploadedFile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UploadedFileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UploadedFile model
+   */
+  interface UploadedFileFieldRefs {
+    readonly id: FieldRef<"UploadedFile", 'String'>
+    readonly filename: FieldRef<"UploadedFile", 'String'>
+    readonly originalName: FieldRef<"UploadedFile", 'String'>
+    readonly mimeType: FieldRef<"UploadedFile", 'String'>
+    readonly size: FieldRef<"UploadedFile", 'Int'>
+    readonly path: FieldRef<"UploadedFile", 'String'>
+    readonly url: FieldRef<"UploadedFile", 'String'>
+    readonly userId: FieldRef<"UploadedFile", 'String'>
+    readonly createdAt: FieldRef<"UploadedFile", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UploadedFile findUnique
+   */
+  export type UploadedFileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedFile to fetch.
+     */
+    where: UploadedFileWhereUniqueInput
+  }
+
+  /**
+   * UploadedFile findUniqueOrThrow
+   */
+  export type UploadedFileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedFile to fetch.
+     */
+    where: UploadedFileWhereUniqueInput
+  }
+
+  /**
+   * UploadedFile findFirst
+   */
+  export type UploadedFileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedFile to fetch.
+     */
+    where?: UploadedFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedFiles to fetch.
+     */
+    orderBy?: UploadedFileOrderByWithRelationInput | UploadedFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UploadedFiles.
+     */
+    cursor?: UploadedFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedFiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UploadedFiles.
+     */
+    distinct?: UploadedFileScalarFieldEnum | UploadedFileScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedFile findFirstOrThrow
+   */
+  export type UploadedFileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedFile to fetch.
+     */
+    where?: UploadedFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedFiles to fetch.
+     */
+    orderBy?: UploadedFileOrderByWithRelationInput | UploadedFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UploadedFiles.
+     */
+    cursor?: UploadedFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedFiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UploadedFiles.
+     */
+    distinct?: UploadedFileScalarFieldEnum | UploadedFileScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedFile findMany
+   */
+  export type UploadedFileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedFiles to fetch.
+     */
+    where?: UploadedFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedFiles to fetch.
+     */
+    orderBy?: UploadedFileOrderByWithRelationInput | UploadedFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UploadedFiles.
+     */
+    cursor?: UploadedFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedFiles.
+     */
+    skip?: number
+    distinct?: UploadedFileScalarFieldEnum | UploadedFileScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedFile create
+   */
+  export type UploadedFileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * The data needed to create a UploadedFile.
+     */
+    data: XOR<UploadedFileCreateInput, UploadedFileUncheckedCreateInput>
+  }
+
+  /**
+   * UploadedFile createMany
+   */
+  export type UploadedFileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UploadedFiles.
+     */
+    data: UploadedFileCreateManyInput | UploadedFileCreateManyInput[]
+  }
+
+  /**
+   * UploadedFile createManyAndReturn
+   */
+  export type UploadedFileCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * The data used to create many UploadedFiles.
+     */
+    data: UploadedFileCreateManyInput | UploadedFileCreateManyInput[]
+  }
+
+  /**
+   * UploadedFile update
+   */
+  export type UploadedFileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * The data needed to update a UploadedFile.
+     */
+    data: XOR<UploadedFileUpdateInput, UploadedFileUncheckedUpdateInput>
+    /**
+     * Choose, which UploadedFile to update.
+     */
+    where: UploadedFileWhereUniqueInput
+  }
+
+  /**
+   * UploadedFile updateMany
+   */
+  export type UploadedFileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UploadedFiles.
+     */
+    data: XOR<UploadedFileUpdateManyMutationInput, UploadedFileUncheckedUpdateManyInput>
+    /**
+     * Filter which UploadedFiles to update
+     */
+    where?: UploadedFileWhereInput
+    /**
+     * Limit how many UploadedFiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedFile updateManyAndReturn
+   */
+  export type UploadedFileUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * The data used to update UploadedFiles.
+     */
+    data: XOR<UploadedFileUpdateManyMutationInput, UploadedFileUncheckedUpdateManyInput>
+    /**
+     * Filter which UploadedFiles to update
+     */
+    where?: UploadedFileWhereInput
+    /**
+     * Limit how many UploadedFiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedFile upsert
+   */
+  export type UploadedFileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * The filter to search for the UploadedFile to update in case it exists.
+     */
+    where: UploadedFileWhereUniqueInput
+    /**
+     * In case the UploadedFile found by the `where` argument doesn't exist, create a new UploadedFile with this data.
+     */
+    create: XOR<UploadedFileCreateInput, UploadedFileUncheckedCreateInput>
+    /**
+     * In case the UploadedFile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UploadedFileUpdateInput, UploadedFileUncheckedUpdateInput>
+  }
+
+  /**
+   * UploadedFile delete
+   */
+  export type UploadedFileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+    /**
+     * Filter which UploadedFile to delete.
+     */
+    where: UploadedFileWhereUniqueInput
+  }
+
+  /**
+   * UploadedFile deleteMany
+   */
+  export type UploadedFileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UploadedFiles to delete
+     */
+    where?: UploadedFileWhereInput
+    /**
+     * Limit how many UploadedFiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedFile without action
+   */
+  export type UploadedFileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedFile
+     */
+    select?: UploadedFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedFile
+     */
+    omit?: UploadedFileOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SystemLog
+   */
+
+  export type AggregateSystemLog = {
+    _count: SystemLogCountAggregateOutputType | null
+    _min: SystemLogMinAggregateOutputType | null
+    _max: SystemLogMaxAggregateOutputType | null
+  }
+
+  export type SystemLogMinAggregateOutputType = {
+    id: string | null
+    level: string | null
+    message: string | null
+    timestamp: Date | null
+    userId: string | null
+  }
+
+  export type SystemLogMaxAggregateOutputType = {
+    id: string | null
+    level: string | null
+    message: string | null
+    timestamp: Date | null
+    userId: string | null
+  }
+
+  export type SystemLogCountAggregateOutputType = {
+    id: number
+    level: number
+    message: number
+    context: number
+    timestamp: number
+    userId: number
+    _all: number
+  }
+
+
+  export type SystemLogMinAggregateInputType = {
+    id?: true
+    level?: true
+    message?: true
+    timestamp?: true
+    userId?: true
+  }
+
+  export type SystemLogMaxAggregateInputType = {
+    id?: true
+    level?: true
+    message?: true
+    timestamp?: true
+    userId?: true
+  }
+
+  export type SystemLogCountAggregateInputType = {
+    id?: true
+    level?: true
+    message?: true
+    context?: true
+    timestamp?: true
+    userId?: true
+    _all?: true
+  }
+
+  export type SystemLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemLog to aggregate.
+     */
+    where?: SystemLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemLogs to fetch.
+     */
+    orderBy?: SystemLogOrderByWithRelationInput | SystemLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SystemLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SystemLogs
+    **/
+    _count?: true | SystemLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SystemLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SystemLogMaxAggregateInputType
+  }
+
+  export type GetSystemLogAggregateType<T extends SystemLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateSystemLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSystemLog[P]>
+      : GetScalarType<T[P], AggregateSystemLog[P]>
+  }
+
+
+
+
+  export type SystemLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemLogWhereInput
+    orderBy?: SystemLogOrderByWithAggregationInput | SystemLogOrderByWithAggregationInput[]
+    by: SystemLogScalarFieldEnum[] | SystemLogScalarFieldEnum
+    having?: SystemLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SystemLogCountAggregateInputType | true
+    _min?: SystemLogMinAggregateInputType
+    _max?: SystemLogMaxAggregateInputType
+  }
+
+  export type SystemLogGroupByOutputType = {
+    id: string
+    level: string
+    message: string
+    context: JsonValue | null
+    timestamp: Date
+    userId: string | null
+    _count: SystemLogCountAggregateOutputType | null
+    _min: SystemLogMinAggregateOutputType | null
+    _max: SystemLogMaxAggregateOutputType | null
+  }
+
+  type GetSystemLogGroupByPayload<T extends SystemLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SystemLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SystemLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SystemLogGroupByOutputType[P]>
+            : GetScalarType<T[P], SystemLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SystemLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    level?: boolean
+    message?: boolean
+    context?: boolean
+    timestamp?: boolean
+    userId?: boolean
+  }, ExtArgs["result"]["systemLog"]>
+
+  export type SystemLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    level?: boolean
+    message?: boolean
+    context?: boolean
+    timestamp?: boolean
+    userId?: boolean
+  }, ExtArgs["result"]["systemLog"]>
+
+  export type SystemLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    level?: boolean
+    message?: boolean
+    context?: boolean
+    timestamp?: boolean
+    userId?: boolean
+  }, ExtArgs["result"]["systemLog"]>
+
+  export type SystemLogSelectScalar = {
+    id?: boolean
+    level?: boolean
+    message?: boolean
+    context?: boolean
+    timestamp?: boolean
+    userId?: boolean
+  }
+
+  export type SystemLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "level" | "message" | "context" | "timestamp" | "userId", ExtArgs["result"]["systemLog"]>
+
+  export type $SystemLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SystemLog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      level: string
+      message: string
+      context: Prisma.JsonValue | null
+      timestamp: Date
+      userId: string | null
+    }, ExtArgs["result"]["systemLog"]>
+    composites: {}
+  }
+
+  type SystemLogGetPayload<S extends boolean | null | undefined | SystemLogDefaultArgs> = $Result.GetResult<Prisma.$SystemLogPayload, S>
+
+  type SystemLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SystemLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SystemLogCountAggregateInputType | true
+    }
+
+  export interface SystemLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemLog'], meta: { name: 'SystemLog' } }
+    /**
+     * Find zero or one SystemLog that matches the filter.
+     * @param {SystemLogFindUniqueArgs} args - Arguments to find a SystemLog
+     * @example
+     * // Get one SystemLog
+     * const systemLog = await prisma.systemLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SystemLogFindUniqueArgs>(args: SelectSubset<T, SystemLogFindUniqueArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SystemLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SystemLogFindUniqueOrThrowArgs} args - Arguments to find a SystemLog
+     * @example
+     * // Get one SystemLog
+     * const systemLog = await prisma.systemLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SystemLogFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemLogFindFirstArgs} args - Arguments to find a SystemLog
+     * @example
+     * // Get one SystemLog
+     * const systemLog = await prisma.systemLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SystemLogFindFirstArgs>(args?: SelectSubset<T, SystemLogFindFirstArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemLogFindFirstOrThrowArgs} args - Arguments to find a SystemLog
+     * @example
+     * // Get one SystemLog
+     * const systemLog = await prisma.systemLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SystemLogFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SystemLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SystemLogs
+     * const systemLogs = await prisma.systemLog.findMany()
+     * 
+     * // Get first 10 SystemLogs
+     * const systemLogs = await prisma.systemLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const systemLogWithIdOnly = await prisma.systemLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SystemLogFindManyArgs>(args?: SelectSubset<T, SystemLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SystemLog.
+     * @param {SystemLogCreateArgs} args - Arguments to create a SystemLog.
+     * @example
+     * // Create one SystemLog
+     * const SystemLog = await prisma.systemLog.create({
+     *   data: {
+     *     // ... data to create a SystemLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends SystemLogCreateArgs>(args: SelectSubset<T, SystemLogCreateArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SystemLogs.
+     * @param {SystemLogCreateManyArgs} args - Arguments to create many SystemLogs.
+     * @example
+     * // Create many SystemLogs
+     * const systemLog = await prisma.systemLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SystemLogCreateManyArgs>(args?: SelectSubset<T, SystemLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SystemLogs and returns the data saved in the database.
+     * @param {SystemLogCreateManyAndReturnArgs} args - Arguments to create many SystemLogs.
+     * @example
+     * // Create many SystemLogs
+     * const systemLog = await prisma.systemLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SystemLogs and only return the `id`
+     * const systemLogWithIdOnly = await prisma.systemLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SystemLogCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SystemLog.
+     * @param {SystemLogDeleteArgs} args - Arguments to delete one SystemLog.
+     * @example
+     * // Delete one SystemLog
+     * const SystemLog = await prisma.systemLog.delete({
+     *   where: {
+     *     // ... filter to delete one SystemLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SystemLogDeleteArgs>(args: SelectSubset<T, SystemLogDeleteArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SystemLog.
+     * @param {SystemLogUpdateArgs} args - Arguments to update one SystemLog.
+     * @example
+     * // Update one SystemLog
+     * const systemLog = await prisma.systemLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SystemLogUpdateArgs>(args: SelectSubset<T, SystemLogUpdateArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SystemLogs.
+     * @param {SystemLogDeleteManyArgs} args - Arguments to filter SystemLogs to delete.
+     * @example
+     * // Delete a few SystemLogs
+     * const { count } = await prisma.systemLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SystemLogDeleteManyArgs>(args?: SelectSubset<T, SystemLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SystemLogs
+     * const systemLog = await prisma.systemLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SystemLogUpdateManyArgs>(args: SelectSubset<T, SystemLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemLogs and returns the data updated in the database.
+     * @param {SystemLogUpdateManyAndReturnArgs} args - Arguments to update many SystemLogs.
+     * @example
+     * // Update many SystemLogs
+     * const systemLog = await prisma.systemLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SystemLogs and only return the `id`
+     * const systemLogWithIdOnly = await prisma.systemLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SystemLogUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SystemLog.
+     * @param {SystemLogUpsertArgs} args - Arguments to update or create a SystemLog.
+     * @example
+     * // Update or create a SystemLog
+     * const systemLog = await prisma.systemLog.upsert({
+     *   create: {
+     *     // ... data to create a SystemLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SystemLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SystemLogUpsertArgs>(args: SelectSubset<T, SystemLogUpsertArgs<ExtArgs>>): Prisma__SystemLogClient<$Result.GetResult<Prisma.$SystemLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SystemLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemLogCountArgs} args - Arguments to filter SystemLogs to count.
+     * @example
+     * // Count the number of SystemLogs
+     * const count = await prisma.systemLog.count({
+     *   where: {
+     *     // ... the filter for the SystemLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends SystemLogCountArgs>(
+      args?: Subset<T, SystemLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SystemLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SystemLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SystemLogAggregateArgs>(args: Subset<T, SystemLogAggregateArgs>): Prisma.PrismaPromise<GetSystemLogAggregateType<T>>
+
+    /**
+     * Group by SystemLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SystemLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SystemLogGroupByArgs['orderBy'] }
+        : { orderBy?: SystemLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SystemLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SystemLog model
+   */
+  readonly fields: SystemLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SystemLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SystemLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SystemLog model
+   */
+  interface SystemLogFieldRefs {
+    readonly id: FieldRef<"SystemLog", 'String'>
+    readonly level: FieldRef<"SystemLog", 'String'>
+    readonly message: FieldRef<"SystemLog", 'String'>
+    readonly context: FieldRef<"SystemLog", 'Json'>
+    readonly timestamp: FieldRef<"SystemLog", 'DateTime'>
+    readonly userId: FieldRef<"SystemLog", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SystemLog findUnique
+   */
+  export type SystemLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemLog to fetch.
+     */
+    where: SystemLogWhereUniqueInput
+  }
+
+  /**
+   * SystemLog findUniqueOrThrow
+   */
+  export type SystemLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemLog to fetch.
+     */
+    where: SystemLogWhereUniqueInput
+  }
+
+  /**
+   * SystemLog findFirst
+   */
+  export type SystemLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemLog to fetch.
+     */
+    where?: SystemLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemLogs to fetch.
+     */
+    orderBy?: SystemLogOrderByWithRelationInput | SystemLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemLogs.
+     */
+    cursor?: SystemLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemLogs.
+     */
+    distinct?: SystemLogScalarFieldEnum | SystemLogScalarFieldEnum[]
+  }
+
+  /**
+   * SystemLog findFirstOrThrow
+   */
+  export type SystemLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemLog to fetch.
+     */
+    where?: SystemLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemLogs to fetch.
+     */
+    orderBy?: SystemLogOrderByWithRelationInput | SystemLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemLogs.
+     */
+    cursor?: SystemLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemLogs.
+     */
+    distinct?: SystemLogScalarFieldEnum | SystemLogScalarFieldEnum[]
+  }
+
+  /**
+   * SystemLog findMany
+   */
+  export type SystemLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemLogs to fetch.
+     */
+    where?: SystemLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemLogs to fetch.
+     */
+    orderBy?: SystemLogOrderByWithRelationInput | SystemLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SystemLogs.
+     */
+    cursor?: SystemLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemLogs.
+     */
+    skip?: number
+    distinct?: SystemLogScalarFieldEnum | SystemLogScalarFieldEnum[]
+  }
+
+  /**
+   * SystemLog create
+   */
+  export type SystemLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SystemLog.
+     */
+    data: XOR<SystemLogCreateInput, SystemLogUncheckedCreateInput>
+  }
+
+  /**
+   * SystemLog createMany
+   */
+  export type SystemLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SystemLogs.
+     */
+    data: SystemLogCreateManyInput | SystemLogCreateManyInput[]
+  }
+
+  /**
+   * SystemLog createManyAndReturn
+   */
+  export type SystemLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many SystemLogs.
+     */
+    data: SystemLogCreateManyInput | SystemLogCreateManyInput[]
+  }
+
+  /**
+   * SystemLog update
+   */
+  export type SystemLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SystemLog.
+     */
+    data: XOR<SystemLogUpdateInput, SystemLogUncheckedUpdateInput>
+    /**
+     * Choose, which SystemLog to update.
+     */
+    where: SystemLogWhereUniqueInput
+  }
+
+  /**
+   * SystemLog updateMany
+   */
+  export type SystemLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SystemLogs.
+     */
+    data: XOR<SystemLogUpdateManyMutationInput, SystemLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemLogs to update
+     */
+    where?: SystemLogWhereInput
+    /**
+     * Limit how many SystemLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemLog updateManyAndReturn
+   */
+  export type SystemLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * The data used to update SystemLogs.
+     */
+    data: XOR<SystemLogUpdateManyMutationInput, SystemLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemLogs to update
+     */
+    where?: SystemLogWhereInput
+    /**
+     * Limit how many SystemLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemLog upsert
+   */
+  export type SystemLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SystemLog to update in case it exists.
+     */
+    where: SystemLogWhereUniqueInput
+    /**
+     * In case the SystemLog found by the `where` argument doesn't exist, create a new SystemLog with this data.
+     */
+    create: XOR<SystemLogCreateInput, SystemLogUncheckedCreateInput>
+    /**
+     * In case the SystemLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SystemLogUpdateInput, SystemLogUncheckedUpdateInput>
+  }
+
+  /**
+   * SystemLog delete
+   */
+  export type SystemLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+    /**
+     * Filter which SystemLog to delete.
+     */
+    where: SystemLogWhereUniqueInput
+  }
+
+  /**
+   * SystemLog deleteMany
+   */
+  export type SystemLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemLogs to delete
+     */
+    where?: SystemLogWhereInput
+    /**
+     * Limit how many SystemLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemLog without action
+   */
+  export type SystemLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemLog
+     */
+    select?: SystemLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemLog
+     */
+    omit?: SystemLogOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model APIMetric
+   */
+
+  export type AggregateAPIMetric = {
+    _count: APIMetricCountAggregateOutputType | null
+    _avg: APIMetricAvgAggregateOutputType | null
+    _sum: APIMetricSumAggregateOutputType | null
+    _min: APIMetricMinAggregateOutputType | null
+    _max: APIMetricMaxAggregateOutputType | null
+  }
+
+  export type APIMetricAvgAggregateOutputType = {
+    responseTime: number | null
+    statusCode: number | null
+  }
+
+  export type APIMetricSumAggregateOutputType = {
+    responseTime: number | null
+    statusCode: number | null
+  }
+
+  export type APIMetricMinAggregateOutputType = {
+    id: string | null
+    endpoint: string | null
+    method: string | null
+    responseTime: number | null
+    statusCode: number | null
+    userId: string | null
+    timestamp: Date | null
+  }
+
+  export type APIMetricMaxAggregateOutputType = {
+    id: string | null
+    endpoint: string | null
+    method: string | null
+    responseTime: number | null
+    statusCode: number | null
+    userId: string | null
+    timestamp: Date | null
+  }
+
+  export type APIMetricCountAggregateOutputType = {
+    id: number
+    endpoint: number
+    method: number
+    responseTime: number
+    statusCode: number
+    userId: number
+    timestamp: number
+    _all: number
+  }
+
+
+  export type APIMetricAvgAggregateInputType = {
+    responseTime?: true
+    statusCode?: true
+  }
+
+  export type APIMetricSumAggregateInputType = {
+    responseTime?: true
+    statusCode?: true
+  }
+
+  export type APIMetricMinAggregateInputType = {
+    id?: true
+    endpoint?: true
+    method?: true
+    responseTime?: true
+    statusCode?: true
+    userId?: true
+    timestamp?: true
+  }
+
+  export type APIMetricMaxAggregateInputType = {
+    id?: true
+    endpoint?: true
+    method?: true
+    responseTime?: true
+    statusCode?: true
+    userId?: true
+    timestamp?: true
+  }
+
+  export type APIMetricCountAggregateInputType = {
+    id?: true
+    endpoint?: true
+    method?: true
+    responseTime?: true
+    statusCode?: true
+    userId?: true
+    timestamp?: true
+    _all?: true
+  }
+
+  export type APIMetricAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which APIMetric to aggregate.
+     */
+    where?: APIMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of APIMetrics to fetch.
+     */
+    orderBy?: APIMetricOrderByWithRelationInput | APIMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: APIMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` APIMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` APIMetrics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned APIMetrics
+    **/
+    _count?: true | APIMetricCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: APIMetricAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: APIMetricSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: APIMetricMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: APIMetricMaxAggregateInputType
+  }
+
+  export type GetAPIMetricAggregateType<T extends APIMetricAggregateArgs> = {
+        [P in keyof T & keyof AggregateAPIMetric]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAPIMetric[P]>
+      : GetScalarType<T[P], AggregateAPIMetric[P]>
+  }
+
+
+
+
+  export type APIMetricGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: APIMetricWhereInput
+    orderBy?: APIMetricOrderByWithAggregationInput | APIMetricOrderByWithAggregationInput[]
+    by: APIMetricScalarFieldEnum[] | APIMetricScalarFieldEnum
+    having?: APIMetricScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: APIMetricCountAggregateInputType | true
+    _avg?: APIMetricAvgAggregateInputType
+    _sum?: APIMetricSumAggregateInputType
+    _min?: APIMetricMinAggregateInputType
+    _max?: APIMetricMaxAggregateInputType
+  }
+
+  export type APIMetricGroupByOutputType = {
+    id: string
+    endpoint: string
+    method: string
+    responseTime: number
+    statusCode: number
+    userId: string | null
+    timestamp: Date
+    _count: APIMetricCountAggregateOutputType | null
+    _avg: APIMetricAvgAggregateOutputType | null
+    _sum: APIMetricSumAggregateOutputType | null
+    _min: APIMetricMinAggregateOutputType | null
+    _max: APIMetricMaxAggregateOutputType | null
+  }
+
+  type GetAPIMetricGroupByPayload<T extends APIMetricGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<APIMetricGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof APIMetricGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], APIMetricGroupByOutputType[P]>
+            : GetScalarType<T[P], APIMetricGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type APIMetricSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    endpoint?: boolean
+    method?: boolean
+    responseTime?: boolean
+    statusCode?: boolean
+    userId?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["aPIMetric"]>
+
+  export type APIMetricSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    endpoint?: boolean
+    method?: boolean
+    responseTime?: boolean
+    statusCode?: boolean
+    userId?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["aPIMetric"]>
+
+  export type APIMetricSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    endpoint?: boolean
+    method?: boolean
+    responseTime?: boolean
+    statusCode?: boolean
+    userId?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["aPIMetric"]>
+
+  export type APIMetricSelectScalar = {
+    id?: boolean
+    endpoint?: boolean
+    method?: boolean
+    responseTime?: boolean
+    statusCode?: boolean
+    userId?: boolean
+    timestamp?: boolean
+  }
+
+  export type APIMetricOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "endpoint" | "method" | "responseTime" | "statusCode" | "userId" | "timestamp", ExtArgs["result"]["aPIMetric"]>
+
+  export type $APIMetricPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "APIMetric"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      endpoint: string
+      method: string
+      responseTime: number
+      statusCode: number
+      userId: string | null
+      timestamp: Date
+    }, ExtArgs["result"]["aPIMetric"]>
+    composites: {}
+  }
+
+  type APIMetricGetPayload<S extends boolean | null | undefined | APIMetricDefaultArgs> = $Result.GetResult<Prisma.$APIMetricPayload, S>
+
+  type APIMetricCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<APIMetricFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: APIMetricCountAggregateInputType | true
+    }
+
+  export interface APIMetricDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['APIMetric'], meta: { name: 'APIMetric' } }
+    /**
+     * Find zero or one APIMetric that matches the filter.
+     * @param {APIMetricFindUniqueArgs} args - Arguments to find a APIMetric
+     * @example
+     * // Get one APIMetric
+     * const aPIMetric = await prisma.aPIMetric.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends APIMetricFindUniqueArgs>(args: SelectSubset<T, APIMetricFindUniqueArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one APIMetric that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {APIMetricFindUniqueOrThrowArgs} args - Arguments to find a APIMetric
+     * @example
+     * // Get one APIMetric
+     * const aPIMetric = await prisma.aPIMetric.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends APIMetricFindUniqueOrThrowArgs>(args: SelectSubset<T, APIMetricFindUniqueOrThrowArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first APIMetric that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {APIMetricFindFirstArgs} args - Arguments to find a APIMetric
+     * @example
+     * // Get one APIMetric
+     * const aPIMetric = await prisma.aPIMetric.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends APIMetricFindFirstArgs>(args?: SelectSubset<T, APIMetricFindFirstArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first APIMetric that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {APIMetricFindFirstOrThrowArgs} args - Arguments to find a APIMetric
+     * @example
+     * // Get one APIMetric
+     * const aPIMetric = await prisma.aPIMetric.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends APIMetricFindFirstOrThrowArgs>(args?: SelectSubset<T, APIMetricFindFirstOrThrowArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more APIMetrics that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {APIMetricFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all APIMetrics
+     * const aPIMetrics = await prisma.aPIMetric.findMany()
+     * 
+     * // Get first 10 APIMetrics
+     * const aPIMetrics = await prisma.aPIMetric.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aPIMetricWithIdOnly = await prisma.aPIMetric.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends APIMetricFindManyArgs>(args?: SelectSubset<T, APIMetricFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a APIMetric.
+     * @param {APIMetricCreateArgs} args - Arguments to create a APIMetric.
+     * @example
+     * // Create one APIMetric
+     * const APIMetric = await prisma.aPIMetric.create({
+     *   data: {
+     *     // ... data to create a APIMetric
+     *   }
+     * })
+     * 
+     */
+    create<T extends APIMetricCreateArgs>(args: SelectSubset<T, APIMetricCreateArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many APIMetrics.
+     * @param {APIMetricCreateManyArgs} args - Arguments to create many APIMetrics.
+     * @example
+     * // Create many APIMetrics
+     * const aPIMetric = await prisma.aPIMetric.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends APIMetricCreateManyArgs>(args?: SelectSubset<T, APIMetricCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many APIMetrics and returns the data saved in the database.
+     * @param {APIMetricCreateManyAndReturnArgs} args - Arguments to create many APIMetrics.
+     * @example
+     * // Create many APIMetrics
+     * const aPIMetric = await prisma.aPIMetric.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many APIMetrics and only return the `id`
+     * const aPIMetricWithIdOnly = await prisma.aPIMetric.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends APIMetricCreateManyAndReturnArgs>(args?: SelectSubset<T, APIMetricCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a APIMetric.
+     * @param {APIMetricDeleteArgs} args - Arguments to delete one APIMetric.
+     * @example
+     * // Delete one APIMetric
+     * const APIMetric = await prisma.aPIMetric.delete({
+     *   where: {
+     *     // ... filter to delete one APIMetric
+     *   }
+     * })
+     * 
+     */
+    delete<T extends APIMetricDeleteArgs>(args: SelectSubset<T, APIMetricDeleteArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one APIMetric.
+     * @param {APIMetricUpdateArgs} args - Arguments to update one APIMetric.
+     * @example
+     * // Update one APIMetric
+     * const aPIMetric = await prisma.aPIMetric.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends APIMetricUpdateArgs>(args: SelectSubset<T, APIMetricUpdateArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more APIMetrics.
+     * @param {APIMetricDeleteManyArgs} args - Arguments to filter APIMetrics to delete.
+     * @example
+     * // Delete a few APIMetrics
+     * const { count } = await prisma.aPIMetric.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends APIMetricDeleteManyArgs>(args?: SelectSubset<T, APIMetricDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more APIMetrics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {APIMetricUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many APIMetrics
+     * const aPIMetric = await prisma.aPIMetric.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends APIMetricUpdateManyArgs>(args: SelectSubset<T, APIMetricUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more APIMetrics and returns the data updated in the database.
+     * @param {APIMetricUpdateManyAndReturnArgs} args - Arguments to update many APIMetrics.
+     * @example
+     * // Update many APIMetrics
+     * const aPIMetric = await prisma.aPIMetric.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more APIMetrics and only return the `id`
+     * const aPIMetricWithIdOnly = await prisma.aPIMetric.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends APIMetricUpdateManyAndReturnArgs>(args: SelectSubset<T, APIMetricUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one APIMetric.
+     * @param {APIMetricUpsertArgs} args - Arguments to update or create a APIMetric.
+     * @example
+     * // Update or create a APIMetric
+     * const aPIMetric = await prisma.aPIMetric.upsert({
+     *   create: {
+     *     // ... data to create a APIMetric
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the APIMetric we want to update
+     *   }
+     * })
+     */
+    upsert<T extends APIMetricUpsertArgs>(args: SelectSubset<T, APIMetricUpsertArgs<ExtArgs>>): Prisma__APIMetricClient<$Result.GetResult<Prisma.$APIMetricPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of APIMetrics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {APIMetricCountArgs} args - Arguments to filter APIMetrics to count.
+     * @example
+     * // Count the number of APIMetrics
+     * const count = await prisma.aPIMetric.count({
+     *   where: {
+     *     // ... the filter for the APIMetrics we want to count
+     *   }
+     * })
+    **/
+    count<T extends APIMetricCountArgs>(
+      args?: Subset<T, APIMetricCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], APIMetricCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a APIMetric.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {APIMetricAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends APIMetricAggregateArgs>(args: Subset<T, APIMetricAggregateArgs>): Prisma.PrismaPromise<GetAPIMetricAggregateType<T>>
+
+    /**
+     * Group by APIMetric.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {APIMetricGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends APIMetricGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: APIMetricGroupByArgs['orderBy'] }
+        : { orderBy?: APIMetricGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, APIMetricGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAPIMetricGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the APIMetric model
+   */
+  readonly fields: APIMetricFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for APIMetric.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__APIMetricClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the APIMetric model
+   */
+  interface APIMetricFieldRefs {
+    readonly id: FieldRef<"APIMetric", 'String'>
+    readonly endpoint: FieldRef<"APIMetric", 'String'>
+    readonly method: FieldRef<"APIMetric", 'String'>
+    readonly responseTime: FieldRef<"APIMetric", 'Int'>
+    readonly statusCode: FieldRef<"APIMetric", 'Int'>
+    readonly userId: FieldRef<"APIMetric", 'String'>
+    readonly timestamp: FieldRef<"APIMetric", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * APIMetric findUnique
+   */
+  export type APIMetricFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which APIMetric to fetch.
+     */
+    where: APIMetricWhereUniqueInput
+  }
+
+  /**
+   * APIMetric findUniqueOrThrow
+   */
+  export type APIMetricFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which APIMetric to fetch.
+     */
+    where: APIMetricWhereUniqueInput
+  }
+
+  /**
+   * APIMetric findFirst
+   */
+  export type APIMetricFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which APIMetric to fetch.
+     */
+    where?: APIMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of APIMetrics to fetch.
+     */
+    orderBy?: APIMetricOrderByWithRelationInput | APIMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for APIMetrics.
+     */
+    cursor?: APIMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` APIMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` APIMetrics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of APIMetrics.
+     */
+    distinct?: APIMetricScalarFieldEnum | APIMetricScalarFieldEnum[]
+  }
+
+  /**
+   * APIMetric findFirstOrThrow
+   */
+  export type APIMetricFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which APIMetric to fetch.
+     */
+    where?: APIMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of APIMetrics to fetch.
+     */
+    orderBy?: APIMetricOrderByWithRelationInput | APIMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for APIMetrics.
+     */
+    cursor?: APIMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` APIMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` APIMetrics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of APIMetrics.
+     */
+    distinct?: APIMetricScalarFieldEnum | APIMetricScalarFieldEnum[]
+  }
+
+  /**
+   * APIMetric findMany
+   */
+  export type APIMetricFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which APIMetrics to fetch.
+     */
+    where?: APIMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of APIMetrics to fetch.
+     */
+    orderBy?: APIMetricOrderByWithRelationInput | APIMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing APIMetrics.
+     */
+    cursor?: APIMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` APIMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` APIMetrics.
+     */
+    skip?: number
+    distinct?: APIMetricScalarFieldEnum | APIMetricScalarFieldEnum[]
+  }
+
+  /**
+   * APIMetric create
+   */
+  export type APIMetricCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * The data needed to create a APIMetric.
+     */
+    data: XOR<APIMetricCreateInput, APIMetricUncheckedCreateInput>
+  }
+
+  /**
+   * APIMetric createMany
+   */
+  export type APIMetricCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many APIMetrics.
+     */
+    data: APIMetricCreateManyInput | APIMetricCreateManyInput[]
+  }
+
+  /**
+   * APIMetric createManyAndReturn
+   */
+  export type APIMetricCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * The data used to create many APIMetrics.
+     */
+    data: APIMetricCreateManyInput | APIMetricCreateManyInput[]
+  }
+
+  /**
+   * APIMetric update
+   */
+  export type APIMetricUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * The data needed to update a APIMetric.
+     */
+    data: XOR<APIMetricUpdateInput, APIMetricUncheckedUpdateInput>
+    /**
+     * Choose, which APIMetric to update.
+     */
+    where: APIMetricWhereUniqueInput
+  }
+
+  /**
+   * APIMetric updateMany
+   */
+  export type APIMetricUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update APIMetrics.
+     */
+    data: XOR<APIMetricUpdateManyMutationInput, APIMetricUncheckedUpdateManyInput>
+    /**
+     * Filter which APIMetrics to update
+     */
+    where?: APIMetricWhereInput
+    /**
+     * Limit how many APIMetrics to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * APIMetric updateManyAndReturn
+   */
+  export type APIMetricUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * The data used to update APIMetrics.
+     */
+    data: XOR<APIMetricUpdateManyMutationInput, APIMetricUncheckedUpdateManyInput>
+    /**
+     * Filter which APIMetrics to update
+     */
+    where?: APIMetricWhereInput
+    /**
+     * Limit how many APIMetrics to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * APIMetric upsert
+   */
+  export type APIMetricUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * The filter to search for the APIMetric to update in case it exists.
+     */
+    where: APIMetricWhereUniqueInput
+    /**
+     * In case the APIMetric found by the `where` argument doesn't exist, create a new APIMetric with this data.
+     */
+    create: XOR<APIMetricCreateInput, APIMetricUncheckedCreateInput>
+    /**
+     * In case the APIMetric was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<APIMetricUpdateInput, APIMetricUncheckedUpdateInput>
+  }
+
+  /**
+   * APIMetric delete
+   */
+  export type APIMetricDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+    /**
+     * Filter which APIMetric to delete.
+     */
+    where: APIMetricWhereUniqueInput
+  }
+
+  /**
+   * APIMetric deleteMany
+   */
+  export type APIMetricDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which APIMetrics to delete
+     */
+    where?: APIMetricWhereInput
+    /**
+     * Limit how many APIMetrics to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * APIMetric without action
+   */
+  export type APIMetricDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the APIMetric
+     */
+    select?: APIMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the APIMetric
+     */
+    omit?: APIMetricOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Product
    */
 
@@ -13153,6 +17007,3185 @@ export namespace Prisma {
 
 
   /**
+   * Model Pathology
+   */
+
+  export type AggregatePathology = {
+    _count: PathologyCountAggregateOutputType | null
+    _min: PathologyMinAggregateOutputType | null
+    _max: PathologyMaxAggregateOutputType | null
+  }
+
+  export type PathologyMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    category: string | null
+    severity: string | null
+    productKitId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    isActive: boolean | null
+  }
+
+  export type PathologyMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    category: string | null
+    severity: string | null
+    productKitId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    isActive: boolean | null
+  }
+
+  export type PathologyCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    symptoms: number
+    category: number
+    severity: number
+    productKitId: number
+    advice: number
+    createdAt: number
+    updatedAt: number
+    isActive: number
+    _all: number
+  }
+
+
+  export type PathologyMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    category?: true
+    severity?: true
+    productKitId?: true
+    createdAt?: true
+    updatedAt?: true
+    isActive?: true
+  }
+
+  export type PathologyMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    category?: true
+    severity?: true
+    productKitId?: true
+    createdAt?: true
+    updatedAt?: true
+    isActive?: true
+  }
+
+  export type PathologyCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    symptoms?: true
+    category?: true
+    severity?: true
+    productKitId?: true
+    advice?: true
+    createdAt?: true
+    updatedAt?: true
+    isActive?: true
+    _all?: true
+  }
+
+  export type PathologyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pathology to aggregate.
+     */
+    where?: PathologyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pathologies to fetch.
+     */
+    orderBy?: PathologyOrderByWithRelationInput | PathologyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PathologyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pathologies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pathologies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Pathologies
+    **/
+    _count?: true | PathologyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PathologyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PathologyMaxAggregateInputType
+  }
+
+  export type GetPathologyAggregateType<T extends PathologyAggregateArgs> = {
+        [P in keyof T & keyof AggregatePathology]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePathology[P]>
+      : GetScalarType<T[P], AggregatePathology[P]>
+  }
+
+
+
+
+  export type PathologyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PathologyWhereInput
+    orderBy?: PathologyOrderByWithAggregationInput | PathologyOrderByWithAggregationInput[]
+    by: PathologyScalarFieldEnum[] | PathologyScalarFieldEnum
+    having?: PathologyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PathologyCountAggregateInputType | true
+    _min?: PathologyMinAggregateInputType
+    _max?: PathologyMaxAggregateInputType
+  }
+
+  export type PathologyGroupByOutputType = {
+    id: string
+    name: string
+    description: string | null
+    symptoms: JsonValue
+    category: string
+    severity: string
+    productKitId: string | null
+    advice: JsonValue
+    createdAt: Date
+    updatedAt: Date
+    isActive: boolean
+    _count: PathologyCountAggregateOutputType | null
+    _min: PathologyMinAggregateOutputType | null
+    _max: PathologyMaxAggregateOutputType | null
+  }
+
+  type GetPathologyGroupByPayload<T extends PathologyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PathologyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PathologyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PathologyGroupByOutputType[P]>
+            : GetScalarType<T[P], PathologyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PathologySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    symptoms?: boolean
+    category?: boolean
+    severity?: boolean
+    productKitId?: boolean
+    advice?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }, ExtArgs["result"]["pathology"]>
+
+  export type PathologySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    symptoms?: boolean
+    category?: boolean
+    severity?: boolean
+    productKitId?: boolean
+    advice?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }, ExtArgs["result"]["pathology"]>
+
+  export type PathologySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    symptoms?: boolean
+    category?: boolean
+    severity?: boolean
+    productKitId?: boolean
+    advice?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }, ExtArgs["result"]["pathology"]>
+
+  export type PathologySelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    symptoms?: boolean
+    category?: boolean
+    severity?: boolean
+    productKitId?: boolean
+    advice?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }
+
+  export type PathologyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "symptoms" | "category" | "severity" | "productKitId" | "advice" | "createdAt" | "updatedAt" | "isActive", ExtArgs["result"]["pathology"]>
+
+  export type $PathologyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Pathology"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      description: string | null
+      symptoms: Prisma.JsonValue
+      category: string
+      severity: string
+      productKitId: string | null
+      advice: Prisma.JsonValue
+      createdAt: Date
+      updatedAt: Date
+      isActive: boolean
+    }, ExtArgs["result"]["pathology"]>
+    composites: {}
+  }
+
+  type PathologyGetPayload<S extends boolean | null | undefined | PathologyDefaultArgs> = $Result.GetResult<Prisma.$PathologyPayload, S>
+
+  type PathologyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PathologyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PathologyCountAggregateInputType | true
+    }
+
+  export interface PathologyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Pathology'], meta: { name: 'Pathology' } }
+    /**
+     * Find zero or one Pathology that matches the filter.
+     * @param {PathologyFindUniqueArgs} args - Arguments to find a Pathology
+     * @example
+     * // Get one Pathology
+     * const pathology = await prisma.pathology.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PathologyFindUniqueArgs>(args: SelectSubset<T, PathologyFindUniqueArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Pathology that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PathologyFindUniqueOrThrowArgs} args - Arguments to find a Pathology
+     * @example
+     * // Get one Pathology
+     * const pathology = await prisma.pathology.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PathologyFindUniqueOrThrowArgs>(args: SelectSubset<T, PathologyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pathology that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PathologyFindFirstArgs} args - Arguments to find a Pathology
+     * @example
+     * // Get one Pathology
+     * const pathology = await prisma.pathology.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PathologyFindFirstArgs>(args?: SelectSubset<T, PathologyFindFirstArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pathology that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PathologyFindFirstOrThrowArgs} args - Arguments to find a Pathology
+     * @example
+     * // Get one Pathology
+     * const pathology = await prisma.pathology.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PathologyFindFirstOrThrowArgs>(args?: SelectSubset<T, PathologyFindFirstOrThrowArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Pathologies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PathologyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Pathologies
+     * const pathologies = await prisma.pathology.findMany()
+     * 
+     * // Get first 10 Pathologies
+     * const pathologies = await prisma.pathology.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pathologyWithIdOnly = await prisma.pathology.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PathologyFindManyArgs>(args?: SelectSubset<T, PathologyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Pathology.
+     * @param {PathologyCreateArgs} args - Arguments to create a Pathology.
+     * @example
+     * // Create one Pathology
+     * const Pathology = await prisma.pathology.create({
+     *   data: {
+     *     // ... data to create a Pathology
+     *   }
+     * })
+     * 
+     */
+    create<T extends PathologyCreateArgs>(args: SelectSubset<T, PathologyCreateArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Pathologies.
+     * @param {PathologyCreateManyArgs} args - Arguments to create many Pathologies.
+     * @example
+     * // Create many Pathologies
+     * const pathology = await prisma.pathology.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PathologyCreateManyArgs>(args?: SelectSubset<T, PathologyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Pathologies and returns the data saved in the database.
+     * @param {PathologyCreateManyAndReturnArgs} args - Arguments to create many Pathologies.
+     * @example
+     * // Create many Pathologies
+     * const pathology = await prisma.pathology.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Pathologies and only return the `id`
+     * const pathologyWithIdOnly = await prisma.pathology.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PathologyCreateManyAndReturnArgs>(args?: SelectSubset<T, PathologyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Pathology.
+     * @param {PathologyDeleteArgs} args - Arguments to delete one Pathology.
+     * @example
+     * // Delete one Pathology
+     * const Pathology = await prisma.pathology.delete({
+     *   where: {
+     *     // ... filter to delete one Pathology
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PathologyDeleteArgs>(args: SelectSubset<T, PathologyDeleteArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Pathology.
+     * @param {PathologyUpdateArgs} args - Arguments to update one Pathology.
+     * @example
+     * // Update one Pathology
+     * const pathology = await prisma.pathology.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PathologyUpdateArgs>(args: SelectSubset<T, PathologyUpdateArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Pathologies.
+     * @param {PathologyDeleteManyArgs} args - Arguments to filter Pathologies to delete.
+     * @example
+     * // Delete a few Pathologies
+     * const { count } = await prisma.pathology.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PathologyDeleteManyArgs>(args?: SelectSubset<T, PathologyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pathologies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PathologyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Pathologies
+     * const pathology = await prisma.pathology.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PathologyUpdateManyArgs>(args: SelectSubset<T, PathologyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pathologies and returns the data updated in the database.
+     * @param {PathologyUpdateManyAndReturnArgs} args - Arguments to update many Pathologies.
+     * @example
+     * // Update many Pathologies
+     * const pathology = await prisma.pathology.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Pathologies and only return the `id`
+     * const pathologyWithIdOnly = await prisma.pathology.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PathologyUpdateManyAndReturnArgs>(args: SelectSubset<T, PathologyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Pathology.
+     * @param {PathologyUpsertArgs} args - Arguments to update or create a Pathology.
+     * @example
+     * // Update or create a Pathology
+     * const pathology = await prisma.pathology.upsert({
+     *   create: {
+     *     // ... data to create a Pathology
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Pathology we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PathologyUpsertArgs>(args: SelectSubset<T, PathologyUpsertArgs<ExtArgs>>): Prisma__PathologyClient<$Result.GetResult<Prisma.$PathologyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Pathologies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PathologyCountArgs} args - Arguments to filter Pathologies to count.
+     * @example
+     * // Count the number of Pathologies
+     * const count = await prisma.pathology.count({
+     *   where: {
+     *     // ... the filter for the Pathologies we want to count
+     *   }
+     * })
+    **/
+    count<T extends PathologyCountArgs>(
+      args?: Subset<T, PathologyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PathologyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Pathology.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PathologyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PathologyAggregateArgs>(args: Subset<T, PathologyAggregateArgs>): Prisma.PrismaPromise<GetPathologyAggregateType<T>>
+
+    /**
+     * Group by Pathology.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PathologyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PathologyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PathologyGroupByArgs['orderBy'] }
+        : { orderBy?: PathologyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PathologyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPathologyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Pathology model
+   */
+  readonly fields: PathologyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Pathology.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PathologyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Pathology model
+   */
+  interface PathologyFieldRefs {
+    readonly id: FieldRef<"Pathology", 'String'>
+    readonly name: FieldRef<"Pathology", 'String'>
+    readonly description: FieldRef<"Pathology", 'String'>
+    readonly symptoms: FieldRef<"Pathology", 'Json'>
+    readonly category: FieldRef<"Pathology", 'String'>
+    readonly severity: FieldRef<"Pathology", 'String'>
+    readonly productKitId: FieldRef<"Pathology", 'String'>
+    readonly advice: FieldRef<"Pathology", 'Json'>
+    readonly createdAt: FieldRef<"Pathology", 'DateTime'>
+    readonly updatedAt: FieldRef<"Pathology", 'DateTime'>
+    readonly isActive: FieldRef<"Pathology", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Pathology findUnique
+   */
+  export type PathologyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * Filter, which Pathology to fetch.
+     */
+    where: PathologyWhereUniqueInput
+  }
+
+  /**
+   * Pathology findUniqueOrThrow
+   */
+  export type PathologyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * Filter, which Pathology to fetch.
+     */
+    where: PathologyWhereUniqueInput
+  }
+
+  /**
+   * Pathology findFirst
+   */
+  export type PathologyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * Filter, which Pathology to fetch.
+     */
+    where?: PathologyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pathologies to fetch.
+     */
+    orderBy?: PathologyOrderByWithRelationInput | PathologyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pathologies.
+     */
+    cursor?: PathologyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pathologies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pathologies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pathologies.
+     */
+    distinct?: PathologyScalarFieldEnum | PathologyScalarFieldEnum[]
+  }
+
+  /**
+   * Pathology findFirstOrThrow
+   */
+  export type PathologyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * Filter, which Pathology to fetch.
+     */
+    where?: PathologyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pathologies to fetch.
+     */
+    orderBy?: PathologyOrderByWithRelationInput | PathologyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pathologies.
+     */
+    cursor?: PathologyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pathologies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pathologies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pathologies.
+     */
+    distinct?: PathologyScalarFieldEnum | PathologyScalarFieldEnum[]
+  }
+
+  /**
+   * Pathology findMany
+   */
+  export type PathologyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * Filter, which Pathologies to fetch.
+     */
+    where?: PathologyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pathologies to fetch.
+     */
+    orderBy?: PathologyOrderByWithRelationInput | PathologyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Pathologies.
+     */
+    cursor?: PathologyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pathologies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pathologies.
+     */
+    skip?: number
+    distinct?: PathologyScalarFieldEnum | PathologyScalarFieldEnum[]
+  }
+
+  /**
+   * Pathology create
+   */
+  export type PathologyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Pathology.
+     */
+    data: XOR<PathologyCreateInput, PathologyUncheckedCreateInput>
+  }
+
+  /**
+   * Pathology createMany
+   */
+  export type PathologyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Pathologies.
+     */
+    data: PathologyCreateManyInput | PathologyCreateManyInput[]
+  }
+
+  /**
+   * Pathology createManyAndReturn
+   */
+  export type PathologyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * The data used to create many Pathologies.
+     */
+    data: PathologyCreateManyInput | PathologyCreateManyInput[]
+  }
+
+  /**
+   * Pathology update
+   */
+  export type PathologyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Pathology.
+     */
+    data: XOR<PathologyUpdateInput, PathologyUncheckedUpdateInput>
+    /**
+     * Choose, which Pathology to update.
+     */
+    where: PathologyWhereUniqueInput
+  }
+
+  /**
+   * Pathology updateMany
+   */
+  export type PathologyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Pathologies.
+     */
+    data: XOR<PathologyUpdateManyMutationInput, PathologyUncheckedUpdateManyInput>
+    /**
+     * Filter which Pathologies to update
+     */
+    where?: PathologyWhereInput
+    /**
+     * Limit how many Pathologies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pathology updateManyAndReturn
+   */
+  export type PathologyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * The data used to update Pathologies.
+     */
+    data: XOR<PathologyUpdateManyMutationInput, PathologyUncheckedUpdateManyInput>
+    /**
+     * Filter which Pathologies to update
+     */
+    where?: PathologyWhereInput
+    /**
+     * Limit how many Pathologies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pathology upsert
+   */
+  export type PathologyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Pathology to update in case it exists.
+     */
+    where: PathologyWhereUniqueInput
+    /**
+     * In case the Pathology found by the `where` argument doesn't exist, create a new Pathology with this data.
+     */
+    create: XOR<PathologyCreateInput, PathologyUncheckedCreateInput>
+    /**
+     * In case the Pathology was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PathologyUpdateInput, PathologyUncheckedUpdateInput>
+  }
+
+  /**
+   * Pathology delete
+   */
+  export type PathologyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+    /**
+     * Filter which Pathology to delete.
+     */
+    where: PathologyWhereUniqueInput
+  }
+
+  /**
+   * Pathology deleteMany
+   */
+  export type PathologyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pathologies to delete
+     */
+    where?: PathologyWhereInput
+    /**
+     * Limit how many Pathologies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pathology without action
+   */
+  export type PathologyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pathology
+     */
+    select?: PathologySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pathology
+     */
+    omit?: PathologyOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductKit
+   */
+
+  export type AggregateProductKit = {
+    _count: ProductKitCountAggregateOutputType | null
+    _avg: ProductKitAvgAggregateOutputType | null
+    _sum: ProductKitSumAggregateOutputType | null
+    _min: ProductKitMinAggregateOutputType | null
+    _max: ProductKitMaxAggregateOutputType | null
+  }
+
+  export type ProductKitAvgAggregateOutputType = {
+    totalPrice: number | null
+  }
+
+  export type ProductKitSumAggregateOutputType = {
+    totalPrice: number | null
+  }
+
+  export type ProductKitMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    totalPrice: number | null
+    currency: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductKitMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    totalPrice: number | null
+    currency: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductKitCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    products: number
+    totalPrice: number
+    currency: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductKitAvgAggregateInputType = {
+    totalPrice?: true
+  }
+
+  export type ProductKitSumAggregateInputType = {
+    totalPrice?: true
+  }
+
+  export type ProductKitMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    totalPrice?: true
+    currency?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductKitMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    totalPrice?: true
+    currency?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductKitCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    products?: true
+    totalPrice?: true
+    currency?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductKitAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductKit to aggregate.
+     */
+    where?: ProductKitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductKits to fetch.
+     */
+    orderBy?: ProductKitOrderByWithRelationInput | ProductKitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductKitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductKits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductKits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductKits
+    **/
+    _count?: true | ProductKitCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductKitAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductKitSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductKitMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductKitMaxAggregateInputType
+  }
+
+  export type GetProductKitAggregateType<T extends ProductKitAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductKit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductKit[P]>
+      : GetScalarType<T[P], AggregateProductKit[P]>
+  }
+
+
+
+
+  export type ProductKitGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductKitWhereInput
+    orderBy?: ProductKitOrderByWithAggregationInput | ProductKitOrderByWithAggregationInput[]
+    by: ProductKitScalarFieldEnum[] | ProductKitScalarFieldEnum
+    having?: ProductKitScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductKitCountAggregateInputType | true
+    _avg?: ProductKitAvgAggregateInputType
+    _sum?: ProductKitSumAggregateInputType
+    _min?: ProductKitMinAggregateInputType
+    _max?: ProductKitMaxAggregateInputType
+  }
+
+  export type ProductKitGroupByOutputType = {
+    id: string
+    name: string
+    description: string | null
+    products: JsonValue
+    totalPrice: number
+    currency: string
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: ProductKitCountAggregateOutputType | null
+    _avg: ProductKitAvgAggregateOutputType | null
+    _sum: ProductKitSumAggregateOutputType | null
+    _min: ProductKitMinAggregateOutputType | null
+    _max: ProductKitMaxAggregateOutputType | null
+  }
+
+  type GetProductKitGroupByPayload<T extends ProductKitGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductKitGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductKitGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductKitGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductKitGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductKitSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    products?: boolean
+    totalPrice?: boolean
+    currency?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["productKit"]>
+
+  export type ProductKitSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    products?: boolean
+    totalPrice?: boolean
+    currency?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["productKit"]>
+
+  export type ProductKitSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    products?: boolean
+    totalPrice?: boolean
+    currency?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["productKit"]>
+
+  export type ProductKitSelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    products?: boolean
+    totalPrice?: boolean
+    currency?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductKitOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "products" | "totalPrice" | "currency" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["productKit"]>
+
+  export type $ProductKitPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductKit"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      description: string | null
+      products: Prisma.JsonValue
+      totalPrice: number
+      currency: string
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["productKit"]>
+    composites: {}
+  }
+
+  type ProductKitGetPayload<S extends boolean | null | undefined | ProductKitDefaultArgs> = $Result.GetResult<Prisma.$ProductKitPayload, S>
+
+  type ProductKitCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductKitFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductKitCountAggregateInputType | true
+    }
+
+  export interface ProductKitDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductKit'], meta: { name: 'ProductKit' } }
+    /**
+     * Find zero or one ProductKit that matches the filter.
+     * @param {ProductKitFindUniqueArgs} args - Arguments to find a ProductKit
+     * @example
+     * // Get one ProductKit
+     * const productKit = await prisma.productKit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductKitFindUniqueArgs>(args: SelectSubset<T, ProductKitFindUniqueArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductKit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductKitFindUniqueOrThrowArgs} args - Arguments to find a ProductKit
+     * @example
+     * // Get one ProductKit
+     * const productKit = await prisma.productKit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductKitFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductKitFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductKit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductKitFindFirstArgs} args - Arguments to find a ProductKit
+     * @example
+     * // Get one ProductKit
+     * const productKit = await prisma.productKit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductKitFindFirstArgs>(args?: SelectSubset<T, ProductKitFindFirstArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductKit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductKitFindFirstOrThrowArgs} args - Arguments to find a ProductKit
+     * @example
+     * // Get one ProductKit
+     * const productKit = await prisma.productKit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductKitFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductKitFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductKits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductKitFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductKits
+     * const productKits = await prisma.productKit.findMany()
+     * 
+     * // Get first 10 ProductKits
+     * const productKits = await prisma.productKit.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productKitWithIdOnly = await prisma.productKit.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductKitFindManyArgs>(args?: SelectSubset<T, ProductKitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductKit.
+     * @param {ProductKitCreateArgs} args - Arguments to create a ProductKit.
+     * @example
+     * // Create one ProductKit
+     * const ProductKit = await prisma.productKit.create({
+     *   data: {
+     *     // ... data to create a ProductKit
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductKitCreateArgs>(args: SelectSubset<T, ProductKitCreateArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductKits.
+     * @param {ProductKitCreateManyArgs} args - Arguments to create many ProductKits.
+     * @example
+     * // Create many ProductKits
+     * const productKit = await prisma.productKit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductKitCreateManyArgs>(args?: SelectSubset<T, ProductKitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductKits and returns the data saved in the database.
+     * @param {ProductKitCreateManyAndReturnArgs} args - Arguments to create many ProductKits.
+     * @example
+     * // Create many ProductKits
+     * const productKit = await prisma.productKit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductKits and only return the `id`
+     * const productKitWithIdOnly = await prisma.productKit.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductKitCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductKitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductKit.
+     * @param {ProductKitDeleteArgs} args - Arguments to delete one ProductKit.
+     * @example
+     * // Delete one ProductKit
+     * const ProductKit = await prisma.productKit.delete({
+     *   where: {
+     *     // ... filter to delete one ProductKit
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductKitDeleteArgs>(args: SelectSubset<T, ProductKitDeleteArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductKit.
+     * @param {ProductKitUpdateArgs} args - Arguments to update one ProductKit.
+     * @example
+     * // Update one ProductKit
+     * const productKit = await prisma.productKit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductKitUpdateArgs>(args: SelectSubset<T, ProductKitUpdateArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductKits.
+     * @param {ProductKitDeleteManyArgs} args - Arguments to filter ProductKits to delete.
+     * @example
+     * // Delete a few ProductKits
+     * const { count } = await prisma.productKit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductKitDeleteManyArgs>(args?: SelectSubset<T, ProductKitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductKits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductKitUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductKits
+     * const productKit = await prisma.productKit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductKitUpdateManyArgs>(args: SelectSubset<T, ProductKitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductKits and returns the data updated in the database.
+     * @param {ProductKitUpdateManyAndReturnArgs} args - Arguments to update many ProductKits.
+     * @example
+     * // Update many ProductKits
+     * const productKit = await prisma.productKit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductKits and only return the `id`
+     * const productKitWithIdOnly = await prisma.productKit.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductKitUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductKitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductKit.
+     * @param {ProductKitUpsertArgs} args - Arguments to update or create a ProductKit.
+     * @example
+     * // Update or create a ProductKit
+     * const productKit = await prisma.productKit.upsert({
+     *   create: {
+     *     // ... data to create a ProductKit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductKit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductKitUpsertArgs>(args: SelectSubset<T, ProductKitUpsertArgs<ExtArgs>>): Prisma__ProductKitClient<$Result.GetResult<Prisma.$ProductKitPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductKits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductKitCountArgs} args - Arguments to filter ProductKits to count.
+     * @example
+     * // Count the number of ProductKits
+     * const count = await prisma.productKit.count({
+     *   where: {
+     *     // ... the filter for the ProductKits we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductKitCountArgs>(
+      args?: Subset<T, ProductKitCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductKitCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductKit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductKitAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductKitAggregateArgs>(args: Subset<T, ProductKitAggregateArgs>): Prisma.PrismaPromise<GetProductKitAggregateType<T>>
+
+    /**
+     * Group by ProductKit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductKitGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductKitGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductKitGroupByArgs['orderBy'] }
+        : { orderBy?: ProductKitGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductKitGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductKitGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductKit model
+   */
+  readonly fields: ProductKitFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductKit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductKitClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductKit model
+   */
+  interface ProductKitFieldRefs {
+    readonly id: FieldRef<"ProductKit", 'String'>
+    readonly name: FieldRef<"ProductKit", 'String'>
+    readonly description: FieldRef<"ProductKit", 'String'>
+    readonly products: FieldRef<"ProductKit", 'Json'>
+    readonly totalPrice: FieldRef<"ProductKit", 'Float'>
+    readonly currency: FieldRef<"ProductKit", 'String'>
+    readonly isActive: FieldRef<"ProductKit", 'Boolean'>
+    readonly createdAt: FieldRef<"ProductKit", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductKit", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductKit findUnique
+   */
+  export type ProductKitFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * Filter, which ProductKit to fetch.
+     */
+    where: ProductKitWhereUniqueInput
+  }
+
+  /**
+   * ProductKit findUniqueOrThrow
+   */
+  export type ProductKitFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * Filter, which ProductKit to fetch.
+     */
+    where: ProductKitWhereUniqueInput
+  }
+
+  /**
+   * ProductKit findFirst
+   */
+  export type ProductKitFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * Filter, which ProductKit to fetch.
+     */
+    where?: ProductKitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductKits to fetch.
+     */
+    orderBy?: ProductKitOrderByWithRelationInput | ProductKitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductKits.
+     */
+    cursor?: ProductKitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductKits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductKits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductKits.
+     */
+    distinct?: ProductKitScalarFieldEnum | ProductKitScalarFieldEnum[]
+  }
+
+  /**
+   * ProductKit findFirstOrThrow
+   */
+  export type ProductKitFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * Filter, which ProductKit to fetch.
+     */
+    where?: ProductKitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductKits to fetch.
+     */
+    orderBy?: ProductKitOrderByWithRelationInput | ProductKitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductKits.
+     */
+    cursor?: ProductKitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductKits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductKits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductKits.
+     */
+    distinct?: ProductKitScalarFieldEnum | ProductKitScalarFieldEnum[]
+  }
+
+  /**
+   * ProductKit findMany
+   */
+  export type ProductKitFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * Filter, which ProductKits to fetch.
+     */
+    where?: ProductKitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductKits to fetch.
+     */
+    orderBy?: ProductKitOrderByWithRelationInput | ProductKitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductKits.
+     */
+    cursor?: ProductKitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductKits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductKits.
+     */
+    skip?: number
+    distinct?: ProductKitScalarFieldEnum | ProductKitScalarFieldEnum[]
+  }
+
+  /**
+   * ProductKit create
+   */
+  export type ProductKitCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ProductKit.
+     */
+    data: XOR<ProductKitCreateInput, ProductKitUncheckedCreateInput>
+  }
+
+  /**
+   * ProductKit createMany
+   */
+  export type ProductKitCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductKits.
+     */
+    data: ProductKitCreateManyInput | ProductKitCreateManyInput[]
+  }
+
+  /**
+   * ProductKit createManyAndReturn
+   */
+  export type ProductKitCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductKits.
+     */
+    data: ProductKitCreateManyInput | ProductKitCreateManyInput[]
+  }
+
+  /**
+   * ProductKit update
+   */
+  export type ProductKitUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ProductKit.
+     */
+    data: XOR<ProductKitUpdateInput, ProductKitUncheckedUpdateInput>
+    /**
+     * Choose, which ProductKit to update.
+     */
+    where: ProductKitWhereUniqueInput
+  }
+
+  /**
+   * ProductKit updateMany
+   */
+  export type ProductKitUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductKits.
+     */
+    data: XOR<ProductKitUpdateManyMutationInput, ProductKitUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductKits to update
+     */
+    where?: ProductKitWhereInput
+    /**
+     * Limit how many ProductKits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductKit updateManyAndReturn
+   */
+  export type ProductKitUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductKits.
+     */
+    data: XOR<ProductKitUpdateManyMutationInput, ProductKitUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductKits to update
+     */
+    where?: ProductKitWhereInput
+    /**
+     * Limit how many ProductKits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductKit upsert
+   */
+  export type ProductKitUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ProductKit to update in case it exists.
+     */
+    where: ProductKitWhereUniqueInput
+    /**
+     * In case the ProductKit found by the `where` argument doesn't exist, create a new ProductKit with this data.
+     */
+    create: XOR<ProductKitCreateInput, ProductKitUncheckedCreateInput>
+    /**
+     * In case the ProductKit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductKitUpdateInput, ProductKitUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductKit delete
+   */
+  export type ProductKitDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+    /**
+     * Filter which ProductKit to delete.
+     */
+    where: ProductKitWhereUniqueInput
+  }
+
+  /**
+   * ProductKit deleteMany
+   */
+  export type ProductKitDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductKits to delete
+     */
+    where?: ProductKitWhereInput
+    /**
+     * Limit how many ProductKits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductKit without action
+   */
+  export type ProductKitDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductKit
+     */
+    select?: ProductKitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductKit
+     */
+    omit?: ProductKitOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Symptom
+   */
+
+  export type AggregateSymptom = {
+    _count: SymptomCountAggregateOutputType | null
+    _min: SymptomMinAggregateOutputType | null
+    _max: SymptomMaxAggregateOutputType | null
+  }
+
+  export type SymptomMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    category: string | null
+    severity: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    isActive: boolean | null
+  }
+
+  export type SymptomMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    category: string | null
+    severity: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    isActive: boolean | null
+  }
+
+  export type SymptomCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    category: number
+    severity: number
+    pathologies: number
+    createdAt: number
+    updatedAt: number
+    isActive: number
+    _all: number
+  }
+
+
+  export type SymptomMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    category?: true
+    severity?: true
+    createdAt?: true
+    updatedAt?: true
+    isActive?: true
+  }
+
+  export type SymptomMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    category?: true
+    severity?: true
+    createdAt?: true
+    updatedAt?: true
+    isActive?: true
+  }
+
+  export type SymptomCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    category?: true
+    severity?: true
+    pathologies?: true
+    createdAt?: true
+    updatedAt?: true
+    isActive?: true
+    _all?: true
+  }
+
+  export type SymptomAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Symptom to aggregate.
+     */
+    where?: SymptomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Symptoms to fetch.
+     */
+    orderBy?: SymptomOrderByWithRelationInput | SymptomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SymptomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Symptoms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Symptoms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Symptoms
+    **/
+    _count?: true | SymptomCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SymptomMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SymptomMaxAggregateInputType
+  }
+
+  export type GetSymptomAggregateType<T extends SymptomAggregateArgs> = {
+        [P in keyof T & keyof AggregateSymptom]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSymptom[P]>
+      : GetScalarType<T[P], AggregateSymptom[P]>
+  }
+
+
+
+
+  export type SymptomGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SymptomWhereInput
+    orderBy?: SymptomOrderByWithAggregationInput | SymptomOrderByWithAggregationInput[]
+    by: SymptomScalarFieldEnum[] | SymptomScalarFieldEnum
+    having?: SymptomScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SymptomCountAggregateInputType | true
+    _min?: SymptomMinAggregateInputType
+    _max?: SymptomMaxAggregateInputType
+  }
+
+  export type SymptomGroupByOutputType = {
+    id: string
+    name: string
+    description: string | null
+    category: string
+    severity: string
+    pathologies: JsonValue
+    createdAt: Date
+    updatedAt: Date
+    isActive: boolean
+    _count: SymptomCountAggregateOutputType | null
+    _min: SymptomMinAggregateOutputType | null
+    _max: SymptomMaxAggregateOutputType | null
+  }
+
+  type GetSymptomGroupByPayload<T extends SymptomGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SymptomGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SymptomGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SymptomGroupByOutputType[P]>
+            : GetScalarType<T[P], SymptomGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SymptomSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    severity?: boolean
+    pathologies?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }, ExtArgs["result"]["symptom"]>
+
+  export type SymptomSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    severity?: boolean
+    pathologies?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }, ExtArgs["result"]["symptom"]>
+
+  export type SymptomSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    severity?: boolean
+    pathologies?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }, ExtArgs["result"]["symptom"]>
+
+  export type SymptomSelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    severity?: boolean
+    pathologies?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    isActive?: boolean
+  }
+
+  export type SymptomOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "category" | "severity" | "pathologies" | "createdAt" | "updatedAt" | "isActive", ExtArgs["result"]["symptom"]>
+
+  export type $SymptomPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Symptom"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      description: string | null
+      category: string
+      severity: string
+      pathologies: Prisma.JsonValue
+      createdAt: Date
+      updatedAt: Date
+      isActive: boolean
+    }, ExtArgs["result"]["symptom"]>
+    composites: {}
+  }
+
+  type SymptomGetPayload<S extends boolean | null | undefined | SymptomDefaultArgs> = $Result.GetResult<Prisma.$SymptomPayload, S>
+
+  type SymptomCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SymptomFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SymptomCountAggregateInputType | true
+    }
+
+  export interface SymptomDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Symptom'], meta: { name: 'Symptom' } }
+    /**
+     * Find zero or one Symptom that matches the filter.
+     * @param {SymptomFindUniqueArgs} args - Arguments to find a Symptom
+     * @example
+     * // Get one Symptom
+     * const symptom = await prisma.symptom.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SymptomFindUniqueArgs>(args: SelectSubset<T, SymptomFindUniqueArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Symptom that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SymptomFindUniqueOrThrowArgs} args - Arguments to find a Symptom
+     * @example
+     * // Get one Symptom
+     * const symptom = await prisma.symptom.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SymptomFindUniqueOrThrowArgs>(args: SelectSubset<T, SymptomFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Symptom that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SymptomFindFirstArgs} args - Arguments to find a Symptom
+     * @example
+     * // Get one Symptom
+     * const symptom = await prisma.symptom.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SymptomFindFirstArgs>(args?: SelectSubset<T, SymptomFindFirstArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Symptom that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SymptomFindFirstOrThrowArgs} args - Arguments to find a Symptom
+     * @example
+     * // Get one Symptom
+     * const symptom = await prisma.symptom.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SymptomFindFirstOrThrowArgs>(args?: SelectSubset<T, SymptomFindFirstOrThrowArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Symptoms that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SymptomFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Symptoms
+     * const symptoms = await prisma.symptom.findMany()
+     * 
+     * // Get first 10 Symptoms
+     * const symptoms = await prisma.symptom.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const symptomWithIdOnly = await prisma.symptom.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SymptomFindManyArgs>(args?: SelectSubset<T, SymptomFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Symptom.
+     * @param {SymptomCreateArgs} args - Arguments to create a Symptom.
+     * @example
+     * // Create one Symptom
+     * const Symptom = await prisma.symptom.create({
+     *   data: {
+     *     // ... data to create a Symptom
+     *   }
+     * })
+     * 
+     */
+    create<T extends SymptomCreateArgs>(args: SelectSubset<T, SymptomCreateArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Symptoms.
+     * @param {SymptomCreateManyArgs} args - Arguments to create many Symptoms.
+     * @example
+     * // Create many Symptoms
+     * const symptom = await prisma.symptom.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SymptomCreateManyArgs>(args?: SelectSubset<T, SymptomCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Symptoms and returns the data saved in the database.
+     * @param {SymptomCreateManyAndReturnArgs} args - Arguments to create many Symptoms.
+     * @example
+     * // Create many Symptoms
+     * const symptom = await prisma.symptom.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Symptoms and only return the `id`
+     * const symptomWithIdOnly = await prisma.symptom.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SymptomCreateManyAndReturnArgs>(args?: SelectSubset<T, SymptomCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Symptom.
+     * @param {SymptomDeleteArgs} args - Arguments to delete one Symptom.
+     * @example
+     * // Delete one Symptom
+     * const Symptom = await prisma.symptom.delete({
+     *   where: {
+     *     // ... filter to delete one Symptom
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SymptomDeleteArgs>(args: SelectSubset<T, SymptomDeleteArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Symptom.
+     * @param {SymptomUpdateArgs} args - Arguments to update one Symptom.
+     * @example
+     * // Update one Symptom
+     * const symptom = await prisma.symptom.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SymptomUpdateArgs>(args: SelectSubset<T, SymptomUpdateArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Symptoms.
+     * @param {SymptomDeleteManyArgs} args - Arguments to filter Symptoms to delete.
+     * @example
+     * // Delete a few Symptoms
+     * const { count } = await prisma.symptom.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SymptomDeleteManyArgs>(args?: SelectSubset<T, SymptomDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Symptoms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SymptomUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Symptoms
+     * const symptom = await prisma.symptom.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SymptomUpdateManyArgs>(args: SelectSubset<T, SymptomUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Symptoms and returns the data updated in the database.
+     * @param {SymptomUpdateManyAndReturnArgs} args - Arguments to update many Symptoms.
+     * @example
+     * // Update many Symptoms
+     * const symptom = await prisma.symptom.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Symptoms and only return the `id`
+     * const symptomWithIdOnly = await prisma.symptom.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SymptomUpdateManyAndReturnArgs>(args: SelectSubset<T, SymptomUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Symptom.
+     * @param {SymptomUpsertArgs} args - Arguments to update or create a Symptom.
+     * @example
+     * // Update or create a Symptom
+     * const symptom = await prisma.symptom.upsert({
+     *   create: {
+     *     // ... data to create a Symptom
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Symptom we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SymptomUpsertArgs>(args: SelectSubset<T, SymptomUpsertArgs<ExtArgs>>): Prisma__SymptomClient<$Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Symptoms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SymptomCountArgs} args - Arguments to filter Symptoms to count.
+     * @example
+     * // Count the number of Symptoms
+     * const count = await prisma.symptom.count({
+     *   where: {
+     *     // ... the filter for the Symptoms we want to count
+     *   }
+     * })
+    **/
+    count<T extends SymptomCountArgs>(
+      args?: Subset<T, SymptomCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SymptomCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Symptom.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SymptomAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SymptomAggregateArgs>(args: Subset<T, SymptomAggregateArgs>): Prisma.PrismaPromise<GetSymptomAggregateType<T>>
+
+    /**
+     * Group by Symptom.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SymptomGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SymptomGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SymptomGroupByArgs['orderBy'] }
+        : { orderBy?: SymptomGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SymptomGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSymptomGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Symptom model
+   */
+  readonly fields: SymptomFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Symptom.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SymptomClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Symptom model
+   */
+  interface SymptomFieldRefs {
+    readonly id: FieldRef<"Symptom", 'String'>
+    readonly name: FieldRef<"Symptom", 'String'>
+    readonly description: FieldRef<"Symptom", 'String'>
+    readonly category: FieldRef<"Symptom", 'String'>
+    readonly severity: FieldRef<"Symptom", 'String'>
+    readonly pathologies: FieldRef<"Symptom", 'Json'>
+    readonly createdAt: FieldRef<"Symptom", 'DateTime'>
+    readonly updatedAt: FieldRef<"Symptom", 'DateTime'>
+    readonly isActive: FieldRef<"Symptom", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Symptom findUnique
+   */
+  export type SymptomFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * Filter, which Symptom to fetch.
+     */
+    where: SymptomWhereUniqueInput
+  }
+
+  /**
+   * Symptom findUniqueOrThrow
+   */
+  export type SymptomFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * Filter, which Symptom to fetch.
+     */
+    where: SymptomWhereUniqueInput
+  }
+
+  /**
+   * Symptom findFirst
+   */
+  export type SymptomFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * Filter, which Symptom to fetch.
+     */
+    where?: SymptomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Symptoms to fetch.
+     */
+    orderBy?: SymptomOrderByWithRelationInput | SymptomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Symptoms.
+     */
+    cursor?: SymptomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Symptoms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Symptoms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Symptoms.
+     */
+    distinct?: SymptomScalarFieldEnum | SymptomScalarFieldEnum[]
+  }
+
+  /**
+   * Symptom findFirstOrThrow
+   */
+  export type SymptomFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * Filter, which Symptom to fetch.
+     */
+    where?: SymptomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Symptoms to fetch.
+     */
+    orderBy?: SymptomOrderByWithRelationInput | SymptomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Symptoms.
+     */
+    cursor?: SymptomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Symptoms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Symptoms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Symptoms.
+     */
+    distinct?: SymptomScalarFieldEnum | SymptomScalarFieldEnum[]
+  }
+
+  /**
+   * Symptom findMany
+   */
+  export type SymptomFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * Filter, which Symptoms to fetch.
+     */
+    where?: SymptomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Symptoms to fetch.
+     */
+    orderBy?: SymptomOrderByWithRelationInput | SymptomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Symptoms.
+     */
+    cursor?: SymptomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Symptoms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Symptoms.
+     */
+    skip?: number
+    distinct?: SymptomScalarFieldEnum | SymptomScalarFieldEnum[]
+  }
+
+  /**
+   * Symptom create
+   */
+  export type SymptomCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Symptom.
+     */
+    data: XOR<SymptomCreateInput, SymptomUncheckedCreateInput>
+  }
+
+  /**
+   * Symptom createMany
+   */
+  export type SymptomCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Symptoms.
+     */
+    data: SymptomCreateManyInput | SymptomCreateManyInput[]
+  }
+
+  /**
+   * Symptom createManyAndReturn
+   */
+  export type SymptomCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * The data used to create many Symptoms.
+     */
+    data: SymptomCreateManyInput | SymptomCreateManyInput[]
+  }
+
+  /**
+   * Symptom update
+   */
+  export type SymptomUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Symptom.
+     */
+    data: XOR<SymptomUpdateInput, SymptomUncheckedUpdateInput>
+    /**
+     * Choose, which Symptom to update.
+     */
+    where: SymptomWhereUniqueInput
+  }
+
+  /**
+   * Symptom updateMany
+   */
+  export type SymptomUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Symptoms.
+     */
+    data: XOR<SymptomUpdateManyMutationInput, SymptomUncheckedUpdateManyInput>
+    /**
+     * Filter which Symptoms to update
+     */
+    where?: SymptomWhereInput
+    /**
+     * Limit how many Symptoms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Symptom updateManyAndReturn
+   */
+  export type SymptomUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * The data used to update Symptoms.
+     */
+    data: XOR<SymptomUpdateManyMutationInput, SymptomUncheckedUpdateManyInput>
+    /**
+     * Filter which Symptoms to update
+     */
+    where?: SymptomWhereInput
+    /**
+     * Limit how many Symptoms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Symptom upsert
+   */
+  export type SymptomUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Symptom to update in case it exists.
+     */
+    where: SymptomWhereUniqueInput
+    /**
+     * In case the Symptom found by the `where` argument doesn't exist, create a new Symptom with this data.
+     */
+    create: XOR<SymptomCreateInput, SymptomUncheckedCreateInput>
+    /**
+     * In case the Symptom was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SymptomUpdateInput, SymptomUncheckedUpdateInput>
+  }
+
+  /**
+   * Symptom delete
+   */
+  export type SymptomDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+    /**
+     * Filter which Symptom to delete.
+     */
+    where: SymptomWhereUniqueInput
+  }
+
+  /**
+   * Symptom deleteMany
+   */
+  export type SymptomDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Symptoms to delete
+     */
+    where?: SymptomWhereInput
+    /**
+     * Limit how many Symptoms to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Symptom without action
+   */
+  export type SymptomDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Symptom
+     */
+    select?: SymptomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Symptom
+     */
+    omit?: SymptomOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -13172,9 +20205,18 @@ export namespace Prisma {
     profileImage: 'profileImage',
     createdAt: 'createdAt',
     lastLogin: 'lastLogin',
+    isActive: 'isActive',
+    role: 'role',
     prefLang: 'prefLang',
     prefEmail: 'prefEmail',
-    prefNotif: 'prefNotif'
+    prefNotif: 'prefNotif',
+    prefTheme: 'prefTheme',
+    loginAttempts: 'loginAttempts',
+    lockedUntil: 'lockedUntil',
+    passwordChangedAt: 'passwordChangedAt',
+    lastPasswordReset: 'lastPasswordReset',
+    twoFactorEnabled: 'twoFactorEnabled',
+    twoFactorSecret: 'twoFactorSecret'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -13280,6 +20322,46 @@ export namespace Prisma {
   export type LikeScalarFieldEnum = (typeof LikeScalarFieldEnum)[keyof typeof LikeScalarFieldEnum]
 
 
+  export const UploadedFileScalarFieldEnum: {
+    id: 'id',
+    filename: 'filename',
+    originalName: 'originalName',
+    mimeType: 'mimeType',
+    size: 'size',
+    path: 'path',
+    url: 'url',
+    userId: 'userId',
+    createdAt: 'createdAt'
+  };
+
+  export type UploadedFileScalarFieldEnum = (typeof UploadedFileScalarFieldEnum)[keyof typeof UploadedFileScalarFieldEnum]
+
+
+  export const SystemLogScalarFieldEnum: {
+    id: 'id',
+    level: 'level',
+    message: 'message',
+    context: 'context',
+    timestamp: 'timestamp',
+    userId: 'userId'
+  };
+
+  export type SystemLogScalarFieldEnum = (typeof SystemLogScalarFieldEnum)[keyof typeof SystemLogScalarFieldEnum]
+
+
+  export const APIMetricScalarFieldEnum: {
+    id: 'id',
+    endpoint: 'endpoint',
+    method: 'method',
+    responseTime: 'responseTime',
+    statusCode: 'statusCode',
+    userId: 'userId',
+    timestamp: 'timestamp'
+  };
+
+  export type APIMetricScalarFieldEnum = (typeof APIMetricScalarFieldEnum)[keyof typeof APIMetricScalarFieldEnum]
+
+
   export const ProductScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -13296,6 +20378,53 @@ export namespace Prisma {
   export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
 
 
+  export const PathologyScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    symptoms: 'symptoms',
+    category: 'category',
+    severity: 'severity',
+    productKitId: 'productKitId',
+    advice: 'advice',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    isActive: 'isActive'
+  };
+
+  export type PathologyScalarFieldEnum = (typeof PathologyScalarFieldEnum)[keyof typeof PathologyScalarFieldEnum]
+
+
+  export const ProductKitScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    products: 'products',
+    totalPrice: 'totalPrice',
+    currency: 'currency',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductKitScalarFieldEnum = (typeof ProductKitScalarFieldEnum)[keyof typeof ProductKitScalarFieldEnum]
+
+
+  export const SymptomScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    category: 'category',
+    severity: 'severity',
+    pathologies: 'pathologies',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    isActive: 'isActive'
+  };
+
+  export type SymptomScalarFieldEnum = (typeof SymptomScalarFieldEnum)[keyof typeof SymptomScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -13309,6 +20438,14 @@ export namespace Prisma {
   };
 
   export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const NullsOrder: {
@@ -13363,6 +20500,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'UserRole'
+   */
+  export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -13405,9 +20549,18 @@ export namespace Prisma {
     profileImage?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     lastLogin?: DateTimeFilter<"User"> | Date | string
+    isActive?: BoolFilter<"User"> | boolean
+    role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     prefLang?: StringFilter<"User"> | string
     prefEmail?: BoolFilter<"User"> | boolean
     prefNotif?: BoolFilter<"User"> | boolean
+    prefTheme?: StringFilter<"User"> | string
+    loginAttempts?: IntFilter<"User"> | number
+    lockedUntil?: DateTimeNullableFilter<"User"> | Date | string | null
+    passwordChangedAt?: DateTimeFilter<"User"> | Date | string
+    lastPasswordReset?: DateTimeNullableFilter<"User"> | Date | string | null
+    twoFactorEnabled?: BoolFilter<"User"> | boolean
+    twoFactorSecret?: StringNullableFilter<"User"> | string | null
     orders?: OrderListRelationFilter
     messages?: MessageListRelationFilter
     bilans?: BilanListRelationFilter
@@ -13426,9 +20579,18 @@ export namespace Prisma {
     profileImage?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
+    isActive?: SortOrder
+    role?: SortOrder
     prefLang?: SortOrder
     prefEmail?: SortOrder
     prefNotif?: SortOrder
+    prefTheme?: SortOrder
+    loginAttempts?: SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    passwordChangedAt?: SortOrder
+    lastPasswordReset?: SortOrderInput | SortOrder
+    twoFactorEnabled?: SortOrder
+    twoFactorSecret?: SortOrderInput | SortOrder
     orders?: OrderOrderByRelationAggregateInput
     messages?: MessageOrderByRelationAggregateInput
     bilans?: BilanOrderByRelationAggregateInput
@@ -13450,9 +20612,18 @@ export namespace Prisma {
     profileImage?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     lastLogin?: DateTimeFilter<"User"> | Date | string
+    isActive?: BoolFilter<"User"> | boolean
+    role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     prefLang?: StringFilter<"User"> | string
     prefEmail?: BoolFilter<"User"> | boolean
     prefNotif?: BoolFilter<"User"> | boolean
+    prefTheme?: StringFilter<"User"> | string
+    loginAttempts?: IntFilter<"User"> | number
+    lockedUntil?: DateTimeNullableFilter<"User"> | Date | string | null
+    passwordChangedAt?: DateTimeFilter<"User"> | Date | string
+    lastPasswordReset?: DateTimeNullableFilter<"User"> | Date | string | null
+    twoFactorEnabled?: BoolFilter<"User"> | boolean
+    twoFactorSecret?: StringNullableFilter<"User"> | string | null
     orders?: OrderListRelationFilter
     messages?: MessageListRelationFilter
     bilans?: BilanListRelationFilter
@@ -13471,12 +20642,23 @@ export namespace Prisma {
     profileImage?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
+    isActive?: SortOrder
+    role?: SortOrder
     prefLang?: SortOrder
     prefEmail?: SortOrder
     prefNotif?: SortOrder
+    prefTheme?: SortOrder
+    loginAttempts?: SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    passwordChangedAt?: SortOrder
+    lastPasswordReset?: SortOrderInput | SortOrder
+    twoFactorEnabled?: SortOrder
+    twoFactorSecret?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
+    _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
+    _sum?: UserSumOrderByAggregateInput
   }
 
   export type UserScalarWhereWithAggregatesInput = {
@@ -13491,9 +20673,18 @@ export namespace Prisma {
     profileImage?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     lastLogin?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    isActive?: BoolWithAggregatesFilter<"User"> | boolean
+    role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
     prefLang?: StringWithAggregatesFilter<"User"> | string
     prefEmail?: BoolWithAggregatesFilter<"User"> | boolean
     prefNotif?: BoolWithAggregatesFilter<"User"> | boolean
+    prefTheme?: StringWithAggregatesFilter<"User"> | string
+    loginAttempts?: IntWithAggregatesFilter<"User"> | number
+    lockedUntil?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    passwordChangedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    lastPasswordReset?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    twoFactorEnabled?: BoolWithAggregatesFilter<"User"> | boolean
+    twoFactorSecret?: StringNullableWithAggregatesFilter<"User"> | string | null
   }
 
   export type OrderItemWhereInput = {
@@ -14019,6 +21210,201 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Like"> | Date | string
   }
 
+  export type UploadedFileWhereInput = {
+    AND?: UploadedFileWhereInput | UploadedFileWhereInput[]
+    OR?: UploadedFileWhereInput[]
+    NOT?: UploadedFileWhereInput | UploadedFileWhereInput[]
+    id?: StringFilter<"UploadedFile"> | string
+    filename?: StringFilter<"UploadedFile"> | string
+    originalName?: StringFilter<"UploadedFile"> | string
+    mimeType?: StringFilter<"UploadedFile"> | string
+    size?: IntFilter<"UploadedFile"> | number
+    path?: StringFilter<"UploadedFile"> | string
+    url?: StringFilter<"UploadedFile"> | string
+    userId?: StringNullableFilter<"UploadedFile"> | string | null
+    createdAt?: DateTimeFilter<"UploadedFile"> | Date | string
+  }
+
+  export type UploadedFileOrderByWithRelationInput = {
+    id?: SortOrder
+    filename?: SortOrder
+    originalName?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    path?: SortOrder
+    url?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UploadedFileWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: UploadedFileWhereInput | UploadedFileWhereInput[]
+    OR?: UploadedFileWhereInput[]
+    NOT?: UploadedFileWhereInput | UploadedFileWhereInput[]
+    filename?: StringFilter<"UploadedFile"> | string
+    originalName?: StringFilter<"UploadedFile"> | string
+    mimeType?: StringFilter<"UploadedFile"> | string
+    size?: IntFilter<"UploadedFile"> | number
+    path?: StringFilter<"UploadedFile"> | string
+    url?: StringFilter<"UploadedFile"> | string
+    userId?: StringNullableFilter<"UploadedFile"> | string | null
+    createdAt?: DateTimeFilter<"UploadedFile"> | Date | string
+  }, "id">
+
+  export type UploadedFileOrderByWithAggregationInput = {
+    id?: SortOrder
+    filename?: SortOrder
+    originalName?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    path?: SortOrder
+    url?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: UploadedFileCountOrderByAggregateInput
+    _avg?: UploadedFileAvgOrderByAggregateInput
+    _max?: UploadedFileMaxOrderByAggregateInput
+    _min?: UploadedFileMinOrderByAggregateInput
+    _sum?: UploadedFileSumOrderByAggregateInput
+  }
+
+  export type UploadedFileScalarWhereWithAggregatesInput = {
+    AND?: UploadedFileScalarWhereWithAggregatesInput | UploadedFileScalarWhereWithAggregatesInput[]
+    OR?: UploadedFileScalarWhereWithAggregatesInput[]
+    NOT?: UploadedFileScalarWhereWithAggregatesInput | UploadedFileScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UploadedFile"> | string
+    filename?: StringWithAggregatesFilter<"UploadedFile"> | string
+    originalName?: StringWithAggregatesFilter<"UploadedFile"> | string
+    mimeType?: StringWithAggregatesFilter<"UploadedFile"> | string
+    size?: IntWithAggregatesFilter<"UploadedFile"> | number
+    path?: StringWithAggregatesFilter<"UploadedFile"> | string
+    url?: StringWithAggregatesFilter<"UploadedFile"> | string
+    userId?: StringNullableWithAggregatesFilter<"UploadedFile"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"UploadedFile"> | Date | string
+  }
+
+  export type SystemLogWhereInput = {
+    AND?: SystemLogWhereInput | SystemLogWhereInput[]
+    OR?: SystemLogWhereInput[]
+    NOT?: SystemLogWhereInput | SystemLogWhereInput[]
+    id?: StringFilter<"SystemLog"> | string
+    level?: StringFilter<"SystemLog"> | string
+    message?: StringFilter<"SystemLog"> | string
+    context?: JsonNullableFilter<"SystemLog">
+    timestamp?: DateTimeFilter<"SystemLog"> | Date | string
+    userId?: StringNullableFilter<"SystemLog"> | string | null
+  }
+
+  export type SystemLogOrderByWithRelationInput = {
+    id?: SortOrder
+    level?: SortOrder
+    message?: SortOrder
+    context?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrderInput | SortOrder
+  }
+
+  export type SystemLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SystemLogWhereInput | SystemLogWhereInput[]
+    OR?: SystemLogWhereInput[]
+    NOT?: SystemLogWhereInput | SystemLogWhereInput[]
+    level?: StringFilter<"SystemLog"> | string
+    message?: StringFilter<"SystemLog"> | string
+    context?: JsonNullableFilter<"SystemLog">
+    timestamp?: DateTimeFilter<"SystemLog"> | Date | string
+    userId?: StringNullableFilter<"SystemLog"> | string | null
+  }, "id">
+
+  export type SystemLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    level?: SortOrder
+    message?: SortOrder
+    context?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    _count?: SystemLogCountOrderByAggregateInput
+    _max?: SystemLogMaxOrderByAggregateInput
+    _min?: SystemLogMinOrderByAggregateInput
+  }
+
+  export type SystemLogScalarWhereWithAggregatesInput = {
+    AND?: SystemLogScalarWhereWithAggregatesInput | SystemLogScalarWhereWithAggregatesInput[]
+    OR?: SystemLogScalarWhereWithAggregatesInput[]
+    NOT?: SystemLogScalarWhereWithAggregatesInput | SystemLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SystemLog"> | string
+    level?: StringWithAggregatesFilter<"SystemLog"> | string
+    message?: StringWithAggregatesFilter<"SystemLog"> | string
+    context?: JsonNullableWithAggregatesFilter<"SystemLog">
+    timestamp?: DateTimeWithAggregatesFilter<"SystemLog"> | Date | string
+    userId?: StringNullableWithAggregatesFilter<"SystemLog"> | string | null
+  }
+
+  export type APIMetricWhereInput = {
+    AND?: APIMetricWhereInput | APIMetricWhereInput[]
+    OR?: APIMetricWhereInput[]
+    NOT?: APIMetricWhereInput | APIMetricWhereInput[]
+    id?: StringFilter<"APIMetric"> | string
+    endpoint?: StringFilter<"APIMetric"> | string
+    method?: StringFilter<"APIMetric"> | string
+    responseTime?: IntFilter<"APIMetric"> | number
+    statusCode?: IntFilter<"APIMetric"> | number
+    userId?: StringNullableFilter<"APIMetric"> | string | null
+    timestamp?: DateTimeFilter<"APIMetric"> | Date | string
+  }
+
+  export type APIMetricOrderByWithRelationInput = {
+    id?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    responseTime?: SortOrder
+    statusCode?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type APIMetricWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: APIMetricWhereInput | APIMetricWhereInput[]
+    OR?: APIMetricWhereInput[]
+    NOT?: APIMetricWhereInput | APIMetricWhereInput[]
+    endpoint?: StringFilter<"APIMetric"> | string
+    method?: StringFilter<"APIMetric"> | string
+    responseTime?: IntFilter<"APIMetric"> | number
+    statusCode?: IntFilter<"APIMetric"> | number
+    userId?: StringNullableFilter<"APIMetric"> | string | null
+    timestamp?: DateTimeFilter<"APIMetric"> | Date | string
+  }, "id">
+
+  export type APIMetricOrderByWithAggregationInput = {
+    id?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    responseTime?: SortOrder
+    statusCode?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    _count?: APIMetricCountOrderByAggregateInput
+    _avg?: APIMetricAvgOrderByAggregateInput
+    _max?: APIMetricMaxOrderByAggregateInput
+    _min?: APIMetricMinOrderByAggregateInput
+    _sum?: APIMetricSumOrderByAggregateInput
+  }
+
+  export type APIMetricScalarWhereWithAggregatesInput = {
+    AND?: APIMetricScalarWhereWithAggregatesInput | APIMetricScalarWhereWithAggregatesInput[]
+    OR?: APIMetricScalarWhereWithAggregatesInput[]
+    NOT?: APIMetricScalarWhereWithAggregatesInput | APIMetricScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"APIMetric"> | string
+    endpoint?: StringWithAggregatesFilter<"APIMetric"> | string
+    method?: StringWithAggregatesFilter<"APIMetric"> | string
+    responseTime?: IntWithAggregatesFilter<"APIMetric"> | number
+    statusCode?: IntWithAggregatesFilter<"APIMetric"> | number
+    userId?: StringNullableWithAggregatesFilter<"APIMetric"> | string | null
+    timestamp?: DateTimeWithAggregatesFilter<"APIMetric"> | Date | string
+  }
+
   export type ProductWhereInput = {
     AND?: ProductWhereInput | ProductWhereInput[]
     OR?: ProductWhereInput[]
@@ -14101,6 +21487,234 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
   }
 
+  export type PathologyWhereInput = {
+    AND?: PathologyWhereInput | PathologyWhereInput[]
+    OR?: PathologyWhereInput[]
+    NOT?: PathologyWhereInput | PathologyWhereInput[]
+    id?: StringFilter<"Pathology"> | string
+    name?: StringFilter<"Pathology"> | string
+    description?: StringNullableFilter<"Pathology"> | string | null
+    symptoms?: JsonFilter<"Pathology">
+    category?: StringFilter<"Pathology"> | string
+    severity?: StringFilter<"Pathology"> | string
+    productKitId?: StringNullableFilter<"Pathology"> | string | null
+    advice?: JsonFilter<"Pathology">
+    createdAt?: DateTimeFilter<"Pathology"> | Date | string
+    updatedAt?: DateTimeFilter<"Pathology"> | Date | string
+    isActive?: BoolFilter<"Pathology"> | boolean
+  }
+
+  export type PathologyOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    symptoms?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    productKitId?: SortOrderInput | SortOrder
+    advice?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+  }
+
+  export type PathologyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PathologyWhereInput | PathologyWhereInput[]
+    OR?: PathologyWhereInput[]
+    NOT?: PathologyWhereInput | PathologyWhereInput[]
+    name?: StringFilter<"Pathology"> | string
+    description?: StringNullableFilter<"Pathology"> | string | null
+    symptoms?: JsonFilter<"Pathology">
+    category?: StringFilter<"Pathology"> | string
+    severity?: StringFilter<"Pathology"> | string
+    productKitId?: StringNullableFilter<"Pathology"> | string | null
+    advice?: JsonFilter<"Pathology">
+    createdAt?: DateTimeFilter<"Pathology"> | Date | string
+    updatedAt?: DateTimeFilter<"Pathology"> | Date | string
+    isActive?: BoolFilter<"Pathology"> | boolean
+  }, "id">
+
+  export type PathologyOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    symptoms?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    productKitId?: SortOrderInput | SortOrder
+    advice?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+    _count?: PathologyCountOrderByAggregateInput
+    _max?: PathologyMaxOrderByAggregateInput
+    _min?: PathologyMinOrderByAggregateInput
+  }
+
+  export type PathologyScalarWhereWithAggregatesInput = {
+    AND?: PathologyScalarWhereWithAggregatesInput | PathologyScalarWhereWithAggregatesInput[]
+    OR?: PathologyScalarWhereWithAggregatesInput[]
+    NOT?: PathologyScalarWhereWithAggregatesInput | PathologyScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Pathology"> | string
+    name?: StringWithAggregatesFilter<"Pathology"> | string
+    description?: StringNullableWithAggregatesFilter<"Pathology"> | string | null
+    symptoms?: JsonWithAggregatesFilter<"Pathology">
+    category?: StringWithAggregatesFilter<"Pathology"> | string
+    severity?: StringWithAggregatesFilter<"Pathology"> | string
+    productKitId?: StringNullableWithAggregatesFilter<"Pathology"> | string | null
+    advice?: JsonWithAggregatesFilter<"Pathology">
+    createdAt?: DateTimeWithAggregatesFilter<"Pathology"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Pathology"> | Date | string
+    isActive?: BoolWithAggregatesFilter<"Pathology"> | boolean
+  }
+
+  export type ProductKitWhereInput = {
+    AND?: ProductKitWhereInput | ProductKitWhereInput[]
+    OR?: ProductKitWhereInput[]
+    NOT?: ProductKitWhereInput | ProductKitWhereInput[]
+    id?: StringFilter<"ProductKit"> | string
+    name?: StringFilter<"ProductKit"> | string
+    description?: StringNullableFilter<"ProductKit"> | string | null
+    products?: JsonFilter<"ProductKit">
+    totalPrice?: FloatFilter<"ProductKit"> | number
+    currency?: StringFilter<"ProductKit"> | string
+    isActive?: BoolFilter<"ProductKit"> | boolean
+    createdAt?: DateTimeFilter<"ProductKit"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductKit"> | Date | string
+  }
+
+  export type ProductKitOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    products?: SortOrder
+    totalPrice?: SortOrder
+    currency?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductKitWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ProductKitWhereInput | ProductKitWhereInput[]
+    OR?: ProductKitWhereInput[]
+    NOT?: ProductKitWhereInput | ProductKitWhereInput[]
+    name?: StringFilter<"ProductKit"> | string
+    description?: StringNullableFilter<"ProductKit"> | string | null
+    products?: JsonFilter<"ProductKit">
+    totalPrice?: FloatFilter<"ProductKit"> | number
+    currency?: StringFilter<"ProductKit"> | string
+    isActive?: BoolFilter<"ProductKit"> | boolean
+    createdAt?: DateTimeFilter<"ProductKit"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductKit"> | Date | string
+  }, "id">
+
+  export type ProductKitOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    products?: SortOrder
+    totalPrice?: SortOrder
+    currency?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductKitCountOrderByAggregateInput
+    _avg?: ProductKitAvgOrderByAggregateInput
+    _max?: ProductKitMaxOrderByAggregateInput
+    _min?: ProductKitMinOrderByAggregateInput
+    _sum?: ProductKitSumOrderByAggregateInput
+  }
+
+  export type ProductKitScalarWhereWithAggregatesInput = {
+    AND?: ProductKitScalarWhereWithAggregatesInput | ProductKitScalarWhereWithAggregatesInput[]
+    OR?: ProductKitScalarWhereWithAggregatesInput[]
+    NOT?: ProductKitScalarWhereWithAggregatesInput | ProductKitScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProductKit"> | string
+    name?: StringWithAggregatesFilter<"ProductKit"> | string
+    description?: StringNullableWithAggregatesFilter<"ProductKit"> | string | null
+    products?: JsonWithAggregatesFilter<"ProductKit">
+    totalPrice?: FloatWithAggregatesFilter<"ProductKit"> | number
+    currency?: StringWithAggregatesFilter<"ProductKit"> | string
+    isActive?: BoolWithAggregatesFilter<"ProductKit"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"ProductKit"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductKit"> | Date | string
+  }
+
+  export type SymptomWhereInput = {
+    AND?: SymptomWhereInput | SymptomWhereInput[]
+    OR?: SymptomWhereInput[]
+    NOT?: SymptomWhereInput | SymptomWhereInput[]
+    id?: StringFilter<"Symptom"> | string
+    name?: StringFilter<"Symptom"> | string
+    description?: StringNullableFilter<"Symptom"> | string | null
+    category?: StringFilter<"Symptom"> | string
+    severity?: StringFilter<"Symptom"> | string
+    pathologies?: JsonFilter<"Symptom">
+    createdAt?: DateTimeFilter<"Symptom"> | Date | string
+    updatedAt?: DateTimeFilter<"Symptom"> | Date | string
+    isActive?: BoolFilter<"Symptom"> | boolean
+  }
+
+  export type SymptomOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    pathologies?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+  }
+
+  export type SymptomWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SymptomWhereInput | SymptomWhereInput[]
+    OR?: SymptomWhereInput[]
+    NOT?: SymptomWhereInput | SymptomWhereInput[]
+    name?: StringFilter<"Symptom"> | string
+    description?: StringNullableFilter<"Symptom"> | string | null
+    category?: StringFilter<"Symptom"> | string
+    severity?: StringFilter<"Symptom"> | string
+    pathologies?: JsonFilter<"Symptom">
+    createdAt?: DateTimeFilter<"Symptom"> | Date | string
+    updatedAt?: DateTimeFilter<"Symptom"> | Date | string
+    isActive?: BoolFilter<"Symptom"> | boolean
+  }, "id">
+
+  export type SymptomOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    pathologies?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+    _count?: SymptomCountOrderByAggregateInput
+    _max?: SymptomMaxOrderByAggregateInput
+    _min?: SymptomMinOrderByAggregateInput
+  }
+
+  export type SymptomScalarWhereWithAggregatesInput = {
+    AND?: SymptomScalarWhereWithAggregatesInput | SymptomScalarWhereWithAggregatesInput[]
+    OR?: SymptomScalarWhereWithAggregatesInput[]
+    NOT?: SymptomScalarWhereWithAggregatesInput | SymptomScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Symptom"> | string
+    name?: StringWithAggregatesFilter<"Symptom"> | string
+    description?: StringNullableWithAggregatesFilter<"Symptom"> | string | null
+    category?: StringWithAggregatesFilter<"Symptom"> | string
+    severity?: StringWithAggregatesFilter<"Symptom"> | string
+    pathologies?: JsonWithAggregatesFilter<"Symptom">
+    createdAt?: DateTimeWithAggregatesFilter<"Symptom"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Symptom"> | Date | string
+    isActive?: BoolWithAggregatesFilter<"Symptom"> | boolean
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -14110,9 +21724,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderCreateNestedManyWithoutUserInput
     messages?: MessageCreateNestedManyWithoutUserInput
     bilans?: BilanCreateNestedManyWithoutUserInput
@@ -14131,9 +21754,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     messages?: MessageUncheckedCreateNestedManyWithoutUserInput
     bilans?: BilanUncheckedCreateNestedManyWithoutUserInput
@@ -14152,9 +21784,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUpdateManyWithoutUserNestedInput
     messages?: MessageUpdateManyWithoutUserNestedInput
     bilans?: BilanUpdateManyWithoutUserNestedInput
@@ -14173,9 +21814,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     messages?: MessageUncheckedUpdateManyWithoutUserNestedInput
     bilans?: BilanUncheckedUpdateManyWithoutUserNestedInput
@@ -14194,9 +21844,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -14208,9 +21867,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -14222,9 +21890,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type OrderItemCreateInput = {
@@ -14760,6 +22437,223 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UploadedFileCreateInput = {
+    id?: string
+    filename: string
+    originalName: string
+    mimeType: string
+    size: number
+    path: string
+    url: string
+    userId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UploadedFileUncheckedCreateInput = {
+    id?: string
+    filename: string
+    originalName: string
+    mimeType: string
+    size: number
+    path: string
+    url: string
+    userId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UploadedFileUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    originalName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    path?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedFileUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    originalName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    path?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedFileCreateManyInput = {
+    id?: string
+    filename: string
+    originalName: string
+    mimeType: string
+    size: number
+    path: string
+    url: string
+    userId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UploadedFileUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    originalName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    path?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedFileUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    originalName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    path?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemLogCreateInput = {
+    id?: string
+    level: string
+    message: string
+    context?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    userId?: string | null
+  }
+
+  export type SystemLogUncheckedCreateInput = {
+    id?: string
+    level: string
+    message: string
+    context?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    userId?: string | null
+  }
+
+  export type SystemLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    context?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type SystemLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    context?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type SystemLogCreateManyInput = {
+    id?: string
+    level: string
+    message: string
+    context?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    userId?: string | null
+  }
+
+  export type SystemLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    context?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type SystemLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    context?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type APIMetricCreateInput = {
+    id?: string
+    endpoint: string
+    method: string
+    responseTime: number
+    statusCode: number
+    userId?: string | null
+    timestamp?: Date | string
+  }
+
+  export type APIMetricUncheckedCreateInput = {
+    id?: string
+    endpoint: string
+    method: string
+    responseTime: number
+    statusCode: number
+    userId?: string | null
+    timestamp?: Date | string
+  }
+
+  export type APIMetricUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    endpoint?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    responseTime?: IntFieldUpdateOperationsInput | number
+    statusCode?: IntFieldUpdateOperationsInput | number
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type APIMetricUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    endpoint?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    responseTime?: IntFieldUpdateOperationsInput | number
+    statusCode?: IntFieldUpdateOperationsInput | number
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type APIMetricCreateManyInput = {
+    id?: string
+    endpoint: string
+    method: string
+    responseTime: number
+    statusCode: number
+    userId?: string | null
+    timestamp?: Date | string
+  }
+
+  export type APIMetricUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    endpoint?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    responseTime?: IntFieldUpdateOperationsInput | number
+    statusCode?: IntFieldUpdateOperationsInput | number
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type APIMetricUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    endpoint?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    responseTime?: IntFieldUpdateOperationsInput | number
+    statusCode?: IntFieldUpdateOperationsInput | number
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProductCreateInput = {
     id?: string
     name: string
@@ -14855,6 +22749,272 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PathologyCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    symptoms: JsonNullValueInput | InputJsonValue
+    category: string
+    severity: string
+    productKitId?: string | null
+    advice: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isActive?: boolean
+  }
+
+  export type PathologyUncheckedCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    symptoms: JsonNullValueInput | InputJsonValue
+    category: string
+    severity: string
+    productKitId?: string | null
+    advice: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isActive?: boolean
+  }
+
+  export type PathologyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    symptoms?: JsonNullValueInput | InputJsonValue
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    productKitId?: NullableStringFieldUpdateOperationsInput | string | null
+    advice?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type PathologyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    symptoms?: JsonNullValueInput | InputJsonValue
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    productKitId?: NullableStringFieldUpdateOperationsInput | string | null
+    advice?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type PathologyCreateManyInput = {
+    id?: string
+    name: string
+    description?: string | null
+    symptoms: JsonNullValueInput | InputJsonValue
+    category: string
+    severity: string
+    productKitId?: string | null
+    advice: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isActive?: boolean
+  }
+
+  export type PathologyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    symptoms?: JsonNullValueInput | InputJsonValue
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    productKitId?: NullableStringFieldUpdateOperationsInput | string | null
+    advice?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type PathologyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    symptoms?: JsonNullValueInput | InputJsonValue
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    productKitId?: NullableStringFieldUpdateOperationsInput | string | null
+    advice?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ProductKitCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    products: JsonNullValueInput | InputJsonValue
+    totalPrice: number
+    currency?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductKitUncheckedCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    products: JsonNullValueInput | InputJsonValue
+    totalPrice: number
+    currency?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductKitUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: JsonNullValueInput | InputJsonValue
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductKitUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: JsonNullValueInput | InputJsonValue
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductKitCreateManyInput = {
+    id?: string
+    name: string
+    description?: string | null
+    products: JsonNullValueInput | InputJsonValue
+    totalPrice: number
+    currency?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductKitUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: JsonNullValueInput | InputJsonValue
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductKitUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: JsonNullValueInput | InputJsonValue
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SymptomCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    severity: string
+    pathologies: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isActive?: boolean
+  }
+
+  export type SymptomUncheckedCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    severity: string
+    pathologies: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isActive?: boolean
+  }
+
+  export type SymptomUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    pathologies?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type SymptomUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    pathologies?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type SymptomCreateManyInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    severity: string
+    pathologies: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isActive?: boolean
+  }
+
+  export type SymptomUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    pathologies?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type SymptomUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    pathologies?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -14897,6 +23057,35 @@ export namespace Prisma {
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type EnumUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
+    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type OrderListRelationFilter = {
@@ -14983,9 +23172,22 @@ export namespace Prisma {
     profileImage?: SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
+    isActive?: SortOrder
+    role?: SortOrder
     prefLang?: SortOrder
     prefEmail?: SortOrder
     prefNotif?: SortOrder
+    prefTheme?: SortOrder
+    loginAttempts?: SortOrder
+    lockedUntil?: SortOrder
+    passwordChangedAt?: SortOrder
+    lastPasswordReset?: SortOrder
+    twoFactorEnabled?: SortOrder
+    twoFactorSecret?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    loginAttempts?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -14997,9 +23199,18 @@ export namespace Prisma {
     profileImage?: SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
+    isActive?: SortOrder
+    role?: SortOrder
     prefLang?: SortOrder
     prefEmail?: SortOrder
     prefNotif?: SortOrder
+    prefTheme?: SortOrder
+    loginAttempts?: SortOrder
+    lockedUntil?: SortOrder
+    passwordChangedAt?: SortOrder
+    lastPasswordReset?: SortOrder
+    twoFactorEnabled?: SortOrder
+    twoFactorSecret?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -15011,9 +23222,22 @@ export namespace Prisma {
     profileImage?: SortOrder
     createdAt?: SortOrder
     lastLogin?: SortOrder
+    isActive?: SortOrder
+    role?: SortOrder
     prefLang?: SortOrder
     prefEmail?: SortOrder
     prefNotif?: SortOrder
+    prefTheme?: SortOrder
+    loginAttempts?: SortOrder
+    lockedUntil?: SortOrder
+    passwordChangedAt?: SortOrder
+    lastPasswordReset?: SortOrder
+    twoFactorEnabled?: SortOrder
+    twoFactorSecret?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    loginAttempts?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -15072,7 +23296,17 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type IntFilter<$PrismaModel = never> = {
+  export type EnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
+    not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserRoleFilter<$PrismaModel>
+    _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
     notIn?: number[]
@@ -15080,7 +23314,26 @@ export namespace Prisma {
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type OrderScalarRelationFilter = {
@@ -15126,22 +23379,6 @@ export namespace Prisma {
 
   export type OrderItemSumOrderByAggregateInput = {
     quantity?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type IntNullableFilter<$PrismaModel = never> = {
@@ -15248,17 +23485,6 @@ export namespace Prisma {
     timestamp?: SortOrder
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type BilanCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -15296,20 +23522,6 @@ export namespace Prisma {
     notes?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
   export type JsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -15467,6 +23679,154 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type UploadedFileCountOrderByAggregateInput = {
+    id?: SortOrder
+    filename?: SortOrder
+    originalName?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    path?: SortOrder
+    url?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UploadedFileAvgOrderByAggregateInput = {
+    size?: SortOrder
+  }
+
+  export type UploadedFileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    filename?: SortOrder
+    originalName?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    path?: SortOrder
+    url?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UploadedFileMinOrderByAggregateInput = {
+    id?: SortOrder
+    filename?: SortOrder
+    originalName?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    path?: SortOrder
+    url?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UploadedFileSumOrderByAggregateInput = {
+    size?: SortOrder
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type SystemLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    level?: SortOrder
+    message?: SortOrder
+    context?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type SystemLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    level?: SortOrder
+    message?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type SystemLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    level?: SortOrder
+    message?: SortOrder
+    timestamp?: SortOrder
+    userId?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type APIMetricCountOrderByAggregateInput = {
+    id?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    responseTime?: SortOrder
+    statusCode?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type APIMetricAvgOrderByAggregateInput = {
+    responseTime?: SortOrder
+    statusCode?: SortOrder
+  }
+
+  export type APIMetricMaxOrderByAggregateInput = {
+    id?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    responseTime?: SortOrder
+    statusCode?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type APIMetricMinOrderByAggregateInput = {
+    id?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    responseTime?: SortOrder
+    statusCode?: SortOrder
+    userId?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type APIMetricSumOrderByAggregateInput = {
+    responseTime?: SortOrder
+    statusCode?: SortOrder
+  }
+
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[]
@@ -15541,6 +23901,120 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type PathologyCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    symptoms?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    productKitId?: SortOrder
+    advice?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+  }
+
+  export type PathologyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    productKitId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+  }
+
+  export type PathologyMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    productKitId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+  }
+
+  export type ProductKitCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    products?: SortOrder
+    totalPrice?: SortOrder
+    currency?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductKitAvgOrderByAggregateInput = {
+    totalPrice?: SortOrder
+  }
+
+  export type ProductKitMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    totalPrice?: SortOrder
+    currency?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductKitMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    totalPrice?: SortOrder
+    currency?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductKitSumOrderByAggregateInput = {
+    totalPrice?: SortOrder
+  }
+
+  export type SymptomCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    pathologies?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+  }
+
+  export type SymptomMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
+  }
+
+  export type SymptomMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    severity?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    isActive?: SortOrder
   }
 
   export type OrderCreateNestedManyWithoutUserInput = {
@@ -15655,6 +24129,22 @@ export namespace Prisma {
 
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
+  }
+
+  export type EnumUserRoleFieldUpdateOperationsInput = {
+    set?: $Enums.UserRole
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type OrderUpdateManyWithoutUserNestedInput = {
@@ -15865,14 +24355,6 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type OrderUpdateOneRequiredWithoutItemsNestedInput = {
     create?: XOR<OrderCreateWithoutItemsInput, OrderUncheckedCreateWithoutItemsInput>
     connectOrCreate?: OrderCreateOrConnectWithoutItemsInput
@@ -15971,10 +24453,6 @@ export namespace Prisma {
     create?: XOR<UserCreateWithoutBilansInput, UserUncheckedCreateWithoutBilansInput>
     connectOrCreate?: UserCreateOrConnectWithoutBilansInput
     connect?: UserWhereUniqueInput
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type UserUpdateOneRequiredWithoutBilansNestedInput = {
@@ -16247,6 +24725,35 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
+    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -16262,17 +24769,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -16325,6 +24821,16 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type NestedEnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
+    not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserRoleFilter<$PrismaModel>
+    _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -16350,6 +24856,20 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -16378,31 +24898,6 @@ export namespace Prisma {
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -16411,6 +24906,24 @@ export namespace Prisma {
     | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
 
   export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
     equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
     path?: string
     mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
@@ -16960,9 +25473,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     messages?: MessageCreateNestedManyWithoutUserInput
     bilans?: BilanCreateNestedManyWithoutUserInput
     diagnostics?: DiagnosticDraftCreateNestedManyWithoutUserInput
@@ -16980,9 +25502,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     messages?: MessageUncheckedCreateNestedManyWithoutUserInput
     bilans?: BilanUncheckedCreateNestedManyWithoutUserInput
     diagnostics?: DiagnosticDraftUncheckedCreateNestedManyWithoutUserInput
@@ -17041,9 +25572,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUpdateManyWithoutUserNestedInput
     bilans?: BilanUpdateManyWithoutUserNestedInput
     diagnostics?: DiagnosticDraftUpdateManyWithoutUserNestedInput
@@ -17061,9 +25601,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUncheckedUpdateManyWithoutUserNestedInput
     bilans?: BilanUncheckedUpdateManyWithoutUserNestedInput
     diagnostics?: DiagnosticDraftUncheckedUpdateManyWithoutUserNestedInput
@@ -17109,9 +25658,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderCreateNestedManyWithoutUserInput
     bilans?: BilanCreateNestedManyWithoutUserInput
     diagnostics?: DiagnosticDraftCreateNestedManyWithoutUserInput
@@ -17129,9 +25687,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     bilans?: BilanUncheckedCreateNestedManyWithoutUserInput
     diagnostics?: DiagnosticDraftUncheckedCreateNestedManyWithoutUserInput
@@ -17165,9 +25732,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUpdateManyWithoutUserNestedInput
     bilans?: BilanUpdateManyWithoutUserNestedInput
     diagnostics?: DiagnosticDraftUpdateManyWithoutUserNestedInput
@@ -17185,9 +25761,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     bilans?: BilanUncheckedUpdateManyWithoutUserNestedInput
     diagnostics?: DiagnosticDraftUncheckedUpdateManyWithoutUserNestedInput
@@ -17205,9 +25790,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderCreateNestedManyWithoutUserInput
     messages?: MessageCreateNestedManyWithoutUserInput
     diagnostics?: DiagnosticDraftCreateNestedManyWithoutUserInput
@@ -17225,9 +25819,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     messages?: MessageUncheckedCreateNestedManyWithoutUserInput
     diagnostics?: DiagnosticDraftUncheckedCreateNestedManyWithoutUserInput
@@ -17261,9 +25864,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUpdateManyWithoutUserNestedInput
     messages?: MessageUpdateManyWithoutUserNestedInput
     diagnostics?: DiagnosticDraftUpdateManyWithoutUserNestedInput
@@ -17281,9 +25893,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     messages?: MessageUncheckedUpdateManyWithoutUserNestedInput
     diagnostics?: DiagnosticDraftUncheckedUpdateManyWithoutUserNestedInput
@@ -17301,9 +25922,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderCreateNestedManyWithoutUserInput
     messages?: MessageCreateNestedManyWithoutUserInput
     bilans?: BilanCreateNestedManyWithoutUserInput
@@ -17321,9 +25951,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     messages?: MessageUncheckedCreateNestedManyWithoutUserInput
     bilans?: BilanUncheckedCreateNestedManyWithoutUserInput
@@ -17357,9 +25996,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUpdateManyWithoutUserNestedInput
     messages?: MessageUpdateManyWithoutUserNestedInput
     bilans?: BilanUpdateManyWithoutUserNestedInput
@@ -17377,9 +26025,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     messages?: MessageUncheckedUpdateManyWithoutUserNestedInput
     bilans?: BilanUncheckedUpdateManyWithoutUserNestedInput
@@ -17397,9 +26054,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderCreateNestedManyWithoutUserInput
     messages?: MessageCreateNestedManyWithoutUserInput
     bilans?: BilanCreateNestedManyWithoutUserInput
@@ -17417,9 +26083,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     messages?: MessageUncheckedCreateNestedManyWithoutUserInput
     bilans?: BilanUncheckedCreateNestedManyWithoutUserInput
@@ -17499,9 +26174,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUpdateManyWithoutUserNestedInput
     messages?: MessageUpdateManyWithoutUserNestedInput
     bilans?: BilanUpdateManyWithoutUserNestedInput
@@ -17519,9 +26203,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     messages?: MessageUncheckedUpdateManyWithoutUserNestedInput
     bilans?: BilanUncheckedUpdateManyWithoutUserNestedInput
@@ -17596,9 +26289,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderCreateNestedManyWithoutUserInput
     messages?: MessageCreateNestedManyWithoutUserInput
     bilans?: BilanCreateNestedManyWithoutUserInput
@@ -17616,9 +26318,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     messages?: MessageUncheckedCreateNestedManyWithoutUserInput
     bilans?: BilanUncheckedCreateNestedManyWithoutUserInput
@@ -17683,9 +26394,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUpdateManyWithoutUserNestedInput
     messages?: MessageUpdateManyWithoutUserNestedInput
     bilans?: BilanUpdateManyWithoutUserNestedInput
@@ -17703,9 +26423,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     messages?: MessageUncheckedUpdateManyWithoutUserNestedInput
     bilans?: BilanUncheckedUpdateManyWithoutUserNestedInput
@@ -17748,9 +26477,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderCreateNestedManyWithoutUserInput
     messages?: MessageCreateNestedManyWithoutUserInput
     bilans?: BilanCreateNestedManyWithoutUserInput
@@ -17768,9 +26506,18 @@ export namespace Prisma {
     profileImage?: string | null
     createdAt?: Date | string
     lastLogin?: Date | string
+    isActive?: boolean
+    role?: $Enums.UserRole
     prefLang?: string
     prefEmail?: boolean
     prefNotif?: boolean
+    prefTheme?: string
+    loginAttempts?: number
+    lockedUntil?: Date | string | null
+    passwordChangedAt?: Date | string
+    lastPasswordReset?: Date | string | null
+    twoFactorEnabled?: boolean
+    twoFactorSecret?: string | null
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     messages?: MessageUncheckedCreateNestedManyWithoutUserInput
     bilans?: BilanUncheckedCreateNestedManyWithoutUserInput
@@ -17835,9 +26582,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUpdateManyWithoutUserNestedInput
     messages?: MessageUpdateManyWithoutUserNestedInput
     bilans?: BilanUpdateManyWithoutUserNestedInput
@@ -17855,9 +26611,18 @@ export namespace Prisma {
     profileImage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     prefLang?: StringFieldUpdateOperationsInput | string
     prefEmail?: BoolFieldUpdateOperationsInput | boolean
     prefNotif?: BoolFieldUpdateOperationsInput | boolean
+    prefTheme?: StringFieldUpdateOperationsInput | string
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastPasswordReset?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorSecret?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     messages?: MessageUncheckedUpdateManyWithoutUserNestedInput
     bilans?: BilanUncheckedUpdateManyWithoutUserNestedInput

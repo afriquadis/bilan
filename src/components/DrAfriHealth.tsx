@@ -1,16 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  UserIcon, 
   HeartIcon, 
-  ClipboardDocumentListIcon,
   BeakerIcon,
   DocumentArrowDownIcon,
   ShoppingCartIcon,
-  PhoneIcon,
-  ChatBubbleLeftRightIcon
+  PhoneIcon
 } from '@heroicons/react/24/outline';
 import Button from './Button';
 
@@ -46,7 +43,6 @@ const DrAfriHealth: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [patientInfo, setPatientInfo] = useState<PatientInfo>({ name: '', age: '', gender: '' });
   const [selectedSymptoms, setSelectedSymptoms] = useState<Symptom[]>([]);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysis, setAnalysis] = useState<HealthAnalysis | null>(null);
   const [language, setLanguage] = useState('fr');
 
@@ -146,7 +142,7 @@ const DrAfriHealth: React.FC = () => {
 
   const handleSymptomsSubmit = () => {
     if (selectedSymptoms.length > 0) {
-      setIsAnalyzing(true);
+
       handleNext();
       
       // Simulation de l'analyse
@@ -172,7 +168,7 @@ const DrAfriHealth: React.FC = () => {
         };
         
         setAnalysis(mockAnalysis);
-        setIsAnalyzing(false);
+
         handleNext();
       }, 3000);
     }
@@ -227,6 +223,8 @@ const DrAfriHealth: React.FC = () => {
             value={patientInfo.gender}
             onChange={(e) => setPatientInfo({ ...patientInfo, gender: e.target.value })}
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            title="Sélectionnez votre genre"
+            aria-label="Sélection du genre"
           >
             <option value="">Sélectionnez votre genre</option>
             <option value="male">{currentT.male}</option>
@@ -431,8 +429,8 @@ const DrAfriHealth: React.FC = () => {
     <div className="min-h-screen bg-gradient-hero relative overflow-hidden">
       {/* Éléments décoratifs flottants */}
       <div className="absolute top-20 left-10 w-32 h-32 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
-      <div className="absolute top-40 right-10 w-24 h-24 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style={{animationDelay: '2s'}}></div>
-      <div className="absolute bottom-20 left-1/4 w-20 h-20 bg-orange-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style={{animationDelay: '4s'}}></div>
+      <div className="absolute top-40 right-10 w-24 h-24 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float-delay-2s"></div>
+      <div className="absolute bottom-20 left-1/4 w-20 h-20 bg-orange-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float-delay-4s"></div>
 
       {/* Sélecteur de langue */}
       <div className="absolute top-6 right-6 z-10">
@@ -440,6 +438,8 @@ const DrAfriHealth: React.FC = () => {
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
           className="language-selector"
+          title="Sélectionner la langue"
+          aria-label="Sélection de la langue"
         >
           {languages.map((lang) => (
             <option key={lang.code} value={lang.code}>
@@ -464,7 +464,7 @@ const DrAfriHealth: React.FC = () => {
           {/* Indicateur de progression */}
           <div className="mb-8">
             <div className="flex justify-between items-center">
-              {steps.map((step, index) => (
+              {steps.map((_, index) => (
                 <div key={index} className="flex items-center">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium ${
                     index <= currentStep
@@ -486,7 +486,7 @@ const DrAfriHealth: React.FC = () => {
           {/* Contenu de l'étape */}
           <div className="glass-card rounded-2xl p-8">
             <AnimatePresence mode="wait">
-              {steps[currentStep].content}
+              {steps[currentStep]?.content}
             </AnimatePresence>
           </div>
         </div>

@@ -1,31 +1,34 @@
 'use client';
 
-import { ReactNode } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
 
 interface ModernSectionProps {
-  children: ReactNode;
+  children: React.ReactNode;
   className?: string;
-  background?: 'default' | 'gradient' | 'glass' | 'dark';
+  background?: 'white' | 'gray' | 'gradient' | 'transparent';
   padding?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   container?: boolean;
-  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
-  centered?: boolean;
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '7xl' | 'full';
+  animate?: boolean;
+  delay?: number;
 }
 
-export default function ModernSection({
+const ModernSection: React.FC<ModernSectionProps> = ({
   children,
   className = '',
-  background = 'default',
+  background = 'white',
   padding = 'lg',
   container = true,
-  maxWidth = 'xl',
-  centered = true
-}: ModernSectionProps) {
+  maxWidth = '7xl',
+  animate = true,
+  delay = 0
+}) => {
   const backgroundClasses = {
-    default: 'bg-white',
-    gradient: 'bg-gradient-to-br from-orange-50 via-orange-100 to-blue-50',
-    glass: 'bg-white/80 backdrop-blur-sm',
-    dark: 'bg-gradient-to-br from-gray-900 via-blue-900 to-gray-800 text-white'
+    white: 'bg-white',
+    gray: 'bg-gray-50',
+    gradient: 'bg-gradient-to-br from-gray-50 to-gray-100',
+    transparent: 'bg-transparent'
   };
 
   const paddingClasses = {
@@ -42,27 +45,41 @@ export default function ModernSection({
     lg: 'max-w-lg',
     xl: 'max-w-xl',
     '2xl': 'max-w-2xl',
+    '7xl': 'max-w-7xl',
     full: 'max-w-full'
   };
 
-  const classes = `${backgroundClasses[background]} ${paddingClasses[padding]} ${className}`;
-  const containerClasses = container ? `container mx-auto px-4 ${maxWidthClasses[maxWidth]} ${centered ? 'text-center' : ''}` : '';
+  const sectionContent = (
+    <div className={`${container ? `${maxWidthClasses[maxWidth]} mx-auto px-4 sm:px-6 lg:px-8` : ''}`}>
+      {children}
+    </div>
+  );
+
+  if (!animate) {
+    return (
+      <section className={`${backgroundClasses[background]} ${paddingClasses[padding]} ${className}`}>
+        {sectionContent}
+      </section>
+    );
+  }
 
   return (
-    <section className={classes}>
-      {container ? (
-        <div className={containerClasses}>
-          {children}
-        </div>
-      ) : (
-        children
-      )}
-    </section>
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay }}
+      viewport={{ once: true }}
+      className={`${backgroundClasses[background]} ${paddingClasses[padding]} ${className}`}
+    >
+      {sectionContent}
+    </motion.section>
   );
-}
+};
+
+export default ModernSection;
 
 // Variantes prédéfinies
-export function HeroSection({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function HeroSection({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <ModernSection
       background="gradient"
@@ -81,10 +98,10 @@ export function HeroSection({ children, className = '' }: { children: ReactNode;
   );
 }
 
-export function FeaturesSection({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function FeaturesSection({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <ModernSection
-      background="default"
+      background="white"
       padding="xl"
       className={className}
     >
@@ -93,7 +110,7 @@ export function FeaturesSection({ children, className = '' }: { children: ReactN
   );
 }
 
-export function StatsSection({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function StatsSection({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <ModernSection
       background="gradient"
@@ -105,10 +122,10 @@ export function StatsSection({ children, className = '' }: { children: ReactNode
   );
 }
 
-export function CTASection({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function CTASection({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <ModernSection
-      background="dark"
+      background="transparent"
       padding="xl"
       className={className}
     >

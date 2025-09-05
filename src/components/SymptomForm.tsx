@@ -231,8 +231,8 @@ export default function SymptomForm() {
           </div>
           <div className="w-full bg-white/60 backdrop-blur-sm rounded-full h-2 border border-white/40">
             <div 
-              className="bg-gradient-to-r from-afriquadis-500 via-orange-500 to-darkBlue-600 h-2 rounded-full transition-all duration-300"
-              style={{ width: `${(step / 2) * 100}%` }}
+              className="bg-gradient-to-r from-afriquadis-500 via-orange-500 to-darkBlue-600 h-2 rounded-full progress-bar"
+              style={{ '--progress-width': `${(step / 2) * 100}%` } as React.CSSProperties}
             />
           </div>
         </motion.div>

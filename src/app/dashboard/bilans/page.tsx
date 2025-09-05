@@ -6,7 +6,7 @@ import {
   DocumentTextIcon,
   CalendarIcon,
   UserIcon,
-  DownloadIcon,
+  ArrowDownTrayIcon,
   TrashIcon,
   EyeIcon,
   ClockIcon
@@ -263,7 +263,7 @@ export default function BilansPage() {
                       className="flex items-center space-x-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-2 rounded-xl hover:shadow-lg transition-all duration-200"
                       title="Télécharger le PDF"
                     >
-                      <DownloadIcon className="w-4 h-4" />
+                      <ArrowDownTrayIcon className="w-4 h-4" />
                       <span>PDF</span>
                     </button>
                     
