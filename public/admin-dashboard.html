@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFRIQUADIS - Dashboard Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #dbeafe 0%, #ffffff 50%, #fed7aa 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .admin-badge {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .welcome {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .welcome h2 {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .welcome p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 0.5rem;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .table-title {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .add-btn {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.3);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .table th {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .benefit-badge {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 500;
+            display: inline-block;
+            max-width: fit-content;
+        }
+        
+        .benefits-column {
+            max-width: 300px;
+            padding: 8px;
+        }
+        
+        .benefits-title {
+            font-weight: 600;
+            color: #ea580c;
+            font-size: 12px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .benefits-list {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+        
+        .benefit-item {
+            color: #4b5563;
+            margin: 3px 0;
+            padding: 2px 0;
+        }
+        
+        .benefit-item.more {
+            font-style: italic;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        
+        .no-benefits {
+            color: #9ca3af;
+            font-style: italic;
+            font-size: 12px;
+        }
+        
+        .pathology-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .pathology-category {
+            font-size: 11px;
+            color: #6b7280;
+            font-style: italic;
+        }
+        
+        .symptoms-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .symptom-tag {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        .category-badge {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .recommended-products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .product-tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        .accuracy-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .action-btn.danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+        
+        .action-btn.danger:hover {
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+            position: relative;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-form {
+            padding: 2rem;
+            max-height: calc(90vh - 200px);
+            overflow-y: auto;
+        }
+        
+        .modal-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-form .form-group:last-of-type {
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #2D5016;
+            box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            background: #f9fafb;
+            border-radius: 0 0 20px 20px;
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+            transform: translateY(-2px);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            animation: slideInRight 0.3s ease;
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .nav-tab {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+            color: white;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .nav-tab.active:hover {
+            background: linear-gradient(135deg, #ea580c, #2563eb);
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <h1>🌿 AFRIQUADIS</h1>
+        </div>
+        <div class="user-info">
+            <span class="admin-badge">👑 Administrateur</span>
+            <button class="logout-btn" onclick="logout()">Déconnexion</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome">
+            <h2>🎯 Dashboard Administrateur AFRIQUADIS</h2>
+            <p>Gérez efficacement vos produits naturels et votre application de diagnostic médical</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">4</div>
+                <div class="stat-label">Utilisateurs Actifs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalDiagnostics">3,160</div>
+                <div class="stat-label">Diagnostics Effectués</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalProducts">26</div>
+                <div class="stat-label">Produits Disponibles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgAccuracy">90%</div>
+                <div class="stat-label">Précision Moyenne</div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('users')">👥 Utilisateurs</button>
+            <button class="nav-tab" onclick="showSection('products')">💊 Produits</button>
+            <button class="nav-tab" onclick="showSection('pathologies')">🏥 Pathologies</button>
+            <button class="nav-tab" onclick="showSection('diagnostics')">🔬 Diagnostics</button>
+            <button class="nav-tab" onclick="showSection('settings')">⚙️ Paramètres</button>
+        </div>
+
+        <!-- Section Utilisateurs -->
+        <div id="users" class="section active">
+            <div class="table-header">
+                <h3 class="table-title">Gestion des Utilisateurs</h3>
+                <button class="add-btn" onclick="showAddUserForm()">+ Ajouter un utilisateur</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <!-- Les utilisateurs seront chargés dynamiquement -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section Produits -->
+        <div id="products" class="section">
+            <div class="table-header">
+                <h3 class="table-title">Gestion des Produits AFRIQUADIS</h3>
+                <button class="add-btn" onclick="showAddProductForm()">+ Ajouter un produit</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Bienfaits</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                    <!-- Les produits seront chargés dynamiquement -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section Pathologies -->
+        <div id="pathologies" class="section">
+            <div class="table-header">
+                <h3 class="table-title">Gestion des Pathologies AFRIQUADIS</h3>
+                <button class="add-btn" onclick="showAddPathologyForm()">+ Ajouter une pathologie</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom de la Pathologie</th>
+                        <th>Symptômes</th>
+                        <th>Catégorie</th>
+                        <th>Produits Recommandés</th>
+                        <th>Précision</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="pathologiesTableBody">
+                    <!-- Les pathologies seront chargées dynamiquement -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section Diagnostics -->
+        <div id="diagnostics" class="section">
+            <div class="table-header">
+                <h3 class="table-title">Gestion des Diagnostics</h3>
+                <button class="add-btn" onclick="showAddDiagnosticForm()">+ Ajouter un diagnostic</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pathologie</th>
+                        <th>Symptômes</th>
+                        <th>Précision</th>
+                        <th>Utilisations</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="diagnosticsTableBody">
+                    <!-- Les diagnostics seront chargés dynamiquement -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section Paramètres -->
+        <div id="settings" class="section">
+            <div class="table-header">
+                <h3 class="table-title">Paramètres de l'Application</h3>
+            </div>
+            <div style="padding: 2rem;">
+                <div class="form-group">
+                    <label class="form-label">Nom de l'application</label>
+                    <input type="text" class="form-input" id="appName" value="AFRIQUADIS Bilan Express">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email de contact</label>
+                    <input type="email" class="form-input" id="contactEmail" value="support@afriquadis.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Téléphone de contact</label>
+                    <input type="tel" class="form-input" id="contactPhone" value="+228 92 54 33 76">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">WhatsApp</label>
+                    <input type="tel" class="form-input" id="whatsapp" value="+228 90 48 64 68">
+                </div>
+                <button class="btn-primary" onclick="saveSettings()">Sauvegarder les paramètres</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Produit -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="productModalTitle">Ajouter un produit</h3>
+                <button class="modal-close" onclick="closeModal('productModal')">×</button>
+            </div>
+            <form id="productForm" class="modal-form">
+                <div class="form-group">
+                    <label class="form-label">Nom du produit</label>
+                    <input type="text" id="productName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Catégorie</label>
+                    <select id="productCategory" class="form-select" required>
+                        <option value="Médicaments">Médicaments</option>
+                        <option value="Thés">Thés</option>
+                        <option value="Miels">Miels</option>
+                        <option value="Pommades">Pommades</option>
+                        <option value="Compléments alimentaires">Compléments alimentaires</option>
+                        <option value="Soins personnels">Soins personnels</option>
+                        <option value="Équipements médicaux">Équipements médicaux</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Prix (FCFA)</label>
+                    <input type="number" id="productPrice" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stock</label>
+                    <input type="number" id="productStock" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Statut</label>
+                    <select id="productStatus" class="form-select" required>
+                        <option value="available">Disponible</option>
+                        <option value="out_of_stock">Rupture de stock</option>
+                        <option value="discontinued">Discontinué</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bienfait principal</label>
+                    <input type="text" id="productMainBenefit" class="form-input" placeholder="Ex: Santé rénale et urinaire">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Catégories de bienfaits (séparées par des virgules)</label>
+                    <input type="text" id="productBenefitCategories" class="form-input" placeholder="Ex: Rénal, Urinaire, Détox">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bienfaits détaillés (un par ligne)</label>
+                    <textarea id="productBenefits" class="form-textarea" rows="4" placeholder="Ex:&#10;Améliore la fonction rénale&#10;Traite les infections urinaires&#10;Réduit les calculs rénaux"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('productModal')">Annuler</button>
+                    <button type="submit" class="btn-primary">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ajouter/Modifier Pathologie -->
+    <div id="pathologyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="pathologyModalTitle">Ajouter une pathologie</h3>
+                <button class="modal-close" onclick="closeModal('pathologyModal')">×</button>
+            </div>
+            <form id="pathologyForm" class="modal-form">
+                <div class="form-group">
+                    <label class="form-label">Nom de la pathologie</label>
+                    <input type="text" id="pathologyName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Symptômes (séparés par des virgules)</label>
+                    <textarea id="pathologySymptoms" class="form-textarea" placeholder="Ex: Fièvre, Frissons, Fatigue, Maux de tête" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Catégorie</label>
+                    <select id="pathologyCategory" class="form-select" required>
+                        <option value="Infectieuse">Infectieuse</option>
+                        <option value="Cardiovasculaire">Cardiovasculaire</option>
+                        <option value="Digestive">Digestive</option>
+                        <option value="Respiratoire">Respiratoire</option>
+                        <option value="Neurologique">Neurologique</option>
+                        <option value="Dermatologique">Dermatologique</option>
+                        <option value="Endocrinienne">Endocrinienne</option>
+                        <option value="Musculo-squelettique">Musculo-squelettique</option>
+                        <option value="Urologique">Urologique</option>
+                        <option value="Gynécologique">Gynécologique</option>
+                        <option value="Pédiatrique">Pédiatrique</option>
+                        <option value="Hématologique">Hématologique</option>
+                        <option value="Oncologique">Oncologique</option>
+                        <option value="Métabolique">Métabolique</option>
+                        <option value="Hépatique">Hépatique</option>
+                        <option value="Ophtalmologique">Ophtalmologique</option>
+                        <option value="Sexuelle">Sexuelle</option>
+                        <option value="Immunitaire">Immunitaire</option>
+                        <option value="Chirurgicale">Chirurgicale</option>
+                        <option value="Générale">Générale</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Produits recommandés (IDs séparés par des virgules)</label>
+                    <input type="text" id="pathologyRecommendedProducts" class="form-input" placeholder="Ex: 1, 2, 5">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Précision du diagnostic (%)</label>
+                    <input type="number" id="pathologyAccuracy" class="form-input" min="0" max="100" value="85" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('pathologyModal')">Annuler</button>
+                    <button type="submit" class="btn-primary">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Données de l'application
+        let appData = {
+            users: [
+                { id: 1, name: 'Administrateur AFRIQUADIS', email: 'admin@gmail.com', role: 'ADMIN', status: 'active', createdAt: '2025-09-02' },
+                { id: 2, name: 'Dr. Jean Dupont', email: 'medecin@afriquadis.com', role: 'DOCTOR', status: 'active', createdAt: '2025-09-01' },
+                { id: 3, name: 'Marie Conseillère', email: 'conseiller@afriquadis.com', role: 'COUNSELOR', status: 'active', createdAt: '2025-08-30' },
+                { id: 4, name: 'Dr. Fatou Traoré', email: 'fatou@afriquadis.com', role: 'DOCTOR', status: 'inactive', createdAt: '2025-08-25' }
+            ],
+            products: [
+                { 
+                    id: 1, 
+                    name: 'NEPHROMEDUS', 
+                    category: 'Médicaments', 
+                    price: 18000, 
+                    stock: 25, 
+                    status: 'available',
+                    benefits: ['Améliore la fonction rénale', 'Traite les infections urinaires', 'Réduit les calculs rénaux', 'Détoxifie les reins', 'Soulage les douleurs rénales'],
+                    benefitCategories: ['Rénal', 'Urinaire', 'Détox'],
+                    mainBenefit: 'Santé rénale et urinaire'
+                },
+                { 
+                    id: 2, 
+                    name: 'CARDIOMAIDE', 
+                    category: 'Médicaments', 
+                    price: 18000, 
+                    stock: 20, 
+                    status: 'available',
+                    benefits: ['Renforce le muscle cardiaque', 'Améliore la circulation sanguine', 'Réduit l\'hypertension', 'Prévient les maladies cardiovasculaires', 'Régule le rythme cardiaque'],
+                    benefitCategories: ['Cardiaque', 'Circulation', 'Prévention'],
+                    mainBenefit: 'Santé cardiovasculaire'
+                },
+                { 
+                    id: 3, 
+                    name: 'CALCIUMYNOZE', 
+                    category: 'Médicaments', 
+                    price: 12000, 
+                    stock: 30, 
+                    status: 'available',
+                    benefits: ['Renforce les os et les dents', 'Prévient l\'ostéoporose', 'Améliore la densité osseuse', 'Favorise la croissance', 'Réduit les fractures'],
+                    benefitCategories: ['Osseux', 'Croissance', 'Prévention'],
+                    mainBenefit: 'Santé osseuse et dentaire'
+                },
+                { 
+                    id: 4, 
+                    name: 'HEMATODYNE', 
+                    category: 'Médicaments', 
+                    price: 6750, 
+                    stock: 40, 
+                    status: 'available',
+                    benefits: ['Améliore la qualité du sang', 'Traite l\'anémie', 'Renforce les globules rouges', 'Augmente l\'énergie', 'Prévient les carences'],
+                    benefitCategories: ['Sanguin', 'Énergétique', 'Prévention'],
+                    mainBenefit: 'Santé sanguine et énergétique'
+                },
+                { 
+                    id: 5, 
+                    name: 'PALUDOXYNE', 
+                    category: 'Médicaments', 
+                    price: 6750, 
+                    stock: 35, 
+                    status: 'available',
+                    benefits: ['Traite le paludisme', 'Réduit la fièvre', 'Élimine les parasites', 'Renforce l\'immunité', 'Prévient les rechutes'],
+                    benefitCategories: ['Antipaludéen', 'Immunitaire', 'Antiparasitaire'],
+                    mainBenefit: 'Traitement du paludisme'
+                },
+                { 
+                    id: 16, 
+                    name: 'THÉ KADEAUT', 
+                    category: 'Thés', 
+                    price: 6750, 
+                    stock: 60, 
+                    status: 'available',
+                    benefits: ['Améliore la digestion', 'Soulage les maux d\'estomac', 'Réduit les ballonnements', 'Calme les nausées', 'Facilite le transit intestinal'],
+                    benefitCategories: ['Digestif', 'Apaisant', 'Confort'],
+                    mainBenefit: 'Digestion et confort digestif'
+                },
+                { 
+                    id: 22, 
+                    name: 'MIEL DE PALAIS', 
+                    category: 'Miels', 
+                    price: 7500, 
+                    stock: 40, 
+                    status: 'available',
+                    benefits: ['Renforce le système immunitaire', 'Soulage les maux de gorge', 'Accélère la cicatrisation', 'Anti-inflammatoire naturel', 'Riche en antioxydants'],
+                    benefitCategories: ['Immunitaire', 'Cicatrisation', 'Antioxydant'],
+                    mainBenefit: 'Immunité et cicatrisation'
+                },
+                { 
+                    id: 6, 
+                    name: 'HBP (BIPROGESTHYLINE)', 
+                    category: 'Médicaments', 
+                    price: 18000, 
+                    stock: 15, 
+                    status: 'available',
+                    benefits: ['Traite l\'hypertension artérielle', 'Régule la pression sanguine', 'Prévient les complications cardiaques', 'Améliore la circulation', 'Réduit les risques vasculaires'],
+                    benefitCategories: ['Cardiaque', 'Hypertension', 'Prévention'],
+                    mainBenefit: 'Traitement de l\'hypertension'
+                },
+                { 
+                    id: 7, 
+                    name: 'DT6 (PHORXYGEXE)', 
+                    category: 'Médicaments', 
+                    price: 11250, 
+                    stock: 20, 
+                    status: 'available',
+                    benefits: ['Traite le diabète de type 2', 'Régule la glycémie', 'Améliore la sensibilité à l\'insuline', 'Prévient les complications', 'Réduit les symptômes'],
+                    benefitCategories: ['Diabétique', 'Glycémique', 'Métabolique'],
+                    mainBenefit: 'Traitement du diabète'
+                },
+                { 
+                    id: 8, 
+                    name: 'TGZ (TRIGLOBUPHAZIDE)', 
+                    category: 'Médicaments', 
+                    price: 18000, 
+                    stock: 18, 
+                    status: 'available',
+                    benefits: ['Traite les troubles lipidiques', 'Réduit le cholestérol', 'Améliore le profil lipidique', 'Prévient l\'athérosclérose', 'Protège le système cardiovasculaire'],
+                    benefitCategories: ['Lipidique', 'Cardiovasculaire', 'Prévention'],
+                    mainBenefit: 'Traitement des dyslipidémies'
+                },
+                { 
+                    id: 9, 
+                    name: 'DIABETHYZOLE', 
+                    category: 'Médicaments', 
+                    price: 18000, 
+                    stock: 22, 
+                    status: 'available',
+                    benefits: ['Complément du traitement diabétique', 'Améliore le contrôle glycémique', 'Réduit la résistance à l\'insuline', 'Prévient les complications', 'Soutient le métabolisme'],
+                    benefitCategories: ['Diabétique', 'Métabolique', 'Complémentaire'],
+                    mainBenefit: 'Support du traitement diabétique'
+                },
+                { 
+                    id: 10, 
+                    name: 'CURIFERA', 
+                    category: 'Médicaments', 
+                    price: 6750, 
+                    stock: 30, 
+                    status: 'available',
+                    benefits: ['Traite les troubles hépatiques', 'Protège le foie', 'Améliore la fonction hépatique', 'Détoxifie l\'organisme', 'Régénère les cellules hépatiques'],
+                    benefitCategories: ['Hépatique', 'Détox', 'Régénération'],
+                    mainBenefit: 'Santé hépatique'
+                },
+                { 
+                    id: 11, 
+                    name: 'TOB (Trilybidinole Orgazmycine Bio)', 
+                    category: 'Médicaments', 
+                    price: 9000, 
+                    stock: 25, 
+                    status: 'available',
+                    benefits: ['Améliore la performance sexuelle', 'Augmente la libido', 'Renforce l\'endurance', 'Stimule la vitalité', 'Améliore la confiance'],
+                    benefitCategories: ['Sexuel', 'Vitalité', 'Performance'],
+                    mainBenefit: 'Amélioration de la performance sexuelle'
+                },
+                { 
+                    id: 12, 
+                    name: 'REA (Renfordizyme Arthroliazyde)', 
+                    category: 'Médicaments', 
+                    price: 18000, 
+                    stock: 20, 
+                    status: 'available',
+                    benefits: ['Traite les douleurs articulaires', 'Réduit l\'inflammation', 'Améliore la mobilité', 'Renforce les articulations', 'Soulage les rhumatismes'],
+                    benefitCategories: ['Articulaire', 'Anti-inflammatoire', 'Mobilité'],
+                    mainBenefit: 'Santé articulaire'
+                },
+                { 
+                    id: 13, 
+                    name: 'POLYVITAMINOLE', 
+                    category: 'Médicaments', 
+                    price: 9000, 
+                    stock: 40, 
+                    status: 'available',
+                    benefits: ['Complément vitaminique complet', 'Renforce l\'immunité', 'Améliore l\'énergie', 'Prévient les carences', 'Soutient le métabolisme'],
+                    benefitCategories: ['Vitamines', 'Immunité', 'Énergie'],
+                    mainBenefit: 'Complément vitaminique'
+                },
+                { 
+                    id: 14, 
+                    name: 'POLYVERODE - AIR PLUS', 
+                    category: 'Médicaments', 
+                    price: 12000, 
+                    stock: 25, 
+                    status: 'available',
+                    benefits: ['Améliore la respiration', 'Traite les troubles respiratoires', 'Décongestionne les voies respiratoires', 'Renforce les poumons', 'Facilite la respiration'],
+                    benefitCategories: ['Respiratoire', 'Décongestionnant', 'Pulmonaire'],
+                    mainBenefit: 'Santé respiratoire'
+                },
+                { 
+                    id: 15, 
+                    name: 'DEPARASYTHOMIL', 
+                    category: 'Médicaments', 
+                    price: 6750, 
+                    stock: 35, 
+                    status: 'available',
+                    benefits: ['Élimine les parasites intestinaux', 'Purifie le système digestif', 'Améliore la digestion', 'Renforce l\'immunité', 'Prévient les réinfestations'],
+                    benefitCategories: ['Antiparasitaire', 'Digestif', 'Purification'],
+                    mainBenefit: 'Traitement antiparasitaire'
+                },
+                { 
+                    id: 17, 
+                    name: 'THÉ JUVENYQUA', 
+                    category: 'Thés', 
+                    price: 6750, 
+                    stock: 50, 
+                    status: 'available',
+                    benefits: ['Effet rajeunissant', 'Riche en antioxydants', 'Améliore la peau', 'Renforce l\'immunité', 'Anti-âge naturel'],
+                    benefitCategories: ['Antioxydant', 'Anti-âge', 'Beauté'],
+                    mainBenefit: 'Effet rajeunissant'
+                },
+                { 
+                    id: 18, 
+                    name: 'THÉ RESTFORT', 
+                    category: 'Thés', 
+                    price: 6750, 
+                    stock: 45, 
+                    status: 'available',
+                    benefits: ['Favorise le sommeil', 'Calme le système nerveux', 'Réduit le stress', 'Améliore la relaxation', 'Soulage l\'anxiété'],
+                    benefitCategories: ['Relaxant', 'Sommeil', 'Anti-stress'],
+                    mainBenefit: 'Relaxation et sommeil'
+                },
+                { 
+                    id: 19, 
+                    name: 'THÉ QUEYRAT', 
+                    category: 'Thés', 
+                    price: 6750, 
+                    stock: 40, 
+                    status: 'available',
+                    benefits: ['Améliore la fertilité masculine', 'Augmente la testostérone', 'Renforce la virilité', 'Améliore la performance', 'Stimule la libido'],
+                    benefitCategories: ['Fertilité', 'Masculin', 'Hormonal'],
+                    mainBenefit: 'Fertilité masculine'
+                },
+                { 
+                    id: 20, 
+                    name: 'THÉ FERTILIA', 
+                    category: 'Thés', 
+                    price: 6750, 
+                    stock: 35, 
+                    status: 'available',
+                    benefits: ['Améliore la fertilité féminine', 'Régule le cycle menstruel', 'Renforce la reproduction', 'Améliore l\'ovulation', 'Soutient la grossesse'],
+                    benefitCategories: ['Fertilité', 'Féminin', 'Reproductif'],
+                    mainBenefit: 'Fertilité féminine'
+                },
+                { 
+                    id: 21, 
+                    name: 'THÉ CANCERYZOLE', 
+                    category: 'Thés', 
+                    price: 18000, 
+                    stock: 15, 
+                    status: 'available',
+                    benefits: ['Prévient le cancer', 'Riche en antioxydants', 'Renforce l\'immunité', 'Protège les cellules', 'Anti-tumoral naturel'],
+                    benefitCategories: ['Anticancéreux', 'Prévention', 'Immunité'],
+                    mainBenefit: 'Prévention du cancer'
+                },
+                { 
+                    id: 23, 
+                    name: 'MIEL DE MERE', 
+                    category: 'Miels', 
+                    price: 6750, 
+                    stock: 35, 
+                    status: 'available',
+                    benefits: ['Miel traditionnel de mère', 'Propriétés nutritives', 'Renforce l\'immunité', 'Soulage les maux de gorge', 'Riche en minéraux'],
+                    benefitCategories: ['Nutritif', 'Immunitaire', 'Traditionnel'],
+                    mainBenefit: 'Nutrition et immunité'
+                },
+                { 
+                    id: 24, 
+                    name: 'MIEL DE MIRE', 
+                    category: 'Miels', 
+                    price: 6750, 
+                    stock: 30, 
+                    status: 'available',
+                    benefits: ['Miel de mirabelle', 'Propriétés cicatrisantes', 'Anti-inflammatoire', 'Améliore la digestion', 'Riche en enzymes'],
+                    benefitCategories: ['Cicatrisation', 'Digestif', 'Anti-inflammatoire'],
+                    mainBenefit: 'Cicatrisation et digestion'
+                },
+                { 
+                    id: 25, 
+                    name: 'MERE DES POMMADES', 
+                    category: 'Pommades', 
+                    price: 1500, 
+                    stock: 100, 
+                    status: 'available',
+                    benefits: ['Cicatrise les blessures', 'Anti-inflammatoire', 'Soulage les douleurs', 'Hydrate la peau', 'Prévient les infections'],
+                    benefitCategories: ['Cicatrisation', 'Anti-inflammatoire', 'Soins'],
+                    mainBenefit: 'Cicatrisation et soins cutanés'
+                },
+                { 
+                    id: 26, 
+                    name: 'BAUME DE THEIRE', 
+                    category: 'Pommades', 
+                    price: 7500, 
+                    stock: 60, 
+                    status: 'available',
+                    benefits: ['Baume thérapeutique', 'Soulage les douleurs musculaires', 'Anti-inflammatoire', 'Améliore la circulation', 'Relaxant musculaire'],
+                    benefitCategories: ['Musculaire', 'Anti-inflammatoire', 'Relaxant'],
+                    mainBenefit: 'Soulagement musculaire'
+                }
+            ],
+            pathologies: [
+                { 
+                    id: 1, 
+                    name: 'Hypertension artérielle', 
+                    symptoms: ['Maux de tête fréquents', 'Vertiges', 'Fatigue', 'Vision floue', 'Palpitations', 'Saignements de nez'],
+                    category: 'Cardiovasculaire',
+                    recommendedProducts: [2, 12, 5, 16, 9, 3],
+                    accuracy: 90,
+                    uses: 445
+                },
+                { 
+                    id: 2, 
+                    name: 'Diabète', 
+                    symptoms: ['Soif excessive', 'Urines fréquentes', 'Fatigue', 'Amaigrissement inexpliqué', 'Vision floue', 'Plaies qui cicatrisent mal'],
+                    category: 'Endocrinienne',
+                    recommendedProducts: [9, 6, 12, 16, 2, 5],
+                    accuracy: 87,
+                    uses: 334
+                },
+                { 
+                    id: 3, 
+                    name: 'Anémie', 
+                    symptoms: ['Fatigue', 'Pâleur', 'Essoufflement', 'Vertiges', 'Palpitations', 'Ongles cassants'],
+                    category: 'Hématologique',
+                    recommendedProducts: [4, 8, 20, 13],
+                    accuracy: 89,
+                    uses: 234
+                },
+                { 
+                    id: 4, 
+                    name: 'Prostate (HBP)', 
+                    symptoms: ['Difficulté à uriner', 'Besoin fréquent d\'uriner', 'Jet d\'urine faible', 'Douleur à la miction'],
+                    category: 'Urologique',
+                    recommendedProducts: [21, 12, 7, 6, 2, 18],
+                    accuracy: 92,
+                    uses: 189
+                },
+                { 
+                    id: 5, 
+                    name: 'Asthme', 
+                    symptoms: ['Essoufflement', 'Sifflements respiratoires', 'Toux persistante', 'Oppression thoracique'],
+                    category: 'Respiratoire',
+                    recommendedProducts: [2, 8, 16, 25],
+                    accuracy: 88,
+                    uses: 156
+                },
+                { 
+                    id: 6, 
+                    name: 'Tumeur / Cancer', 
+                    symptoms: ['Fatigue persistante', 'Perte de poids inexpliquée', 'Douleurs localisées', 'Boule anormale', 'Saignements inhabituels'],
+                    category: 'Oncologique',
+                    recommendedProducts: [21, 6, 8, 12, 4, 17, 5, 15, 13],
+                    accuracy: 85,
+                    uses: 78
+                },
+                { 
+                    id: 7, 
+                    name: 'Perte de poids rapide', 
+                    symptoms: ['Amaigrissement visible', 'Fatigue', 'Faiblesse musculaire', 'Perte d\'appétit'],
+                    category: 'Métabolique',
+                    recommendedProducts: [10, 9, 17, 15, 13],
+                    accuracy: 82,
+                    uses: 67
+                },
+                { 
+                    id: 8, 
+                    name: 'Épilepsie', 
+                    symptoms: ['Crises convulsives', 'Perte de conscience temporaire', 'Tremblements involontaires', 'Regard fixe'],
+                    category: 'Neurologique',
+                    recommendedProducts: [2, 12, 8, 19],
+                    accuracy: 91,
+                    uses: 45
+                },
+                { 
+                    id: 9, 
+                    name: 'Hépatite', 
+                    symptoms: ['Fatigue', 'Jaunisse', 'Urines foncées', 'Douleur côté droit', 'Nausées'],
+                    category: 'Hépatique',
+                    recommendedProducts: [1, 12, 8, 10, 17, 15, 6, 14],
+                    accuracy: 93,
+                    uses: 89
+                },
+                { 
+                    id: 10, 
+                    name: 'Ulcère', 
+                    symptoms: ['Douleur à l\'estomac', 'Brûlure gastrique', 'Nausées', 'Perte d\'appétit', 'Ballonnements'],
+                    category: 'Digestive',
+                    recommendedProducts: [6, 8, 15, 18],
+                    accuracy: 86,
+                    uses: 123
+                },
+                { 
+                    id: 11, 
+                    name: 'Infertilité féminine', 
+                    symptoms: ['Difficulté à concevoir', 'Cycles irréguliers', 'Douleurs pelviennes', 'Règles abondantes'],
+                    category: 'Gynécologique',
+                    recommendedProducts: [20, 2, 15, 8, 6],
+                    accuracy: 84,
+                    uses: 56
+                },
+                { 
+                    id: 12, 
+                    name: 'Problèmes de vision', 
+                    symptoms: ['Vision floue', 'Picotements', 'Sensibilité à la lumière', 'Rougeur oculaire'],
+                    category: 'Ophtalmologique',
+                    recommendedProducts: [5, 2, 13, 6],
+                    accuracy: 88,
+                    uses: 78
+                },
+                { 
+                    id: 13, 
+                    name: 'Troubles de l\'orgasme féminin', 
+                    symptoms: ['Difficulté à atteindre l\'orgasme', 'Douleur pendant les rapports', 'Baisse de désir'],
+                    category: 'Sexuelle',
+                    recommendedProducts: [11, 6, 20],
+                    accuracy: 79,
+                    uses: 34
+                },
+                { 
+                    id: 14, 
+                    name: 'Arthrose', 
+                    symptoms: ['Douleur articulaire', 'Raideur', 'Gonflement des articulations', 'Diminution de mobilité'],
+                    category: 'Musculo-squelettique',
+                    recommendedProducts: [6, 16, 12, 2, 3, 25],
+                    accuracy: 87,
+                    uses: 145
+                },
+                { 
+                    id: 15, 
+                    name: 'Problème cardiaque', 
+                    symptoms: ['Douleur à la poitrine', 'Essoufflement', 'Fatigue', 'Palpitations', 'Gonflement des pieds'],
+                    category: 'Cardiovasculaire',
+                    recommendedProducts: [12, 2, 16],
+                    accuracy: 94,
+                    uses: 167
+                },
+                { 
+                    id: 16, 
+                    name: 'Problèmes sexuels masculins', 
+                    symptoms: ['Dysfonction érectile', 'Éjaculation précoce', 'Baisse de libido'],
+                    category: 'Sexuelle',
+                    recommendedProducts: [6, 7, 3, 20],
+                    accuracy: 81,
+                    uses: 89
+                },
+                { 
+                    id: 17, 
+                    name: 'Sinusite', 
+                    symptoms: ['Nez bouché', 'Douleur au visage', 'Écoulement nasal', 'Maux de tête frontaux'],
+                    category: 'Respiratoire',
+                    recommendedProducts: [8, 6, 18],
+                    accuracy: 89,
+                    uses: 112
+                },
+                { 
+                    id: 18, 
+                    name: 'Diminution des globules rouges', 
+                    symptoms: ['Fatigue', 'Essoufflement', 'Pâleur', 'Palpitations'],
+                    category: 'Hématologique',
+                    recommendedProducts: [4, 12, 3, 16],
+                    accuracy: 90,
+                    uses: 67
+                },
+                { 
+                    id: 19, 
+                    name: 'Goitre', 
+                    symptoms: ['Gonflement au cou', 'Difficulté à avaler', 'Sensation d\'étouffement', 'Changements de voix'],
+                    category: 'Endocrinienne',
+                    recommendedProducts: [15, 13, 8, 17, 6],
+                    accuracy: 85,
+                    uses: 23
+                },
+                { 
+                    id: 20, 
+                    name: 'Goutte', 
+                    symptoms: ['Douleur articulaire intense', 'Rougeur et chaleur', 'Gonflement'],
+                    category: 'Musculo-squelettique',
+                    recommendedProducts: [1, 6, 17, 25],
+                    accuracy: 92,
+                    uses: 45
+                },
+                { 
+                    id: 21, 
+                    name: 'Paludisme sévère', 
+                    symptoms: ['Forte fièvre', 'Frissons', 'Sueurs abondantes', 'Fatigue extrême', 'Douleur musculaire', 'Confusion'],
+                    category: 'Infectieuse',
+                    recommendedProducts: [5, 4, 12],
+                    accuracy: 96,
+                    uses: 789
+                },
+                { 
+                    id: 22, 
+                    name: 'Fatigue chronique', 
+                    symptoms: ['Fatigue persistante', 'Manque d\'énergie', 'Difficulté de concentration'],
+                    category: 'Générale',
+                    recommendedProducts: [5, 12, 19],
+                    accuracy: 83,
+                    uses: 156
+                },
+                { 
+                    id: 23, 
+                    name: 'Baisse du système immunitaire', 
+                    symptoms: ['Infections fréquentes', 'Cicatrisation lente', 'Fatigue'],
+                    category: 'Immunitaire',
+                    recommendedProducts: [8, 12, 18],
+                    accuracy: 86,
+                    uses: 89
+                },
+                { 
+                    id: 24, 
+                    name: 'Fibrome / Kyste / Myome', 
+                    symptoms: ['Douleurs pelviennes', 'Règles abondantes', 'Gonflement du bas-ventre', 'Douleur pendant les rapports'],
+                    category: 'Gynécologique',
+                    recommendedProducts: [6, 8, 4, 2, 18],
+                    accuracy: 88,
+                    uses: 78
+                },
+                { 
+                    id: 25, 
+                    name: 'Hernie / Hydrocèle', 
+                    symptoms: ['Grosseur à l\'aine', 'Douleur en position debout', 'Gêne à l\'effort'],
+                    category: 'Chirurgicale',
+                    recommendedProducts: [6, 8, 7, 2, 3, 20],
+                    accuracy: 91,
+                    uses: 34
+                },
+                { 
+                    id: 26, 
+                    name: 'Maladies virales', 
+                    symptoms: ['Fièvre', 'Douleurs musculaires', 'Fatigue', 'Symptômes spécifiques'],
+                    category: 'Infectieuse',
+                    recommendedProducts: [21, 14, 15, 13, 12, 6, 4],
+                    accuracy: 87,
+                    uses: 234
+                },
+                { 
+                    id: 27, 
+                    name: 'Épine calcanéenne', 
+                    symptoms: ['Douleur au talon', 'Sensation de piqûre sous le pied'],
+                    category: 'Musculo-squelettique',
+                    recommendedProducts: [14, 13, 15, 12, 25],
+                    accuracy: 89,
+                    uses: 56
+                }
+            ],
+            diagnostics: [
+                { id: 1, pathology: 'Grippe', symptoms: 'Fièvre, Frissons, Fatigue', accuracy: 95, uses: 1247 },
+                { id: 2, pathology: 'Gastro-entérite', symptoms: 'Nausées, Vomissements, Diarrhée', accuracy: 92, uses: 856 },
+                { id: 3, pathology: 'Migraine', symptoms: 'Maux de tête, Sensibilité lumière', accuracy: 88, uses: 623 },
+                { id: 4, pathology: 'Hypertension', symptoms: 'Maux de tête, Vertiges, Fatigue', accuracy: 90, uses: 445 },
+                { id: 5, pathology: 'Diabète', symptoms: 'Soif excessive, Fatigue, Perte de poids', accuracy: 87, uses: 389 }
+            ],
+            settings: {
+                appName: 'AFRIQUADIS Bilan Express',
+                contactEmail: 'support@afriquadis.com',
+                contactPhone: '+228 92 54 33 76',
+                whatsapp: '+228 90 48 64 68',
+                description: 'Application de diagnostic médical assisté par intelligence artificielle pour l\'analyse des symptômes et la recommandation de produits naturels AFRIQUADIS.'
+            }
+        };
+
+        let editingProduct = null;
+        let editingPathology = null;
+
+        // Fonctions de navigation
+        function showSection(sectionName) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Masquer tous les onglets
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Afficher la section sélectionnée
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Activer l'onglet correspondant
+            event.target.classList.add('active');
+            
+            // Charger les données de la section
+            if (sectionName === 'products') {
+                renderProductsTable();
+            } else if (sectionName === 'users') {
+                renderUsersTable();
+            } else if (sectionName === 'pathologies') {
+                renderPathologiesTable();
+            } else if (sectionName === 'diagnostics') {
+                renderDiagnosticsTable();
+            }
+        }
+
+        // Fonctions de rendu des tableaux
+        function renderUsersTable() {
+            const tbody = document.querySelector('#usersTableBody');
+            tbody.innerHTML = appData.users.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td><span class="status-badge ${user.status === 'active' ? 'status-active' : 'status-inactive'}">${user.status === 'active' ? 'Actif' : 'Inactif'}</span></td>
+                    <td>
+                        <button class="action-btn" onclick="editUser(${user.id})">Modifier</button>
+                        <button class="action-btn danger" onclick="deleteUser(${user.id})">Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderProductsTable() {
+            const tbody = document.querySelector('#productsTableBody');
+            tbody.innerHTML = appData.products.map(product => `
+                <tr>
+                    <td>${product.id}</td>
+                    <td>
+                        <div class="product-info">
+                            <strong>${product.name}</strong>
+                            ${product.mainBenefit ? `<div class="benefit-badge">💊 ${product.mainBenefit}</div>` : ''}
+                        </div>
+                    </td>
+                    <td>
+                        ${product.benefits && product.benefits.length > 0 ? `
+                            <div class="benefits-column">
+                                <div class="benefits-title">Bienfaits :</div>
+                                <div class="benefits-list">
+                                    ${product.benefits.slice(0, 4).map(benefit => `
+                                        <div class="benefit-item">• ${benefit}</div>
+                                    `).join('')}
+                                    ${product.benefits.length > 4 ? `<div class="benefit-item more">+${product.benefits.length - 4} autres bienfaits</div>` : ''}
+                                </div>
+                            </div>
+                        ` : '<span class="no-benefits">Aucun bienfait défini</span>'}
+                    </td>
+                    <td>${product.category}</td>
+                    <td>${product.price.toLocaleString()} FCFA</td>
+                    <td>${product.stock}</td>
+                    <td><span class="status-badge ${product.status === 'available' ? 'status-active' : 'status-inactive'}">${product.status === 'available' ? 'Disponible' : product.status === 'out_of_stock' ? 'Rupture' : 'Discontinué'}</span></td>
+                    <td>
+                        <button class="action-btn" onclick="editProduct(${product.id})">Modifier</button>
+                        <button class="action-btn danger" onclick="deleteProduct(${product.id})">Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPathologiesTable() {
+            const tbody = document.querySelector('#pathologiesTableBody');
+            tbody.innerHTML = appData.pathologies.map(pathology => `
+                <tr>
+                    <td>${pathology.id}</td>
+                    <td>
+                        <div class="pathology-info">
+                            <strong>${pathology.name}</strong>
+                            <div class="pathology-category">${pathology.category}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="symptoms-list">
+                            ${pathology.symptoms.map(symptom => `
+                                <span class="symptom-tag">${symptom}</span>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="category-badge">${pathology.category}</span>
+                    </td>
+                    <td>
+                        <div class="recommended-products">
+                            ${pathology.recommendedProducts.map(productId => {
+                                const product = appData.products.find(p => p.id === productId);
+                                return product ? `<span class="product-tag">${product.name}</span>` : '';
+                            }).join('')}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="accuracy-badge">${pathology.accuracy}%</span>
+                    </td>
+                    <td>
+                        <button class="action-btn" onclick="editPathology(${pathology.id})">Modifier</button>
+                        <button class="action-btn danger" onclick="deletePathology(${pathology.id})">Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderDiagnosticsTable() {
+            const tbody = document.querySelector('#diagnosticsTableBody');
+            tbody.innerHTML = appData.diagnostics.map(diagnostic => `
+                <tr>
+                    <td>${diagnostic.id}</td>
+                    <td>${diagnostic.pathology}</td>
+                    <td>${diagnostic.symptoms}</td>
+                    <td>${diagnostic.accuracy}%</td>
+                    <td>${diagnostic.uses.toLocaleString()}</td>
+                    <td>
+                        <button class="action-btn" onclick="editDiagnostic(${diagnostic.id})">Modifier</button>
+                        <button class="action-btn danger" onclick="deleteDiagnostic(${diagnostic.id})">Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Fonctions de gestion des produits
+        function showAddProductForm() {
+            editingProduct = null;
+            document.getElementById('productModalTitle').textContent = 'Ajouter un produit';
+            document.getElementById('productForm').reset();
+            openModal('productModal');
+        }
+
+        function editProduct(id) {
+            const product = appData.products.find(p => p.id === id);
+            if (product) {
+                editingProduct = product;
+                document.getElementById('productModalTitle').textContent = 'Modifier le produit';
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productStock').value = product.stock;
+                document.getElementById('productStatus').value = product.status;
+                document.getElementById('productMainBenefit').value = product.mainBenefit || '';
+                document.getElementById('productBenefitCategories').value = product.benefitCategories ? product.benefitCategories.join(', ') : '';
+                document.getElementById('productBenefits').value = product.benefits ? product.benefits.join('\n') : '';
+                openModal('productModal');
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+                appData.products = appData.products.filter(p => p.id !== id);
+                showNotification('Produit supprimé avec succès', 'success');
+                renderProductsTable();
+                updateStats();
+            }
+        }
+
+        // Fonctions de gestion des pathologies
+        function showAddPathologyForm() {
+            editingPathology = null;
+            document.getElementById('pathologyModalTitle').textContent = 'Ajouter une pathologie';
+            document.getElementById('pathologyForm').reset();
+            openModal('pathologyModal');
+        }
+
+        function editPathology(id) {
+            const pathology = appData.pathologies.find(p => p.id === id);
+            if (pathology) {
+                editingPathology = pathology;
+                document.getElementById('pathologyModalTitle').textContent = 'Modifier la pathologie';
+                document.getElementById('pathologyName').value = pathology.name;
+                document.getElementById('pathologySymptoms').value = pathology.symptoms.join(', ');
+                document.getElementById('pathologyCategory').value = pathology.category;
+                document.getElementById('pathologyRecommendedProducts').value = pathology.recommendedProducts.join(', ');
+                document.getElementById('pathologyAccuracy').value = pathology.accuracy;
+                openModal('pathologyModal');
+            }
+        }
+
+        function deletePathology(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette pathologie ?')) {
+                appData.pathologies = appData.pathologies.filter(p => p.id !== id);
+                showNotification('Pathologie supprimée avec succès', 'success');
+                renderPathologiesTable();
+                updateStats();
+            }
+        }
+
+        // Fonctions de gestion des utilisateurs
+        function showAddUserForm() {
+            showNotification('Fonctionnalité d\'ajout d\'utilisateur en cours de développement', 'info');
+        }
+
+        function editUser(id) {
+            showNotification('Fonctionnalité de modification d\'utilisateur en cours de développement', 'info');
+        }
+
+        function deleteUser(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
+                appData.users = appData.users.filter(u => u.id !== id);
+                showNotification('Utilisateur supprimé avec succès', 'success');
+                renderUsersTable();
+                updateStats();
+            }
+        }
+
+        // Fonctions de gestion des diagnostics
+        function showAddDiagnosticForm() {
+            showNotification('Fonctionnalité d\'ajout de diagnostic en cours de développement', 'info');
+        }
+
+        function editDiagnostic(id) {
+            showNotification('Fonctionnalité de modification de diagnostic en cours de développement', 'info');
+        }
+
+        function deleteDiagnostic(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce diagnostic ?')) {
+                appData.diagnostics = appData.diagnostics.filter(d => d.id !== id);
+                showNotification('Diagnostic supprimé avec succès', 'success');
+                renderDiagnosticsTable();
+                updateStats();
+            }
+        }
+
+        // Fonctions utilitaires
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function updateStats() {
+            const activeUsers = appData.users.filter(u => u.status === 'active').length;
+            const totalDiagnostics = appData.diagnostics.reduce((sum, d) => sum + d.uses, 0);
+            const availableProducts = appData.products.filter(p => p.status === 'available').length;
+            const avgAccuracy = appData.diagnostics.length > 0
+                ? Math.round(appData.diagnostics.reduce((sum, d) => sum + d.accuracy, 0) / appData.diagnostics.length)
+                : 0;
+
+            document.getElementById('totalUsers').textContent = activeUsers.toLocaleString();
+            document.getElementById('totalDiagnostics').textContent = totalDiagnostics.toLocaleString();
+            document.getElementById('totalProducts').textContent = availableProducts.toLocaleString();
+            document.getElementById('avgAccuracy').textContent = avgAccuracy + '%';
+        }
+
+        function saveSettings() {
+            showNotification('Paramètres sauvegardés avec succès', 'success');
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                showNotification('Déconnexion réussie', 'success');
+                setTimeout(() => {
+                    window.location.href = '/admin.html';
+                }, 1000);
+            }
+        }
+
+        // Gestionnaire de formulaire de produit
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                stock: parseInt(document.getElementById('productStock').value),
+                status: document.getElementById('productStatus').value,
+                mainBenefit: document.getElementById('productMainBenefit').value,
+                benefitCategories: document.getElementById('productBenefitCategories').value.split(',').map(cat => cat.trim()).filter(cat => cat),
+                benefits: document.getElementById('productBenefits').value.split('\n').map(benefit => benefit.trim()).filter(benefit => benefit)
+            };
+
+            if (editingProduct) {
+                // Modification
+                const index = appData.products.findIndex(p => p.id === editingProduct.id);
+                appData.products[index] = { ...editingProduct, ...formData };
+                showNotification('Produit modifié avec succès', 'success');
+            } else {
+                // Ajout
+                const newProduct = {
+                    id: Math.max(...appData.products.map(p => p.id)) + 1,
+                    ...formData
+                };
+                appData.products.push(newProduct);
+                showNotification('Produit ajouté avec succès', 'success');
+            }
+
+            closeModal('productModal');
+            renderProductsTable();
+            updateStats();
+        });
+
+        // Gestion du formulaire des pathologies
+        document.getElementById('pathologyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('pathologyName').value,
+                symptoms: document.getElementById('pathologySymptoms').value.split(',').map(s => s.trim()).filter(s => s),
+                category: document.getElementById('pathologyCategory').value,
+                recommendedProducts: document.getElementById('pathologyRecommendedProducts').value.split(',').map(p => parseInt(p.trim())).filter(p => !isNaN(p)),
+                accuracy: parseInt(document.getElementById('pathologyAccuracy').value),
+                uses: editingPathology ? editingPathology.uses : 0
+            };
+
+            if (editingPathology) {
+                // Modification
+                const index = appData.pathologies.findIndex(p => p.id === editingPathology.id);
+                appData.pathologies[index] = { ...editingPathology, ...formData };
+                showNotification('Pathologie modifiée avec succès', 'success');
+            } else {
+                // Ajout
+                const newPathology = {
+                    id: Math.max(...appData.pathologies.map(p => p.id)) + 1,
+                    ...formData
+                };
+                appData.pathologies.push(newPathology);
+                showNotification('Pathologie ajoutée avec succès', 'success');
+            }
+
+            closeModal('pathologyModal');
+            renderPathologiesTable();
+            updateStats();
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            renderUsersTable();
+            renderProductsTable();
+            renderPathologiesTable();
+            renderDiagnosticsTable();
+            updateStats();
+        });
+
+        // Fermer les modales en cliquant à l'extérieur
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

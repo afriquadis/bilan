@@ -3,10 +3,10 @@ const https = require('https');
 async function testAdminDirectAccess() {
   console.log('🔐 Test de l\'accès admin direct...');
 
-  const url = 'https://afriquadis-bilan-express-nbhkrxlep-afriquadis-projects.vercel.app/admin-direct';
+  const url = 'https://afriquadis-bilan-express-lruuo5mni-afriquadis-projects.vercel.app/admin-direct';
   
   const options = {
-    hostname: 'afriquadis-bilan-express-nbhkrxlep-afriquadis-projects.vercel.app',
+    hostname: 'afriquadis-bilan-express-lruuo5mni-afriquadis-projects.vercel.app',
     port: 443,
     path: '/admin-direct',
     method: 'GET',

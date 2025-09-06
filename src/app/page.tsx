@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   HeartIcon, 
   CpuChipIcon, 
@@ -12,35 +12,47 @@ import {
   ArrowRightIcon,
   PlayIcon,
   StarIcon,
-  CheckCircleIcon
+  CheckCircleIcon,
+  BeakerIcon,
+  ChatBubbleLeftRightIcon
 } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 
 const HomePage: React.FC = () => {
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
   const features = [
     {
       icon: CpuChipIcon,
-      title: 'Diagnostic IA Avancé',
-      description: 'Analyse intelligente de vos symptômes avec l\'intelligence artificielle de pointe',
-      color: 'from-blue-500 to-blue-600'
+      title: 'Diagnostic IA AFRIQUADIS',
+      description: 'Analyse intelligente avec 27 pathologies et kits produits personnalisés',
+      color: 'from-blue-500 to-blue-600',
+      stats: '27 pathologies',
+      link: '/diagnostic'
     },
     {
       icon: ShieldCheckIcon,
-      title: 'Sécurité Garantie',
-      description: 'Vos données médicales sont protégées par un chiffrement de niveau militaire',
-      color: 'from-green-500 to-green-600'
+      title: 'Consultation Virtuelle',
+      description: 'Consultez nos experts médicaux certifiés en ligne',
+      color: 'from-green-500 to-green-600',
+      stats: '24/7 disponible',
+      link: '/consultation'
     },
     {
       icon: ClockIcon,
-      title: 'Résultats Rapides',
-      description: 'Obtenez votre diagnostic en moins de 5 minutes avec une précision de 95%',
-      color: 'from-orange-500 to-orange-600'
+      title: 'Pharmacie Interactive',
+      description: 'Découvrez nos produits AFRIQUADIS avec leurs bienfaits',
+      color: 'from-orange-500 to-orange-600',
+      stats: '26 produits',
+      link: '/pharmacie'
     },
     {
       icon: HeartIcon,
       title: 'Suivi Personnalisé',
-      description: 'Accompagnement personnalisé et recommandations adaptées à votre profil',
-      color: 'from-blue-500 to-green-600'
+      description: 'Accompagnement personnalisé et recommandations adaptées',
+      color: 'from-purple-500 to-pink-600',
+      stats: '95% satisfaction',
+      link: '/dashboard'
     }
   ];
 
@@ -51,11 +63,73 @@ const HomePage: React.FC = () => {
     { number: '100%', label: 'Confidentialité', icon: LockClosedIcon }
   ];
 
+  const testimonials = [
+    {
+      name: 'Marie K.',
+      role: 'Patient',
+      content: 'Le diagnostic IA AFRIQUADIS m\'a aidée à identifier mes symptômes rapidement. Les recommandations de produits sont très précises.',
+      rating: 5,
+      avatar: '👩‍⚕️'
+    },
+    {
+      name: 'Dr. Jean M.',
+      role: 'Médecin',
+      content: 'Excellent outil d\'aide au diagnostic. Les kits produits AFRIQUADIS sont très efficaces pour mes patients.',
+      rating: 5,
+      avatar: '👨‍⚕️'
+    },
+    {
+      name: 'Fatou S.',
+      role: 'Patient',
+      content: 'La consultation virtuelle est très pratique. J\'ai pu obtenir des conseils personnalisés depuis chez moi.',
+      rating: 5,
+      avatar: '👩‍🦱'
+    }
+  ];
+
+  const quickActions = [
+    {
+      title: 'Diagnostic Express',
+      description: 'Analyse rapide de vos symptômes',
+      icon: CpuChipIcon,
+      color: 'from-blue-500 to-blue-600',
+      link: '/diagnostic'
+    },
+    {
+      title: 'Consultation Expert',
+      description: 'Parlez à un médecin certifié',
+      icon: ChatBubbleLeftRightIcon,
+      color: 'from-green-500 to-green-600',
+      link: '/consultation'
+    },
+    {
+      title: 'Pharmacie AFRIQUADIS',
+      description: 'Découvrez nos produits naturels',
+      icon: BeakerIcon,
+      color: 'from-orange-500 to-orange-600',
+      link: '/pharmacie'
+    },
+    {
+      title: 'Mon Dashboard',
+      description: 'Suivez votre santé',
+      icon: HeartIcon,
+      color: 'from-purple-500 to-pink-600',
+      link: '/dashboard'
+    }
+  ];
+
+  useEffect(() => {
+    if (testimonials.length === 0) return;
+    
+    const interval = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+    
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
+
   const handleQuickLogin = () => {
-    // Créer un cookie d'authentification temporaire
-    document.cookie = 'auth-token=test-token; path=/; max-age=3600';
-    // Rediriger vers le dashboard
-    window.location.href = '/dashboard';
+    window.location.href = '/admin-dashboard.html';
   };
 
   return (
@@ -114,12 +188,12 @@ const HomePage: React.FC = () => {
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
               Diagnostic de Santé
               <span className="block bg-gradient-to-r from-orange-600 to-blue-600 bg-clip-text text-transparent">
-                Intelligent
+                Intelligent AFRIQUADIS
               </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Découvrez la puissance de l'intelligence artificielle pour analyser vos symptômes 
-              et obtenir un diagnostic préliminaire en quelques minutes.
+              et obtenir un diagnostic préliminaire avec des kits produits AFRIQUADIS personnalisés.
             </p>
           </motion.div>
 
@@ -147,7 +221,7 @@ const HomePage: React.FC = () => {
                 className="bg-white text-gray-700 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-gray-200 hover:border-orange-300 hover:text-orange-600 transition-colors duration-200 flex items-center space-x-2"
               >
                 <UserIcon className="w-6 h-6" />
-                <span>Prendre RDV</span>
+                <span>Consultation Expert</span>
               </motion.button>
             </Link>
 
@@ -158,7 +232,7 @@ const HomePage: React.FC = () => {
               className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center space-x-2"
             >
               <UserIcon className="w-6 h-6" />
-              <span>Accès Dashboard</span>
+              <span>Accès Admin</span>
             </motion.button>
           </motion.div>
         </div>
@@ -190,17 +264,22 @@ const HomePage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="text-center group"
+                whileHover={{ y: -5, scale: 1.02 }}
+                className="text-center group cursor-pointer"
+                onClick={() => window.location.href = feature.link}
               >
-                <div className={`w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
+                <div className={`w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-200 shadow-lg`}>
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                <h3 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed mb-3">
                   {feature.description}
                 </p>
+                <div className="text-sm font-medium text-orange-600">
+                  {feature.stats}
+                </div>
               </motion.div>
             ))}
           </div>
@@ -235,6 +314,125 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Témoignages Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Ce que disent nos utilisateurs
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Découvrez les témoignages de nos patients et médecins partenaires
+            </p>
+          </motion.div>
+
+          <div className="relative">
+            {testimonials.length > 0 && (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentTestimonial}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -50 }}
+                  transition={{ duration: 0.5 }}
+                  className="max-w-4xl mx-auto text-center"
+                >
+                  <div className="bg-gradient-to-r from-orange-50 to-blue-50 rounded-2xl p-8 shadow-lg">
+                    <div className="text-6xl mb-4">{testimonials[currentTestimonial]?.avatar}</div>
+                    <div className="flex justify-center mb-4">
+                      {[...Array(testimonials[currentTestimonial]?.rating || 5)].map((_, i) => (
+                        <StarIcon key={i} className="w-6 h-6 text-yellow-400 fill-current" />
+                      ))}
+                    </div>
+                    <blockquote className="text-xl text-gray-700 mb-6 italic">
+                      "{testimonials[currentTestimonial]?.content}"
+                    </blockquote>
+                    <div>
+                      <div className="font-semibold text-gray-900">
+                        {testimonials[currentTestimonial]?.name}
+                      </div>
+                      <div className="text-orange-600">
+                        {testimonials[currentTestimonial]?.role}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            )}
+
+            <div className="flex justify-center mt-8 space-x-2">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentTestimonial(index)}
+                  title={`Voir le témoignage ${index + 1}`}
+                  aria-label={`Voir le témoignage ${index + 1}`}
+                  className={`w-3 h-3 rounded-full transition-all duration-200 ${
+                    index === currentTestimonial
+                      ? 'bg-orange-500 scale-125'
+                      : 'bg-gray-300 hover:bg-gray-400'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Actions Rapides Section */}
+      <section className="py-20 bg-gradient-to-r from-gray-50 to-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Accès Rapide
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Commencez votre parcours santé en quelques clics
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {quickActions.map((action, index) => (
+              <motion.div
+                key={action.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer group"
+                onClick={() => window.location.href = action.link}
+              >
+                <div className={`w-12 h-12 mx-auto mb-4 rounded-lg bg-gradient-to-br ${action.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
+                  <action.icon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">
+                  {action.title}
+                </h3>
+                <p className="text-gray-600 text-sm">
+                  {action.description}
+                </p>
+                <div className="mt-4 flex items-center justify-center text-orange-600 group-hover:text-orange-700 transition-colors">
+                  <ArrowRightIcon className="w-4 h-4" />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-orange-500 to-blue-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -248,7 +446,7 @@ const HomePage: React.FC = () => {
               Prêt à découvrir votre santé ?
             </h2>
             <p className="text-xl text-orange-100 mb-8">
-              Commencez votre diagnostic intelligent dès maintenant et prenez le contrôle de votre bien-être.
+              Commencez votre diagnostic intelligent dès maintenant et prenez le contrôle de votre bien-être avec AFRIQUADIS.
             </p>
             <Link href="/diagnostic">
               <motion.button

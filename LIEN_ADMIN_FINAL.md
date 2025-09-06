@@ -4,7 +4,7 @@
 
 ### **URL d'Accès Administrateur**
 ```
-https://afriquadis-bilan-express-nbhkrxlep-afriquadis-projects.vercel.app/admin-direct
+https://afriquadis-bilan-express-lruuo5mni-afriquadis-projects.vercel.app/admin-direct
 ```
 
 ### **Identifiants Admin**
@@ -15,7 +15,7 @@ https://afriquadis-bilan-express-nbhkrxlep-afriquadis-projects.vercel.app/admin-
 ## 📋 **Instructions d'Accès Simplifiées**
 
 ### **Étape 1 : Accéder à la Page**
-1. **Copiez ce lien** : `https://afriquadis-bilan-express-nbhkrxlep-afriquadis-projects.vercel.app/admin-direct`
+1. **Copiez ce lien** : `https://afriquadis-bilan-express-lruuo5mni-afriquadis-projects.vercel.app/admin-direct`
 2. **Collez-le dans votre navigateur**
 3. Vous arriverez sur la page de connexion administrateur
 
@@ -92,7 +92,7 @@ L'application est également accessible sur mobile :
 
 | Élément | Valeur |
 |---------|--------|
-| **🔗 Lien Admin** | `https://afriquadis-bilan-express-nbhkrxlep-afriquadis-projects.vercel.app/admin-direct` |
+| **🔗 Lien Admin** | `https://afriquadis-bilan-express-lruuo5mni-afriquadis-projects.vercel.app/admin-direct` |
 | **🔑 Mot de passe** | `AFRIQUADIS2024` |
 | **🎯 Destination** | Dashboard administrateur complet |
 | **🛡️ Sécurité** | Accès restreint par lien direct uniquement |
