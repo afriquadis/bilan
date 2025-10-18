@@ -28,6 +28,36 @@ const nextConfig = {
     workerThreads: false,
     cpus: 1,
   },
+  // Configuration optimisée pour le développement
+  webpack: (config, { dev, isServer }) => {
+    if (dev) {
+      config.watchOptions = {
+        poll: 1000,
+        aggregateTimeout: 300,
+      }
+      // Optimiser la compilation
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: 'all',
+          cacheGroups: {
+            default: false,
+            vendors: false,
+            vendor: {
+              name: 'vendor',
+              chunks: 'all',
+              test: /node_modules/,
+            },
+          },
+        },
+      }
+    }
+    return config
+  },
+  // Désactiver le service worker
+  async rewrites() {
+    return []
+  },
 };
 
 module.exports = nextConfig;

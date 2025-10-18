@@ -1,5 +1,8 @@
 'use client';
 
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+
 import { useEffect, useMemo, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import type { CartItem, Order, OrderItem } from '@/types';
@@ -9,7 +12,8 @@ export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
-  const { data: session } = useSession();
+  const sessionHook = useSession();
+  const session = sessionHook?.data as any;
 
   useEffect(() => {
     try {

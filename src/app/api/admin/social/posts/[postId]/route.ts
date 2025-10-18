@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { verifyToken } from '@/lib/auth';
+import { verifyToken, getClientIP } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
 // DELETE - Supprimer un post (admin seulement)
@@ -19,7 +19,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const decoded = verifyToken(token);
+    const decoded = verifyToken(token, getClientIP(request));
     if (!decoded || decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }
@@ -68,7 +68,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const decoded = verifyToken(token);
+    const decoded = verifyToken(token, getClientIP(request));
     if (!decoded || decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }

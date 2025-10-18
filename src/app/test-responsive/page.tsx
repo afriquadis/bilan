@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { 
   DevicePhoneMobileIcon,
   ComputerDesktopIcon,
-  TabletIcon,
+  DeviceTabletIcon,
   EyeIcon,
   EyeSlashIcon
 } from '@heroicons/react/24/outline';
@@ -21,7 +21,7 @@ export default function TestResponsivePage() {
 
   const viewportIcons = {
     mobile: DevicePhoneMobileIcon,
-    tablet: TabletIcon,
+    tablet: DeviceTabletIcon,
     desktop: ComputerDesktopIcon
   };
 

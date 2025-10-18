@@ -1,18 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SECURITY_CONFIG, logSecurityEvent } from './security';
 
-// Stockage en mémoire des tentatives (en production, utiliser Redis)
+// Stockage en mémoire des tentatives.
+// NOTE: Dans l'environnement Edge, timers et longs processus sont déconseillés.
+// Nous évitons setInterval et nous purgerons paresseusement lors des accès.
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
-
-// Nettoyage périodique des anciennes entrées
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, value] of rateLimitStore.entries()) {
-    if (now > value.resetTime) {
-      rateLimitStore.delete(key);
-    }
-  }
-}, 60000); // Nettoyage toutes les minutes
 
 export interface RateLimitConfig {
   windowMs: number;
@@ -37,6 +29,13 @@ export function createRateLimiter(config: Partial<RateLimitConfig> = {}) {
     const key = keyGenerator(request);
     const now = Date.now();
     
+    // Purge paresseuse d'une poignée d'entrées expirées pour éviter la croissance illimitée
+    let scanned = 0;
+    for (const [k, v] of rateLimitStore) {
+      if (v.resetTime <= now) rateLimitStore.delete(k);
+      if (++scanned > 25) break; // petit plafond par invocation
+    }
+
     // Récupérer ou créer l'entrée pour cette clé
     const entry = rateLimitStore.get(key) || { count: 0, resetTime: now + windowMs };
     
@@ -100,11 +99,14 @@ function defaultHandler(request: NextRequest): NextResponse {
 }
 
 // Récupération de l'IP client
-function getClientIP(request: NextRequest): string {
+export function getClientIP(request: NextRequest): string {
   // Vérifier les headers de proxy
   const forwardedFor = request.headers.get('x-forwarded-for');
   if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim();
+    const first = forwardedFor.split(',')[0];
+    if (first) {
+      return first.trim();
+    }
   }
   
   const realIP = request.headers.get('x-real-ip');

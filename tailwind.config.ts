@@ -107,18 +107,18 @@ const config: Config = {
           900: '#1e3a8a',
         },
         
-        // 🌟 NOUVELLES COULEURS KLOOK PERSONNALISÉES 🌟
-        // Couleurs primaires pour les dégradés
+        // 🌟 COULEURS KLOOK SANS VIOLET 🌟
+        // Couleurs primaires pour les dégradés (orange → bleu → vert)
         klook: {
-          from: '#4f46e5',
-          via: '#a855f7',
-          to: '#06b6d4',
+          from: '#fb923c',
+          via: '#3b82f6',
+          to: '#22c55e',
         },
-        // Couleurs d'accent pour les éléments secondaires
+        // Couleurs d'accent pour les éléments secondaires (sans violet)
         klookAccent: {
           yellow: '#f59e0b',
           pink: '#ec4899',
-          violet: '#7c3aed',
+          violet: '#22c55e', // remplacé par un vert
           cyan: '#22d3ee',
         }
       },
@@ -138,10 +138,10 @@ const config: Config = {
         'gradient-emerald': 'linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%)',
         'gradient-teal': 'linear-gradient(135deg, #14b8a6 0%, #0d9488 50%, #0f766e 100%)',
         
-        // Dégradés Violets
-        'gradient-purple': 'linear-gradient(135deg, #a855f7 0%, #9333ea 50%, #7c3aed 100%)',
-        'gradient-violet': 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%)',
-        'gradient-indigo': 'linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%)',
+        // Dégradés (remplacés pour éviter le violet)
+        'gradient-purple': 'linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%)',
+        'gradient-violet': 'linear-gradient(135deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%)',
+        'gradient-indigo': 'linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1e40af 100%)',
         
         // Dégradés Roses
         'gradient-pink': 'linear-gradient(135deg, #ec4899 0%, #db2777 50%, #be185d 100%)',
@@ -174,18 +174,18 @@ const config: Config = {
         'gradient-glass': 'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%)',
         'gradient-overlay-colorful': 'linear-gradient(135deg, rgba(251, 146, 60, 0.1) 0%, rgba(59, 130, 246, 0.1) 50%, rgba(139, 92, 246, 0.1) 100%)',
         
-        // 🌟 NOUVEAUX DÉGRADÉS INSPIRÉS DES IMAGES PARTAGÉES 🌟
-        // Dégradé Klook - Violet/Rose vers Bleu (comme sur la première image)
-        'gradient-klook': 'linear-gradient(180deg, #e879f9 0%, #c084fc 20%, #a855f7 40%, #8b5cf6 60%, #6366f1 80%, #3b82f6 100%)',
+        // 🌟 DÉGRADÉS INSPIRÉS (SANS VIOLET)
+        // Dégradé Klook - Orange → Bleu (sans violet)
+        'gradient-klook': 'linear-gradient(180deg, #fdba74 0%, #fb923c 20%, #f97316 40%, #60a5fa 60%, #3b82f6 80%, #1e40af 100%)',
         
         // Dégradé Experience - Bleu vers Orange/Jaune (comme sur la seconde image)
         'gradient-experience': 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 15%, #3b82f6 30%, #60a5fa 45%, #fbbf24 60%, #f59e0b 75%, #f97316 90%, #ea580c 100%)',
         
-        // Dégradé Mobile App - Violet clair vers Bleu foncé
-        'gradient-mobile-app': 'linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 15%, #d8b4fe 30%, #c084fc 45%, #a855f7 60%, #8b5cf6 75%, #6366f1 90%, #1e40af 100%)',
+        // Dégradé Mobile App - Bleu clair vers Bleu foncé (sans violet)
+        'gradient-mobile-app': 'linear-gradient(180deg, #dbeafe 0%, #bfdbfe 15%, #93c5fd 30%, #60a5fa 45%, #3b82f6 60%, #2563eb 75%, #1e40af 90%, #1e3a8a 100%)',
         
-        // Dégradé Modern UI - Rose pastel vers Bleu profond
-        'gradient-modern-ui': 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 20%, #f9a8d4 40%, #ec4899 60%, #be185d 80%, #8b5cf6 100%)',
+        // Dégradé Modern UI - Rose pastel vers Bleu profond (sans violet à la fin)
+        'gradient-modern-ui': 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 20%, #f9a8d4 40%, #ec4899 60%, #be185d 80%, #1e40af 100%)',
         
         // Dégradé Sunset Mobile - Orange chaud vers Bleu froid
         'gradient-sunset-mobile': 'linear-gradient(180deg, #fed7aa 0%, #fdba74 20%, #fb923c 40%, #f97316 60%, #ea580c 80%, #1e40af 100%)',

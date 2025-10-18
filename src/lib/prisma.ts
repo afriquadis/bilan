@@ -1,52 +1,96 @@
-// Version simplifiée pour Vercel (sans Prisma)
-// En production, cette version sera utilisée
+import { PrismaClient } from '@prisma/client';
 
-export class MockPrismaClient {
-  constructor() {
-    // Mock client
-  }
+// Client Prisma réel pour la base de données SQLite
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
 
-  // Méthodes mock pour éviter les erreurs
-  user = {
-    findUnique: () => null,
-    findMany: () => [],
-    create: () => ({}),
-    update: () => ({}),
-    delete: () => ({}),
-  };
+export const prisma = globalForPrisma.prisma ?? new PrismaClient({
+  log: ['query'],
+});
 
-  product = {
-    findUnique: () => null,
-    findMany: () => [],
-    create: () => ({}),
-    update: () => ({}),
-    delete: () => ({}),
-  };
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
 
-  order = {
-    findUnique: () => null,
-    findMany: () => [],
-    create: () => ({}),
-    update: () => ({}),
-    delete: () => ({}),
-  };
-
-  // Ajoutez d'autres modèles selon vos besoins
-}
-
-// Export du client mock
-export const prisma = new MockPrismaClient();
-
-// Fonction de connexion mock
+// Fonction de connexion à la base de données
 export async function connectDB() {
-  console.log('Mock database connection (Vercel deployment)');
-  return true;
+  try {
+    await prisma.$connect();
+    console.log('✅ Connexion à la base de données SQLite réussie');
+    return true;
+  } catch (error) {
+    console.error('❌ Erreur de connexion à la base de données:', error);
+    return false;
+  }
 }
 
-// Fonction de déconnexion mock
+// Fonction de déconnexion de la base de données
 export async function disconnectDB() {
-  console.log('Mock database disconnection (Vercel deployment)');
-  return true;
+  try {
+    await prisma.$disconnect();
+    console.log('✅ Déconnexion de la base de données réussie');
+    return true;
+  } catch (error) {
+    console.error('❌ Erreur de déconnexion:', error);
+    return false;
+  }
+}
+
+// Fonction pour initialiser la base de données avec des données de test
+export async function initializeDatabase() {
+  try {
+    // Vérifier si des utilisateurs existent déjà
+    const userCount = await prisma.user.count();
+    
+    if (userCount === 0) {
+      console.log('🔧 Initialisation de la base de données avec des données de test...');
+      
+      // Créer un utilisateur admin par défaut
+      const bcrypt = await import('bcryptjs');
+      const hashedPassword = await bcrypt.hash('admin123', 12);
+      
+      await prisma.user.create({
+        data: {
+          email: 'admin@afriquadis.com',
+          name: 'Administrateur AFRIQUADIS',
+          passwordHash: hashedPassword,
+          role: 'ADMIN',
+          phone: '+228 92543376',
+          isActive: true,
+          prefLang: 'fr',
+          prefEmail: true,
+          prefNotif: true
+        }
+      });
+
+      // Créer un utilisateur de test
+      const testPassword = await bcrypt.hash('test123', 12);
+      await prisma.user.create({
+        data: {
+          email: 'test@afriquadis.com',
+          name: 'Utilisateur Test',
+          passwordHash: testPassword,
+          role: 'PATIENT',
+          phone: '+228 12345678',
+          isActive: true,
+          prefLang: 'fr',
+          prefEmail: false,
+          prefNotif: true
+        }
+      });
+
+      console.log('✅ Base de données initialisée avec succès');
+      console.log('👤 Comptes créés:');
+      console.log('   - admin@afriquadis.com / admin123');
+      console.log('   - test@afriquadis.com / test123');
+    } else {
+      console.log(`✅ Base de données déjà initialisée (${userCount} utilisateurs)`);
+    }
+    
+    return true;
+  } catch (error) {
+    console.error('❌ Erreur lors de l\'initialisation:', error);
+    return false;
+  }
 }
 
 

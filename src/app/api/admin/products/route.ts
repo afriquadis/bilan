@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { verifyToken } from '@/lib/auth';
+import { verifyToken, getClientIP } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
 // GET - Récupérer tous les produits (admin)
@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const decoded = verifyToken(token);
+    const decoded = verifyToken(token, getClientIP(request));
     if (!decoded || decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const decoded = verifyToken(token);
+    const decoded = verifyToken(token, getClientIP(request));
     if (!decoded || decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }
@@ -143,7 +143,7 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const decoded = verifyToken(token);
+    const decoded = verifyToken(token, getClientIP(request));
     if (!decoded || decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }
@@ -216,7 +216,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const decoded = verifyToken(token);
+    const decoded = verifyToken(token, getClientIP(request));
     if (!decoded || decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 });
     }

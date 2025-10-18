@@ -78,23 +78,21 @@ export async function verifyPassword(password: string, hashedPassword: string): 
 
 export function generateToken(user: User, ip: string): string {
   const payload = {
-      userId: user.id, 
-      email: user.email,
+    userId: user.id, 
+    email: user.email,
     role: user.email === 'admin@afriquadis.com' ? 'admin' : 'user',
-    ip: ip, // Lier le token à l'IP
-    sessionId: generateSessionId(),
-    iat: Math.floor(Date.now() / 1000),
-    exp: Math.floor(Date.now() / 1000) + (SECURITY_CONFIG.SESSION.MAX_AGE / 1000)
+    ip: ip,
+    sessionId: generateSessionId()
   };
   
   return jwt.sign(payload, SECURITY_CONFIG.JWT_SECRET, { 
-    expiresIn: SECURITY_CONFIG.SESSION.MAX_AGE / 1000,
+    expiresIn: Math.floor(SECURITY_CONFIG.SESSION.MAX_AGE / 1000),
     issuer: 'afriquadis-app',
     audience: 'afriquadis-users'
   });
 }
 
-export function verifyToken(token: string, ip: string): any {
+export function verifyToken(token: string, ip?: string): any {
   try {
     const decoded = jwt.verify(token, SECURITY_CONFIG.JWT_SECRET, {
       issuer: 'afriquadis-app',
@@ -102,7 +100,7 @@ export function verifyToken(token: string, ip: string): any {
     }) as any;
     
     // Vérifier que le token correspond à l'IP actuelle
-    if (decoded.ip !== ip) {
+    if (ip && decoded.ip !== ip) {
       logSecurityEvent('Token IP mismatch', { 
         tokenIP: decoded.ip, 
         currentIP: ip,

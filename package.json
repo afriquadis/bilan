@@ -29,7 +29,9 @@
     "icons:gen": "node scripts/generate-icons.mjs",
     "import:afriquadis": "node scripts/import-afriquadis-products.js",
     "db:setup": "node scripts/setup-database.js",
-    "db:setup-sqlite": "node scripts/setup-sqlite.js"
+    "db:setup-sqlite": "node scripts/setup-sqlite.js",
+    "db:init": "node scripts/init-database.js",
+    "test:auth": "node scripts/test-auth.js"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

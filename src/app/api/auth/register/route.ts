@@ -1,53 +1,43 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createUser, generateToken, setAuthCookie, getClientIP } from '@/lib/auth';
-import { validatePassword, VALIDATION_SCHEMAS, sanitizeInput, logSecurityEvent } from '@/lib/security';
-import { authRateLimiter } from '@/lib/rateLimit';
 import { prisma } from '@/lib/prisma';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+
+// Configuration JWT
+const JWT_SECRET = process.env.JWT_SECRET || 'afriquadis-dev-secret-key-2024';
 
 export async function POST(request: NextRequest) {
   try {
-    // Application du rate limiting pour l'authentification
-    const rateLimitResult = authRateLimiter(request);
-    if (rateLimitResult.status === 429) {
-      return rateLimitResult;
-    }
-
     const { name, email, password, phone } = await request.json();
-    const ip = getClientIP(request);
 
-    // Sanitisation des entrées
-    const sanitizedName = sanitizeInput(name);
-    const sanitizedEmail = sanitizeInput(email.toLowerCase().trim());
-    const sanitizedPhone = phone ? sanitizeInput(phone) : undefined;
-
-    // Validation avec schéma Zod
-    try {
-      VALIDATION_SCHEMAS.USER_CREATE.parse({
-        name: sanitizedName,
-        email: sanitizedEmail,
-        password,
-        phone: sanitizedPhone
-      });
-    } catch (error: any) {
-      logSecurityEvent('Invalid registration data', { email: sanitizedEmail, ip, errors: error.errors }, 'warn');
+    // Validation basique
+    if (!name || !email || !password) {
       return NextResponse.json(
-        { error: 'Données invalides', details: error.errors },
+        { error: 'Nom, email et mot de passe requis' },
         { status: 400 }
       );
     }
 
-    // Validation avancée du mot de passe
-    const passwordValidation = validatePassword(password);
-    if (!passwordValidation.isValid) {
+    // Validation email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
       return NextResponse.json(
-        { error: 'Mot de passe non conforme', details: passwordValidation.errors },
+        { error: 'Format d\'email invalide' },
+        { status: 400 }
+      );
+    }
+
+    // Validation mot de passe
+    if (password.length < 6) {
+      return NextResponse.json(
+        { error: 'Le mot de passe doit contenir au moins 6 caractères' },
         { status: 400 }
       );
     }
 
     // Vérifier si l'utilisateur existe déjà
     const existingUser = await prisma.user.findUnique({
-      where: { email: sanitizedEmail }
+      where: { email: email.toLowerCase().trim() }
     });
 
     if (existingUser) {
@@ -57,39 +47,65 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Créer l'utilisateur avec les données sanitisées
-    const user = await createUser({
-      name: sanitizedName,
-      email: sanitizedEmail,
-      password,
-      phone: sanitizedPhone
+    // Hacher le mot de passe
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    // Créer l'utilisateur
+    const user = await prisma.user.create({
+      data: {
+        name: name.trim(),
+        email: email.toLowerCase().trim(),
+        passwordHash,
+        phone: phone?.trim() || null,
+        role: 'PATIENT',
+        isActive: true,
+        prefLang: 'fr',
+        prefEmail: false,
+        prefNotif: true,
+        loginAttempts: 0,
+        passwordChangedAt: new Date()
+      }
     });
 
-    // Log de sécurité pour la création réussie
-    logSecurityEvent('User registration successful', { 
-      userId: user.id, 
-      email: sanitizedEmail, 
-      ip 
-    }, 'info');
-
-    // Générer le token avec l'IP
-    const token = generateToken(user, ip);
+    // Générer le token JWT
+    const token = jwt.sign(
+      {
+        userId: user.id,
+        email: user.email,
+        role: user.email === 'admin@afriquadis.com' || user.email === 'admin@gmail.com' ? 'admin' : 'user'
+      },
+      JWT_SECRET,
+      { 
+        expiresIn: '7d',
+        issuer: 'afriquadis-app',
+        audience: 'afriquadis-users'
+      }
+    );
 
     // Créer la réponse
     const response = NextResponse.json({
       success: true,
+      token: token,
       user: {
         id: user.id,
         name: user.name,
         email: user.email,
-        phone: user.phone
+        phone: user.phone,
+        isAdmin: user.email === 'admin@afriquadis.com' || user.email === 'admin@gmail.com'
       }
     });
 
     // Définir le cookie d'authentification
-    setAuthCookie(response, token);
+    response.cookies.set('auth-token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      maxAge: 7 * 24 * 60 * 60, // 7 jours
+      path: '/'
+    });
 
     return response;
+
   } catch (error) {
     console.error('Erreur lors de l\'inscription:', error);
     return NextResponse.json(

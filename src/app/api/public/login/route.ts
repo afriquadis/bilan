@@ -58,9 +58,7 @@ export async function POST(request: NextRequest) {
       {
         userId: user.id,
         email: user.email,
-        role: user.email === 'admin@afriquadis.com' || user.email === 'admin@gmail.com' ? 'admin' : 'user',
-        iat: Math.floor(Date.now() / 1000),
-        exp: Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60) // 7 jours
+        role: user.email === 'admin@afriquadis.com' || user.email === 'admin@gmail.com' ? 'admin' : 'user'
       },
       process.env.JWT_SECRET || 'dev-secret-key-change-in-production',
       { 

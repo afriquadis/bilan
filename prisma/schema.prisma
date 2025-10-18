@@ -1,7 +1,6 @@
 // Schema AFRIQUADIS complet avec toutes les fonctionnalités
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
 }
 
 datasource db {

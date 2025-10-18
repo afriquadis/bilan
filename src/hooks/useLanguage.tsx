@@ -288,7 +288,7 @@ const translations = {
     'language.search': 'Buscar un idioma...',
     'language.notFound': 'No se encontró idioma'
   }
-};
+} as const;
 
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
@@ -328,7 +328,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const langTranslations = translations[currentLanguage.code as keyof typeof translations];
     if (!langTranslations) return key;
     
-    return langTranslations[key as keyof typeof langTranslations] || key;
+    return (langTranslations as Record<string, string>)[key] || key;
   };
 
   const isRTL = currentLanguage.direction === 'rtl';
@@ -355,3 +355,5 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     </LanguageContext.Provider>
   );
 };
+
+

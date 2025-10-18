@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import bcrypt from 'bcryptjs';
 
 // Configuration de sécurité
 export const SECURITY_CONFIG = {
@@ -137,7 +136,19 @@ export function validateFileUpload(file: File, maxSize: number = 5 * 1024 * 1024
 
 // Génération de token sécurisé
 export function generateSecureToken(): string {
-  return bcrypt.genSaltSync(12) + Date.now().toString(36) + Math.random().toString(36);
+  try {
+    // Prefer Web Crypto (available on Edge and modern runtimes)
+    const array = new Uint8Array(32);
+    if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+      globalThis.crypto.getRandomValues(array);
+      const base64 = btoa(String.fromCharCode(...Array.from(array)));
+      return base64.replace(/[^a-zA-Z0-9]/g, '').slice(0, 48);
+    }
+  } catch {}
+  // Fallback for non-crypto environments
+  return (
+    Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
+  ).slice(0, 48);
 }
 
 // Headers de sécurité
@@ -154,14 +165,16 @@ export function setSecurityHeaders(response: NextResponse): NextResponse {
   // Référent Policy
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   
-  // Content Security Policy
+  // Content Security Policy (plus stricte en production)
+  const isProd = process.env.NODE_ENV === 'production';
+  const scriptSrc = isProd ? "script-src 'self' 'unsafe-inline'" : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
   response.headers.set('Content-Security-Policy', [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+    scriptSrc + " https://static-bundles.visme.co",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://forms.visme.co",
     "frame-ancestors 'none'"
   ].join('; '));
   

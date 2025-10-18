@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import { LanguageProvider } from "@/hooks/useLanguage";
 import Link from "next/link";
 import { HeartIcon } from "@heroicons/react/24/outline";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,10 +19,10 @@ export const metadata: Metadata = {
   keywords: ["diagnostic", "santé", "symptômes", "AFRIQUADIS", "bilan", "médical"],
   authors: [{ name: "AFRIQUADIS" }],
   category: "Health & Medical",
-  themeColor: "#0ea5e9",
   icons: {
-    icon: "/afriquadis-logo.png",
-    shortcut: "/afriquadis-logo.png",
+    icon: "/android-chrome-192x192.png",
+    shortcut: "/android-chrome-192x192.png",
+    apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
 };
@@ -39,54 +42,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#0ea5e9" />
+        {/* theme-color géré via export viewport */}
       </head>
-      <body className={`${inter.className} bg-gradient-to-br from-neutral-50 to-neutral-100 min-h-screen font-sans antialiased`}>
-        {/* Navigation Simple */}
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              <Link href="/" className="flex items-center space-x-2">
-                <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-blue-600 rounded-xl flex items-center justify-center">
-                  <HeartIcon className="w-6 h-6 text-white" />
-                </div>
-                <span className="text-xl font-bold bg-gradient-to-r from-orange-600 to-blue-600 bg-clip-text text-transparent">
-                  AFRIQUADIS
-                </span>
-              </Link>
-              
-              <div className="hidden md:flex items-center space-x-8">
-                <Link href="/" className="text-gray-700 hover:text-orange-600 transition-colors">
-                  Accueil
-                </Link>
-                <Link href="/diagnostic" className="text-gray-700 hover:text-orange-600 transition-colors">
-                  Diagnostic
-                </Link>
-                <Link href="/catalogue" className="text-gray-700 hover:text-orange-600 transition-colors">
-                  Catalogue
-                </Link>
-                <Link href="/consultation" className="text-gray-700 hover:text-orange-600 transition-colors">
-                  Consultation
-                </Link>
-              </div>
-              
-              <div className="flex items-center space-x-4">
-                <button className="px-4 py-2 text-gray-700 hover:text-orange-600 transition-colors">
-                  Connexion
-                </button>
-                <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors">
-                  Inscription
-                </button>
-              </div>
-            </div>
-          </div>
-        </nav>
+      <body className={`${inter.className} bg-gradient-to-br from-neutral-50 to-neutral-100 dark:from-neutral-950 dark:to-neutral-900 dark:bg-neutral-900 dark:text-neutral-100 min-h-screen font-sans antialiased`}>
+        <ThemeProvider>
+          <LanguageProvider>
+            <Header />
 
         {/* Contenu Principal */}
-        <div className="min-h-screen pt-16">
-          {children}
-        </div>
+          <div className="min-h-screen pt-16">
+            {children}
+          </div>
 
         {/* Footer Simple */}
         <footer className="bg-gray-900 text-white">
@@ -132,6 +100,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
           </div>
         </footer>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

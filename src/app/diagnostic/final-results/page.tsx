@@ -1,5 +1,8 @@
 'use client';
 
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { runDiagnostic } from '@/lib/diagnosticEngineEnrichi';
@@ -19,7 +22,8 @@ interface SimpleSymptom {
 }
 
 export default function FinalResultsPage() {
-  const { data: session } = useSession();
+  const sessionHook = useSession();
+  const session = sessionHook?.data as any;
 
   const [patient, setPatient] = useState<PatientProfile | null>(null);
   const [selectedSymptoms, setSelectedSymptoms] = useState<SimpleSymptom[]>([]);

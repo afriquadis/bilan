@@ -62,6 +62,7 @@ export default function AdminPage() {
       const data = await response.json();
       
       if (!response.ok || !data.user || !data.user.isAdmin) {
+        setLoading(false);
         router.push('/');
         return;
       }
@@ -69,6 +70,7 @@ export default function AdminPage() {
       setUser(data.user);
     } catch (error) {
       console.error('Erreur de vérification auth:', error);
+      setLoading(false);
       router.push('/');
     }
   };
@@ -285,13 +287,13 @@ export default function AdminPage() {
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                           <div className="flex space-x-2">
-                            <button className="text-orange-600 hover:text-orange-900">
+                            <button aria-label="Voir l'utilisateur" title="Voir l'utilisateur" className="text-orange-600 hover:text-orange-900">
                               <EyeIcon className="w-4 h-4" />
                             </button>
-                            <button className="text-blue-600 hover:text-blue-900">
+                            <button aria-label="Modifier l'utilisateur" title="Modifier l'utilisateur" className="text-blue-600 hover:text-blue-900">
                               <PencilIcon className="w-4 h-4" />
                             </button>
-                            <button className="text-red-600 hover:text-red-900">
+                            <button aria-label="Supprimer l'utilisateur" title="Supprimer l'utilisateur" className="text-red-600 hover:text-red-900">
                               <TrashIcon className="w-4 h-4" />
                             </button>
                           </div>

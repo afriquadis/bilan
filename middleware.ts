@@ -120,7 +120,7 @@ export function middleware(request: NextRequest) {
   }
 
   // 7. Protection contre les attaques par traversée de répertoire
-  if (pathname.includes('..") || pathname.includes("%2e%2e")) {
+  if (pathname.includes('..') || pathname.includes('%2e%2e')) {
     logSecurityEvent('Directory traversal attempt', { ip, pathname }, 'error');
     return new NextResponse(null, { status: 400 });
   }
