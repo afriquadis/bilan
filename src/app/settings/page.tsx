@@ -17,7 +17,7 @@ import {
   ExclamationTriangleIcon,
   InformationCircleIcon,
   TrashIcon,
-  DownloadIcon,
+  ArrowDownTrayIcon,
   UploadIcon,
   CogIcon,
   HeartIcon,
@@ -830,7 +830,7 @@ export default function SettingsPage() {
                   <div className="space-y-6">
                     <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
                       <div className="flex items-center space-x-3 mb-4">
-                        <DownloadIcon className="w-6 h-6 text-blue-600" />
+                        <ArrowDownTrayIcon className="w-6 h-6 text-blue-600" />
                         <h3 className="text-lg font-semibold text-blue-900">Exporter vos données</h3>
                       </div>
                       <p className="text-blue-700 mb-4">

@@ -13,18 +13,18 @@ import {
   TrashIcon,
   PlusIcon,
   MagnifyingGlassIcon,
-  DownloadIcon,
+  ArrowDownTrayIcon,
   ShareIcon,
   PrinterIcon,
   ChartBarIcon,
-  TrendingUpIcon,
+  ArrowUpIcon,
   TrendingDownIcon,
   ExclamationTriangleIcon,
   CheckCircleIcon,
   ClockIcon,
   UserIcon,
   FunnelIcon,
-  SortAscendingIcon
+  ArrowUpIcon
 } from '@heroicons/react/24/outline';
 
 interface Bilan {
@@ -314,7 +314,7 @@ Contact: +228 92543376
           <div className="bg-white rounded-xl p-6 shadow-lg">
             <div className="flex items-center space-x-4">
               <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                <TrendingUpIcon className="w-6 h-6 text-white" />
+                <ArrowUpIcon className="w-6 h-6 text-white" />
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900">
@@ -394,7 +394,7 @@ Contact: +228 92543376
               onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
               className="flex items-center justify-center space-x-2 px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
-              <SortAscendingIcon className={`w-5 h-5 ${sortOrder === 'asc' ? 'text-orange-600' : 'text-gray-400'}`} />
+              <ArrowUpIcon className={`w-5 h-5 ${sortOrder === 'asc' ? 'text-orange-600' : 'text-gray-400'}`} />
               <span>{sortOrder === 'asc' ? 'Croissant' : 'Décroissant'}</span>
             </button>
           </div>
@@ -522,7 +522,7 @@ Contact: +228 92543376
                       className="p-2 text-gray-400 hover:text-green-600 transition-colors"
                       title="Exporter"
                     >
-                      <DownloadIcon className="w-5 h-5" />
+                      <ArrowDownTrayIcon className="w-5 h-5" />
                     </button>
                     
                     <button
@@ -654,7 +654,7 @@ Contact: +228 92543376
                   onClick={() => exportBilan(selectedBilan)}
                   className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors flex items-center space-x-2"
                 >
-                  <DownloadIcon className="w-4 h-4" />
+                  <ArrowDownTrayIcon className="w-4 h-4" />
                   <span>Exporter</span>
                 </button>
                 <button

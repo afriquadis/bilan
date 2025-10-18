@@ -8,7 +8,7 @@ import {
   HeartIcon,
   ShoppingCartIcon,
   CurrencyDollarIcon,
-  TrendingUpIcon,
+  ArrowUpIcon,
   TrendingDownIcon,
   EyeIcon,
   ClockIcon,
@@ -348,7 +348,7 @@ export default function AdminAnalyticsPage() {
 
           <div className="bg-white rounded-xl p-6 shadow-lg">
             <div className="flex items-center space-x-3">
-              <TrendingUpIcon className="w-8 h-8 text-purple-500" />
+              <ArrowUpIcon className="w-8 h-8 text-purple-500" />
               <div>
                 <p className="text-sm font-medium text-gray-600">Disponibilité</p>
                 <p className="text-xl font-bold text-gray-900">{analyticsData.performance.uptime}%</p>
