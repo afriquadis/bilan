@@ -1,4 +1,5 @@
 import DrAfriHealth from '@/components/DrAfriHealth';
+import AppShell from '@/components/AppShell';
 
 export const metadata = {
   title: 'Consultation Virtuelle Dr. AfriHealth - AFRIQUADIS',
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function ConsultationPage() {
-  return <DrAfriHealth />;
+  return (
+    <AppShell>
+      <DrAfriHealth />
+    </AppShell>
+  );
 }

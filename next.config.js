@@ -1,63 +1,41 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Configuration pour le développement local
-  // output: 'export', // Commenté pour le développement
-  // trailingSlash: true, // Commenté pour le développement
-  images: {
-    unoptimized: true
-  },
-  // Configuration pour le développement
-  reactStrictMode: true,
+  // Configuration stable et sans bugs
+  reactStrictMode: false,
   poweredByHeader: false,
-  // Pas de basePath pour éviter les problèmes de CSS
-  basePath: '',
-  assetPrefix: '',
-  // Désactiver temporairement le type checking
-  typescript: {
-    ignoreBuildErrors: true,
+  
+  // Configuration des images
+  images: {
+    unoptimized: true,
+    domains: ['localhost']
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  // Configuration de base pour Vercel
-  trailingSlash: false,
-  // Désactiver Prisma pour Vercel
-  experimental: {
-    serverComponentsExternalPackages: process.env.NODE_ENV === 'production' ? ['@prisma/client'] : [],
-    // Configuration pour Vercel
-    workerThreads: false,
-    cpus: 1,
-  },
-  // Configuration optimisée pour le développement
+  
+  // Export statique pour Capacitor (décommentez si besoin d'un build statique)
+  // output: 'export',
+  // trailingSlash: true,
+  
+  // Configuration webpack stable
   webpack: (config, { dev, isServer }) => {
     if (dev) {
+      // Configuration stable pour éviter les erreurs de chunk
+      config.optimization = {
+        splitChunks: false,
+        runtimeChunk: false,
+        minimize: false,
+        removeAvailableModules: false,
+        removeEmptyChunks: false
+      };
+      
+      // Configuration de watch stable
       config.watchOptions = {
         poll: 1000,
         aggregateTimeout: 300,
-      }
-      // Optimiser la compilation
-      config.optimization = {
-        ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            vendor: {
-              name: 'vendor',
-              chunks: 'all',
-              test: /node_modules/,
-            },
-          },
-        },
-      }
+        ignored: /node_modules/
+      };
     }
-    return config
-  },
-  // Désactiver le service worker
-  async rewrites() {
-    return []
-  },
+    
+    return config;
+  }
 };
 
 module.exports = nextConfig;

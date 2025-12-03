@@ -242,18 +242,56 @@ model ProductKit {
   @@index([totalPrice])
 }
 
-model Symptom {
-  id          String   @id @default(cuid())
-  name        String
-  description String?
-  category    String
-  severity    String
-  pathologies Json     // Array of pathology IDs
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  isActive    Boolean  @default(true)
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  name      String
+  properties Json?
+  timestamp DateTime @default(now())
+  userId    String?
+  sessionId String
   
-  @@index([category])
-  @@index([severity])
-  @@index([isActive])
+  @@index([name])
+  @@index([timestamp])
+  @@index([userId])
+  @@index([sessionId])
+}
+
+model PerformanceMetric {
+  id        String   @id @default(cuid())
+  name      String
+  value     Float
+  timestamp DateTime @default(now())
+  metadata  Json?
+  
+  @@index([name])
+  @@index([timestamp])
+  @@index([value])
+}
+
+model CacheEntry {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  @@index([key])
+  @@index([expiresAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // 'info', 'success', 'warning', 'error', 'diagnostic', 'order', 'user'
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  actionUrl String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  
+  @@index([userId])
+  @@index([read])
+  @@index([type])
+  @@index([createdAt])
 }

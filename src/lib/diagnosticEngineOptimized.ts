@@ -1,5 +1,5 @@
-import { pathologiesEnrichies } from '@/data/pathologies-enrichies.json';
-import { symptomesEnrichis } from '@/data/symptomes-enrichis.json';
+import pathologiesData from '@/data/pathologies-enrichies.json';
+import symptomesData from '@/data/symptomes-enrichis.json';
 
 // Types améliorés
 export interface SymptomData {
@@ -108,7 +108,7 @@ class AdvancedScoringEngine {
   }
 
   private buildPathologyProfiles() {
-    pathologiesEnrichies.forEach(pathology => {
+    (pathologiesData as any).pathologies?.forEach((pathology: any) => {
       const profile = {
         symptomes_obligatoires: pathology.symptomes_principaux.slice(0, 2),
         symptomes_supportifs: [...pathology.symptomes_principaux.slice(2), ...pathology.symptomes_secondaires],
@@ -134,7 +134,8 @@ class AdvancedScoringEngine {
       'severe': 1.5,
       'critique': 2.0
     };
-    score *= gravityMultiplier[pathology.gravite] || 1.0;
+    const grav = (pathology as any).gravite as keyof typeof gravityMultiplier;
+    score *= gravityMultiplier[grav] ?? 1.0;
 
     return Math.min(score, 100);
   }
@@ -447,13 +448,14 @@ class AdvancedScoringEngine {
   }
 
   private findDifferentialDiagnosis(pathology: PathologyData, selectedSymptoms: string[]): PathologyData[] {
-    return pathologiesEnrichies
-      .filter(p => p.id !== pathology.id)
-      .filter(p => {
+    const list = (((pathologiesData as any).pathologies || []) as unknown) as PathologyData[];
+    return list
+      .filter((p: PathologyData) => p.id !== pathology.id)
+      .filter((p: PathologyData) => {
         const commonSymptoms = this.findSymptomMatches(p, selectedSymptoms);
         return commonSymptoms.length >= 2;
       })
-      .sort((a, b) => {
+      .sort((a: PathologyData, b: PathologyData) => {
         const scoreA = this.findSymptomMatches(a, selectedSymptoms).length;
         const scoreB = this.findSymptomMatches(b, selectedSymptoms).length;
         return scoreB - scoreA;
@@ -539,7 +541,7 @@ export async function runOptimizedDiagnostic(
     const results: DiagnosticResultOptimized[] = [];
     
     // Traitement parallèle des pathologies par chunks
-    const pathologyChunks = chunkArray(pathologiesEnrichies, 10);
+    const pathologyChunks = chunkArray(((pathologiesData as any).pathologies || []) as any[], 10);
     
     for (const chunk of pathologyChunks) {
       const chunkResults = await Promise.all(

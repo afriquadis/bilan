@@ -25,12 +25,13 @@ export default function AITestButtons() {
       const diagnostic = await runDiagnostic(testSymptoms);
       console.log('Résultats du diagnostic:', diagnostic);
       
-      if (diagnostic.length > 0) {
+      if (diagnostic && diagnostic.length > 0) {
+        const top = diagnostic[0] as any;
         console.log('🎯 Top diagnostic:', {
-          pathologieId: diagnostic[0].pathologyId,
-          score: diagnostic[0].score,
-          confiance: diagnostic[0].confidence,
-          urgence: diagnostic[0].urgency
+          pathologieId: top?.pathologyId,
+          score: top?.score,
+          confiance: top?.confidence,
+          urgence: top?.urgency
         });
       } else {
         console.log('⚠️ Aucun diagnostic trouvé - test avec symptômes différents...');
@@ -38,7 +39,7 @@ export default function AITestButtons() {
         // Test avec d'autres symptômes
         const alternativeSymptoms = ['nausees', 'douleurs_abdominales'];
         console.log('Test avec symptômes alternatifs:', alternativeSymptoms);
-        const altDiagnostic = runDiagnostic(alternativeSymptoms);
+        const altDiagnostic = await runDiagnostic(alternativeSymptoms);
         console.log('Résultats alternatifs:', altDiagnostic);
       }
       

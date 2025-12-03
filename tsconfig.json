@@ -76,7 +76,8 @@
     "**/*.test.ts",
     "**/*.test.tsx",
     "**/*.spec.ts",
-      "**/*.spec.tsx",
-      "temp-api-backup/**"
+    "**/*.spec.tsx",
+    "temp-api-backup/**",
+    "prisma/seed.ts"
   ]
 }

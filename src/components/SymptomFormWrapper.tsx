@@ -46,7 +46,7 @@ export default function SymptomFormWrapper({ patientProfile }: SymptomFormWrappe
       <div className="flex items-center justify-center min-h-96">
         <LoadingSpinner 
           size="lg" 
-          color="green" 
+          color="primary" 
           text="Chargement du formulaire de diagnostic..."
         />
       </div>

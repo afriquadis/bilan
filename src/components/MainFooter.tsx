@@ -7,10 +7,8 @@ import {
   PhoneIcon, 
   EnvelopeIcon, 
   MapPinIcon,
-  FacebookIcon,
-  TwitterIcon,
-  InstagramIcon,
-  LinkedinIcon
+  LinkIcon,
+  GlobeAltIcon
 } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 
@@ -57,10 +55,8 @@ const MainFooter: React.FC = () => {
   ];
 
   const socialLinks = [
-    { name: 'Facebook', href: '#', icon: FacebookIcon },
-    { name: 'Twitter', href: '#', icon: TwitterIcon },
-    { name: 'Instagram', href: '#', icon: InstagramIcon },
-    { name: 'LinkedIn', href: '#', icon: LinkedinIcon }
+    { name: 'Site officiel', href: 'https://afriquadis.com', icon: GlobeAltIcon },
+    { name: 'Réseaux sociaux', href: 'https://linktr.ee/afriquadis', icon: LinkIcon }
   ];
 
   return (
@@ -155,33 +151,34 @@ const MainFooter: React.FC = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Coordonnées sans numéro de téléphone */}
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center">
-                <PhoneIcon className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-400">Téléphone</p>
-                <p className="text-white font-medium">+33 1 23 45 67 89</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
                 <EnvelopeIcon className="w-5 h-5 text-white" />
               </div>
               <div>
-                <p className="text-sm text-gray-400">Email</p>
+                <p className="text-sm text-gray-400">Contact</p>
                 <p className="text-white font-medium">contact@afriquadis.com</p>
               </div>
             </div>
             
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
                 <MapPinIcon className="w-5 h-5 text-white" />
               </div>
               <div>
                 <p className="text-sm text-gray-400">Adresse</p>
                 <p className="text-white font-medium">Paris, France</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                <EnvelopeIcon className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-400">Support</p>
+                <p className="text-white font-medium">support@afriquadis.com</p>
               </div>
             </div>
           </div>

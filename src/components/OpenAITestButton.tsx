@@ -23,25 +23,33 @@ export default function OpenAITestButton() {
       const startTime = Date.now();
       
       // const diagnostic = await runDiagnosticWithOpenAI(testSymptoms);
-      const diagnostic = { results: [], duration: 0 }; // Mock pour éviter l'erreur
+      type DiagnosticItem = {
+        pathology?: { name?: string };
+        score?: number;
+        confidence?: number;
+        urgency?: string;
+        aiInsights?: string[];
+      };
+      const diagnostic: { results: DiagnosticItem[]; duration: number } = { results: [], duration: 0 }; // Mock sécurisé
       const endTime = Date.now();
       const responseTime = endTime - startTime;
       
       console.log('🔍 Résultats du diagnostic OpenAI:', diagnostic);
       
-      if (diagnostic.results.length > 0) {
+      if (Array.isArray(diagnostic.results) && diagnostic.results.length > 0) {
+        const top = diagnostic.results[0] || {};
         const result = `🎉 Test OpenAI réussi !
 
 ⏱️ Temps de réponse: ${responseTime}ms
 🔍 Diagnostics trouvés: ${diagnostic.results.length}
 
 Top diagnostic:
-• Pathologie: ${diagnostic.results[0]?.pathology?.name || 'N/A'}
-• Score: ${diagnostic.results[0]?.score || 0}%
-• Confiance: ${diagnostic.results[0]?.confidence || 0}
-• Urgence: ${diagnostic.results[0]?.urgency || 'N/A'}
+• Pathologie: ${top?.pathology?.name || 'N/A'}
+• Score: ${top?.score || 0}%
+• Confiance: ${top?.confidence || 0}
+• Urgence: ${top?.urgency || 'N/A'}
 
-Insights IA: ${diagnostic.results[0]?.aiInsights?.slice(0, 2).join(', ') || 'N/A'}
+Insights IA: ${(top?.aiInsights || []).slice(0, 2).join(', ') || 'N/A'}
 
 Vérifiez la console pour plus de détails.`;
         

@@ -18,7 +18,6 @@ import {
   InformationCircleIcon,
   TrashIcon,
   ArrowDownTrayIcon,
-  UploadIcon,
   CogIcon,
   HeartIcon,
   ShoppingCartIcon,

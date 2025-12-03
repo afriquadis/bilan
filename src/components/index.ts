@@ -47,7 +47,6 @@ export { default as ModernNavigation } from './ModernNavigation';
 // Composants de Carousel
 export { default as SimpleCarousel } from './SimpleCarousel';
 export { default as CarouselWrapper } from './CarouselWrapper';
-export { default as HorizontalCarousel } from './HorizontalCarousel';
 
 // Composants de Test et Démo
 export { default as TestGradients } from './TestGradients';
@@ -80,7 +79,7 @@ export { default as ModernTitle } from './ModernTitle';
 export { default as CommentSection } from './CommentSection';
 
 // Composants de Rapports
-export { default as ReportToPrint } from './ReportToPrint';
+export { ReportToPrint } from './ReportToPrint';
 
 // Composants de Navigation Clavier
 export { default as KeyboardNavigation } from './KeyboardNavigation';
@@ -93,4 +92,4 @@ export { default as SymptomFormWrapper } from './SymptomFormWrapper';
 export { default as SEOHead } from './SEOHead';
 
 // Composants de Thème
-export { default as ThemeProvider } from './ThemeProvider';
+export { ThemeProvider } from './ThemeProvider';

@@ -46,7 +46,7 @@ const SearchBar = ({
       setIsLoading(true);
       const timer = setTimeout(() => {
         // Simulation de résultats
-        const mockResults: SearchResult[] = [
+        const rawResults = [
           {
             id: '1',
             title: 'Maux de tête',
@@ -68,10 +68,12 @@ const SearchBar = ({
             description: 'Pathologie affectant le système digestif',
             url: '/pathologies/troubles-digestifs'
           }
-        ].filter(item => 
+        ] as const;
+
+        const mockResults: SearchResult[] = rawResults.filter(item => 
           item.title.toLowerCase().includes(query.toLowerCase()) ||
           item.description?.toLowerCase().includes(query.toLowerCase())
-        );
+        ) as unknown as SearchResult[];
         
         setResults(mockResults);
         setIsLoading(false);

@@ -60,13 +60,13 @@ export async function POST(request: NextRequest) {
         <div class="section">
           <div class="section-title">Symptômes Analysés</div>
           <div>
-            ${selectedSymptoms.map(symptom => `<span class="symptom-tag">${symptom}</span>`).join(' ')}
+            ${selectedSymptoms.map((symptom: string) => `<span class="symptom-tag">${symptom}</span>`).join(' ')}
           </div>
         </div>
 
         <div class="section">
           <div class="section-title">Résultats du Diagnostic</div>
-          ${results.map(result => `
+          ${results.map((result: any) => `
             <div class="pathology">
               <div class="pathology-title">${result.name}</div>
               <p><strong>Confiance:</strong> <span class="confidence">${result.confidence}%</span></p>
@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
               
               <div class="section">
                 <strong>Recommandations:</strong>
-                ${result.recommendations.map(rec => `<div class="recommendation">• ${rec}</div>`).join('')}
+                ${result.recommendations.map((rec: string) => `<div class="recommendation">• ${rec}</div>`).join('')}
               </div>
               
               <div class="section">
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
                 <p>${result.afriquadisKit.description}</p>
                 <p><strong>Prix:</strong> ${result.afriquadisKit.price}</p>
                 <p><strong>Produits inclus:</strong></p>
-                ${result.afriquadisKit.products.map(product => `<div class="recommendation">• ${product}</div>`).join('')}
+                ${result.afriquadisKit.products.map((product: string) => `<div class="recommendation">• ${product}</div>`).join('')}
               </div>
               
               ${result.emergency ? '<p style="color: #dc2626; font-weight: bold;">⚠️ URGENCE MÉDICALE - Consultation immédiate requise</p>' : ''}

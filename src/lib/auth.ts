@@ -14,12 +14,12 @@ import { authRateLimiter, blacklistIP } from './rateLimit';
 // Fonction utilitaire pour récupérer l'IP client
 export function getClientIP(request: NextRequest): string {
   const forwardedFor = request.headers.get('x-forwarded-for');
-  if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim();
+  if (typeof forwardedFor === 'string' && forwardedFor.length > 0) {
+    return forwardedFor.split(',')[0]?.trim() || 'unknown';
   }
   
   const realIP = request.headers.get('x-real-ip');
-  if (realIP) {
+  if (typeof realIP === 'string' && realIP.length > 0) {
     return realIP;
   }
   
@@ -120,7 +120,7 @@ export function verifyToken(token: string, ip?: string): any {
     
     return decoded;
   } catch (error) {
-    logSecurityEvent('Token verification failed', { error: error.message }, 'warn');
+    logSecurityEvent('Token verification failed', { error: String(error) }, 'warn');
     return null;
   }
 }
@@ -177,7 +177,7 @@ export async function getCurrentUser(request: NextRequest): Promise<AuthUser | n
       isAdmin: decoded.role === 'admin'
     };
   } catch (error) {
-    logSecurityEvent('Error getting current user', { error: error.message }, 'error');
+    logSecurityEvent('Error getting current user', { error: String(error) }, 'error');
     return null;
   }
 }

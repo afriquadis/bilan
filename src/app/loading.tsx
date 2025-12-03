@@ -6,7 +6,7 @@ export default function Loading() {
       <div className="text-center">
         <LoadingSpinner 
           size="lg" 
-          color="green" 
+          color="primary" 
           text="Chargement de l'application..."
         />
         <p className="text-gray-600 mt-4 text-sm">

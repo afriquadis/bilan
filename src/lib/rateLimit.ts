@@ -181,6 +181,11 @@ export function blacklistIP(ip: string, duration: number = 24 * 60 * 60 * 1000):
   logSecurityEvent('IP blacklisted', { ip, duration }, 'warn');
 }
 
+// Fonction rateLimit simple pour compatibilité
+export function rateLimit(request: NextRequest): NextResponse | null {
+  return authRateLimiter(request);
+}
+
 // Middleware de protection contre les attaques par déni de service
 export function ddosProtection(request: NextRequest): NextResponse | null {
   const ip = getClientIP(request);

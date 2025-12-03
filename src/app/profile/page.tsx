@@ -121,6 +121,7 @@ export default function ProfilePage() {
               <button
                 onClick={handleLogout}
                 className="flex items-center space-x-2 text-gray-600 hover:text-red-600 transition-colors"
+                aria-label="Se déconnecter"
               >
                 <ArrowRightOnRectangleIcon className="w-5 h-5" />
                 <span>Déconnexion</span>

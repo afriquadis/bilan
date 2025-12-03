@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import AppShell from '@/components/AppShell';
 import { motion } from 'framer-motion';
 import { 
   ArrowLeftIcon,
@@ -18,13 +19,13 @@ import {
   PrinterIcon,
   ChartBarIcon,
   ArrowUpIcon,
-  TrendingDownIcon,
+  ArrowTrendingDownIcon,
   ExclamationTriangleIcon,
   CheckCircleIcon,
   ClockIcon,
   UserIcon,
   FunnelIcon,
-  ArrowUpIcon
+  XMarkIcon
 } from '@heroicons/react/24/outline';
 
 interface Bilan {
@@ -55,28 +56,28 @@ export default function DashboardBilansPage() {
   const router = useRouter();
 
   useEffect(() => {
-    const checkAuth = async () => {
-      try {
+  const checkAuth = async () => {
+    try {
         const token = localStorage.getItem('auth-token');
         const userData = localStorage.getItem('user');
-        
+      
         if (!token || !userData) {
-          router.push('/');
-          return;
-        }
-        
+        router.push('/');
+        return;
+      }
+      
         const user = JSON.parse(userData);
         setUser(user);
         
         // Charger les bilans depuis localStorage
         loadBilans();
-      } catch (error) {
-        console.error('Erreur de vérification auth:', error);
-        router.push('/');
-      } finally {
-        setLoading(false);
-      }
-    };
+    } catch (error) {
+      console.error('Erreur de vérification auth:', error);
+      router.push('/');
+    } finally {
+      setLoading(false);
+    }
+  };
 
     checkAuth();
   }, [router]);
@@ -207,12 +208,12 @@ Contact: +228 92543376
 
     const blob = new Blob([content], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
+        const a = document.createElement('a');
+        a.href = url;
     a.download = `bilan-${bilan.patientNom}-${new Date(bilan.date).toISOString().split('T')[0]}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
 
@@ -248,7 +249,8 @@ Contact: +228 92543376
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-blue-50">
+    <AppShell>
+    <div className="min-h-screen">
       {/* Header */}
       <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -341,9 +343,9 @@ Contact: +228 92543376
                   }).length}
                 </div>
                 <div className="text-gray-600">Ce mois-ci</div>
-              </div>
             </div>
           </div>
+        </div>
         </motion.div>
 
         {/* Filtres et recherche */}
@@ -363,8 +365,8 @@ Contact: +228 92543376
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
               />
-            </div>
-            
+        </div>
+
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
@@ -428,8 +430,8 @@ Contact: +228 92543376
                   <span>Faire un diagnostic</span>
                 </Link>
               )}
-            </div>
-          ) : (
+          </div>
+        ) : (
             filteredAndSortedBilans.map((bilan, index) => (
               <motion.div
                 key={bilan.id}
@@ -478,32 +480,32 @@ Contact: +228 92543376
                           <p className="text-green-600 font-semibold">
                             {bilan.totalPrice.toLocaleString()} FCFA
                           </p>
-                        </div>
+                      </div>
                       )}
                     </div>
-                    
+
                     {bilan.symptoms && bilan.symptoms.length > 0 && (
-                      <div className="mb-4">
+                    <div className="mb-4">
                         <h4 className="font-medium text-gray-900 mb-2">Symptômes:</h4>
-                        <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-2">
                           {bilan.symptoms.slice(0, 5).map((symptom, i) => (
                             <span 
                               key={i}
                               className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full"
                             >
-                              {symptom}
-                            </span>
-                          ))}
+                            {symptom}
+                          </span>
+                        ))}
                           {bilan.symptoms.length > 5 && (
                             <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
                               +{bilan.symptoms.length - 5} autres
                             </span>
                           )}
-                        </div>
+                          </div>
                       </div>
                     )}
                   </div>
-                  
+
                   <div className="flex items-center space-x-2 ml-4">
                     <button
                       onClick={() => {
@@ -644,9 +646,9 @@ Contact: +228 92543376
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
-            </div>
+          </div>
+        )}
+      </div>
 
             <div className="p-6 border-t bg-gray-50">
               <div className="flex justify-end space-x-3">
@@ -676,5 +678,6 @@ Contact: +228 92543376
         </div>
       )}
     </div>
+    </AppShell>
   );
 }

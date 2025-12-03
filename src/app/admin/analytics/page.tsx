@@ -9,11 +9,10 @@ import {
   ShoppingCartIcon,
   CurrencyDollarIcon,
   ArrowUpIcon,
-  TrendingDownIcon,
+  ArrowTrendingDownIcon,
   EyeIcon,
   ClockIcon,
   CalendarIcon,
-  ArrowUpIcon,
   ArrowDownIcon,
   ExclamationTriangleIcon,
   CheckCircleIcon,
@@ -130,8 +129,8 @@ export default function AdminAnalyticsPage() {
     }
   };
 
-  const generateUserActivityData = () => {
-    const data = [];
+  const generateUserActivityData = (): Array<{ date: string; users: number; diagnostics: number }> => {
+    const data: Array<{ date: string; users: number; diagnostics: number }> = [];
     const days = timeRange === '7d' ? 7 : timeRange === '30d' ? 30 : 90;
     
     for (let i = days - 1; i >= 0; i--) {
@@ -139,7 +138,7 @@ export default function AdminAnalyticsPage() {
       date.setDate(date.getDate() - i);
       
       data.push({
-        date: date.toISOString().split('T')[0],
+        date: date.toISOString().slice(0, 10),
         users: Math.floor(Math.random() * 100) + 50,
         diagnostics: Math.floor(Math.random() * 200) + 100
       });
@@ -217,6 +216,7 @@ export default function AdminAnalyticsPage() {
                 value={timeRange}
                 onChange={(e) => setTimeRange(e.target.value as any)}
                 className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                aria-label="Plage de temps"
               >
                 <option value="7d">7 derniers jours</option>
                 <option value="30d">30 derniers jours</option>

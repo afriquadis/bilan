@@ -1,24 +1,17 @@
 {
-  "name": "Bilan Express - AFRIQUADIS",
-  "short_name": "BilanExpress",
+  "name": "AFRIQUADIS - Santé Intelligente",
+  "short_name": "AFRIQUADIS",
+  "description": "Diagnostic médical intelligent avec IA, consultations virtuelles et pharmacie intégrée",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f9ff",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
   "theme_color": "#0ea5e9",
+  "scope": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/android-chrome-192x192.png",
-      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
@@ -27,6 +20,31 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "categories": ["medical", "health", "lifestyle"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Diagnostic IA",
+      "short_name": "Diagnostic",
+      "description": "Lancer un diagnostic médical intelligent",
+      "url": "/diagnostic",
+      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Docteur AFRIQUADIS",
+      "short_name": "Consultation",
+      "description": "Consultation virtuelle avec un médecin",
+      "url": "/consultation",
+      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pharmacie",
+      "short_name": "Pharmacie",
+      "description": "Acheter des produits de santé",
+      "url": "/pharmacie",
+      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
     }
   ]
 }

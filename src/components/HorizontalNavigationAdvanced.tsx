@@ -80,14 +80,16 @@ export default function HorizontalNavigationAdvanced({ children }: HorizontalNav
   // Gestion du swipe tactile
   const handleTouchStart = (e: React.TouchEvent) => {
     setIsDragging(true);
-    setDragStart(e.touches[0].clientX);
+    const t = e.touches && e.touches.length > 0 ? e.touches[0] : null;
+    setDragStart(t ? t.clientX : 0);
     setDragOffset(0);
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (!isDragging) return;
     e.preventDefault();
-    const currentX = e.touches[0].clientX;
+    const t = e.touches && e.touches.length > 0 ? e.touches[0] : null;
+    const currentX = t ? t.clientX : dragStart;
     const offset = currentX - dragStart;
     setDragOffset(offset);
   };
@@ -168,7 +170,7 @@ export default function HorizontalNavigationAdvanced({ children }: HorizontalNav
     return () => container.removeEventListener('scroll', handleScroll);
   }, [currentIndex]);
 
-  const currentNav = navigation[currentIndex];
+  const currentNav = navigation[currentIndex] ?? navigation[0];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-klook-from via-klook-via to-klook-to relative overflow-hidden">
@@ -217,8 +219,7 @@ export default function HorizontalNavigationAdvanced({ children }: HorizontalNav
       {/* Container principal avec scroll horizontal */}
       <div 
         ref={containerRef}
-        className="flex overflow-x-scroll snap-x snap-mandatory scrollbar-hide h-screen"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        className="flex overflow-x-scroll snap-x snap-mandatory scrollbar-hide h-screen [scrollbar-width:none] [-ms-overflow-style:none]"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -595,7 +596,7 @@ export default function HorizontalNavigationAdvanced({ children }: HorizontalNav
           transition={{ duration: 0.5 }}
           className="bg-gradient-to-r from-white/20 to-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white/90 text-sm border border-white/20"
         >
-          Section {currentIndex + 1} sur {navigation.length} • {currentNav.name}
+          Section {currentIndex + 1} sur {navigation.length} • {currentNav?.name ?? ''}
         </motion.div>
       </div>
     </div>

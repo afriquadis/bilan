@@ -18,6 +18,11 @@ export function middleware(request: NextRequest) {
   const pathname = url.pathname;
   const ip = getClientIP(request);
 
+  // Laisser passer sans traitement les assets Next.js et fichiers publics
+  if (pathname.startsWith('/_next') || pathname === '/favicon.ico' || pathname.startsWith('/public/')) {
+    return NextResponse.next();
+  }
+
   // Log de sécurité pour toutes les requêtes
   logSecurityEvent('Request received', {
     ip,
@@ -33,9 +38,8 @@ export function middleware(request: NextRequest) {
     return ddosResponse;
   }
 
-  // 2. Bloquer les requêtes vers les fichiers de debug Next.js
-  if (pathname.includes('__nextjs_original-stack-frames') || 
-      pathname.includes('_next/static/chunks/') ||
+  // 2. Bloquer certaines ressources sensibles (laisser passer les assets Next.js)
+  if (pathname.includes('__nextjs_original-stack-frames') ||
       pathname === '/sw.js' ||
       pathname.includes('.env') ||
       pathname.includes('package.json') ||

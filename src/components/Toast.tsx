@@ -1,132 +1,197 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { XMarkIcon, CheckCircleIcon, ExclamationTriangleIcon, InformationCircleIcon, XCircleIcon } from '@heroicons/react/24/outline';
+import React, { createContext, useContext, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  XMarkIcon, 
+  CheckCircleIcon, 
+  ExclamationCircleIcon, 
+  InformationCircleIcon,
+  ExclamationTriangleIcon 
+} from '@heroicons/react/24/outline';
 
-export interface ToastProps {
+export type ToastType = 'success' | 'error' | 'warning' | 'info';
+
+export interface Toast {
   id: string;
-  type: 'success' | 'error' | 'warning' | 'info';
+  type: ToastType;
   title: string;
   message?: string;
   duration?: number;
-  onClose: (id: string) => void;
+  action?: {
+    label: string;
+    onClick: () => void;
+  };
 }
 
-const Toast = ({ id, type, title, message, duration = 5000, onClose }: ToastProps) => {
-  const [isVisible, setIsVisible] = useState(false);
+interface ToastContextType {
+  toasts: Toast[];
+  showToast: (toast: Omit<Toast, 'id'>) => void;
+  hideToast: (id: string) => void;
+  success: (title: string, message?: string) => void;
+  error: (title: string, message?: string) => void;
+  warning: (title: string, message?: string) => void;
+  info: (title: string, message?: string) => void;
+}
 
-  useEffect(() => {
-    setIsVisible(true);
-    const timer = setTimeout(() => {
-      handleClose();
-    }, duration);
+const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
-    return () => clearTimeout(timer);
-  }, [duration]);
+export const useToast = () => {
+  const context = useContext(ToastContext);
+  if (!context) {
+    throw new Error('useToast must be used within a ToastProvider');
+  }
+  return context;
+};
 
-  const handleClose = () => {
-    setIsVisible(false);
-    setTimeout(() => onClose(id), 300);
-  };
+export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [toasts, setToasts] = useState<Toast[]>([]);
 
-  const icons = {
-    success: CheckCircleIcon,
-    error: XCircleIcon,
-    warning: ExclamationTriangleIcon,
-    info: InformationCircleIcon,
-  };
+  const hideToast = useCallback((id: string) => {
+    setToasts(prev => prev.filter(toast => toast.id !== id));
+  }, []);
 
-  const colors = {
-    success: 'bg-green-50 border-green-200 text-green-800',
-    error: 'bg-red-50 border-red-200 text-red-800',
-    warning: 'bg-yellow-50 border-yellow-200 text-yellow-800',
-    info: 'bg-blue-50 border-blue-200 text-blue-800',
-  };
+  const showToast = useCallback((toast: Omit<Toast, 'id'>) => {
+    const id = Math.random().toString(36).substring(7);
+    const newToast = { ...toast, id };
+    
+    setToasts(prev => [...prev, newToast]);
 
-  const iconColors = {
-    success: 'text-green-400',
-    error: 'text-red-400',
-    warning: 'text-yellow-400',
-    info: 'text-blue-400',
-  };
+    // Auto-dismiss après la durée spécifiée (défaut 5 secondes)
+    const duration = toast.duration ?? 5000;
+    if (duration > 0) {
+      setTimeout(() => {
+        hideToast(id);
+      }, duration);
+    }
+  }, [hideToast]);
 
-  const Icon = icons[type];
+  const success = useCallback((title: string, message?: string) => {
+    showToast({ type: 'success', title, message });
+  }, [showToast]);
+
+  const error = useCallback((title: string, message?: string) => {
+    showToast({ type: 'error', title, message, duration: 7000 });
+  }, [showToast]);
+
+  const warning = useCallback((title: string, message?: string) => {
+    showToast({ type: 'warning', title, message });
+  }, [showToast]);
+
+  const info = useCallback((title: string, message?: string) => {
+    showToast({ type: 'info', title, message });
+  }, [showToast]);
 
   return (
-    <div
-      className={`
-        fixed top-4 right-4 max-w-sm w-full shadow-lg rounded-lg border
-        transform transition-all duration-300 ease-in-out z-50
-        ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}
-        ${colors[type]}
-      `}
-    >
-      <div className="flex items-start p-4">
-        <Icon className={`w-6 h-6 mr-3 mt-0.5 ${iconColors[type]}`} />
-        <div className="flex-1">
-          <h4 className="font-semibold text-sm">{title}</h4>
-          {message && (
-            <p className="text-sm opacity-90 mt-1">{message}</p>
-          )}
-        </div>
-        <button
-          onClick={handleClose}
-          className="ml-4 inline-flex text-gray-400 hover:text-gray-600 transition-colors"
-          aria-label="Fermer la notification"
-          title="Fermer"
-        >
-          <XMarkIcon className="w-5 h-5" />
-        </button>
-      </div>
-      
-      {/* Progress bar */}
-      <div className="h-1 bg-black bg-opacity-10">
-        <div 
-          className="h-full bg-current opacity-50 transition-all linear"
-          style={{ 
-            animation: `toast-progress ${duration}ms linear`,
-            width: '100%'
-          }}
-        />
-      </div>
+    <ToastContext.Provider value={{ toasts, showToast, hideToast, success, error, warning, info }}>
+      {children}
+      <ToastContainer toasts={toasts} hideToast={hideToast} />
+    </ToastContext.Provider>
+  );
+};
+
+interface ToastContainerProps {
+  toasts: Toast[];
+  hideToast: (id: string) => void;
+}
+
+const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, hideToast }) => {
+  return (
+    <div className="fixed top-4 right-4 z-[9999] space-y-2 pointer-events-none">
+      <AnimatePresence>
+        {toasts.map(toast => (
+          <ToastComponent key={toast.id} toast={toast} hideToast={hideToast} />
+        ))}
+      </AnimatePresence>
     </div>
   );
 };
 
-// Toast Container Component
-export interface ToastData {
-  id: string;
-  type: 'success' | 'error' | 'warning' | 'info';
-  title: string;
-  message?: string;
-  duration?: number;
+interface ToastComponentProps {
+  toast: Toast;
+  hideToast: (id: string) => void;
 }
 
-interface ToastContainerProps {
-  toasts: ToastData[];
-  onRemove: (id: string) => void;
-}
+const ToastComponent: React.FC<ToastComponentProps> = ({ toast, hideToast }) => {
+  const typeStyles = {
+    success: {
+      bg: 'bg-green-50 dark:bg-green-900/20',
+      border: 'border-green-200 dark:border-green-800',
+      text: 'text-green-800 dark:text-green-200',
+      title: 'text-green-900 dark:text-green-100',
+      icon: CheckCircleIcon,
+      iconColor: 'text-green-600 dark:text-green-400'
+    },
+    error: {
+      bg: 'bg-red-50 dark:bg-red-900/20',
+      border: 'border-red-200 dark:border-red-800',
+      text: 'text-red-800 dark:text-red-200',
+      title: 'text-red-900 dark:text-red-100',
+      icon: ExclamationCircleIcon,
+      iconColor: 'text-red-600 dark:text-red-400'
+    },
+    warning: {
+      bg: 'bg-yellow-50 dark:bg-yellow-900/20',
+      border: 'border-yellow-200 dark:border-yellow-800',
+      text: 'text-yellow-800 dark:text-yellow-200',
+      title: 'text-yellow-900 dark:text-yellow-100',
+      icon: ExclamationTriangleIcon,
+      iconColor: 'text-yellow-600 dark:text-yellow-400'
+    },
+    info: {
+      bg: 'bg-blue-50 dark:bg-blue-900/20',
+      border: 'border-blue-200 dark:border-blue-800',
+      text: 'text-blue-800 dark:text-blue-200',
+      title: 'text-blue-900 dark:text-blue-100',
+      icon: InformationCircleIcon,
+      iconColor: 'text-blue-600 dark:text-blue-400'
+    }
+  };
 
-export const ToastContainer = ({ toasts, onRemove }: ToastContainerProps) => {
+  const styles = typeStyles[toast.type];
+  const Icon = styles.icon;
+
   return (
-    <>
-      <style jsx global>{`
-        @keyframes toast-progress {
-          from { width: 100%; }
-          to { width: 0%; }
-        }
-      `}</style>
-      <div className="fixed top-0 right-0 z-50 p-4 space-y-4">
-        {toasts.map((toast) => (
-          <Toast
-            key={toast.id}
-            {...toast}
-            onClose={onRemove}
-          />
-        ))}
+    <motion.div
+      initial={{ opacity: 0, x: 300 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: 300 }}
+      transition={{ duration: 0.3 }}
+      className={`
+        pointer-events-auto min-w-[320px] max-w-md p-4 rounded-xl border-2 shadow-lg
+        ${styles.bg} ${styles.border}
+      `}
+    >
+      <div className="flex items-start gap-3">
+        <Icon className={`w-6 h-6 flex-shrink-0 mt-0.5 ${styles.iconColor}`} />
+        <div className="flex-1 min-w-0">
+          <h4 className={`font-semibold text-sm ${styles.title}`}>
+            {toast.title}
+          </h4>
+          {toast.message && (
+            <p className={`text-sm mt-1 ${styles.text}`}>
+              {toast.message}
+            </p>
+          )}
+          {toast.action && (
+            <button
+              onClick={toast.action.onClick}
+              className={`text-sm font-medium mt-2 ${styles.title} hover:underline`}
+            >
+              {toast.action.label}
+            </button>
+          )}
+        </div>
+        <button
+          onClick={() => hideToast(toast.id)}
+          className="flex-shrink-0 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors"
+          aria-label="Fermer"
+        >
+          <XMarkIcon className="w-5 h-5" />
+        </button>
       </div>
-    </>
+    </motion.div>
   );
 };
 
-export default Toast;
+export default ToastProvider;

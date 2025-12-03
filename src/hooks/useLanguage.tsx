@@ -1,71 +1,18 @@
 'use client';
 
-import { useState, useEffect, createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 
-export interface Language {
-  code: string;
-  name: string;
-  flag: string;
-  nativeName?: string;
-  direction?: 'ltr' | 'rtl';
-}
+type Language = 'fr' | 'en' | 'es' | 'ar';
 
 interface LanguageContextType {
-  currentLanguage: Language;
-  setLanguage: (code: string) => void;
-  languages: Language[];
+  language: Language;
+  setLanguage: (language: Language) => void;
   t: (key: string) => string;
-  isRTL: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const languages: Language[] = [
-  { 
-    code: 'fr', 
-    name: 'Français', 
-    flag: '🇫🇷', 
-    nativeName: 'Français',
-    direction: 'ltr'
-  },
-  { 
-    code: 'en', 
-    name: 'English', 
-    flag: '🇬🇧', 
-    nativeName: 'English',
-    direction: 'ltr'
-  },
-  { 
-    code: 'es', 
-    name: 'Español', 
-    flag: '🇪🇸', 
-    nativeName: 'Español',
-    direction: 'ltr'
-  },
-  { 
-    code: 'ar', 
-    name: 'العربية', 
-    flag: '🇸🇦', 
-    nativeName: 'العربية',
-    direction: 'rtl'
-  },
-  { 
-    code: 'sw', 
-    name: 'Kiswahili', 
-    flag: '🇹🇿', 
-    nativeName: 'Kiswahili',
-    direction: 'ltr'
-  },
-  { 
-    code: 'pt', 
-    name: 'Português', 
-    flag: '🇵🇹', 
-    nativeName: 'Português',
-    direction: 'ltr'
-  }
-];
-
-// Traductions pour toutes les langues
+// Traductions
 const translations = {
   fr: {
     // Navigation
@@ -74,73 +21,41 @@ const translations = {
     'nav.consultation': 'Consultation',
     'nav.products': 'Produits',
     'nav.contact': 'Contact',
-    'nav.account': 'Compte',
     
-    // Boutons
-    'btn.next': 'Suivant',
-    'btn.previous': 'Précédent',
-    'btn.submit': 'Soumettre',
-    'btn.cancel': 'Annuler',
-    'btn.save': 'Sauvegarder',
-    'btn.delete': 'Supprimer',
-    'btn.edit': 'Modifier',
-    'btn.add': 'Ajouter',
+    // Auth
+    'auth.login': 'Connexion',
+    'auth.register': 'Inscription',
+    'auth.logout': 'Déconnexion',
+    'auth.email': 'Email',
+    'auth.password': 'Mot de passe',
+    'auth.name': 'Nom',
+    'auth.confirmPassword': 'Confirmer le mot de passe',
     
-    // Formulaires
-    'form.name': 'Nom',
-    'form.email': 'Email',
-    'form.password': 'Mot de passe',
-    'form.confirmPassword': 'Confirmer le mot de passe',
-    'form.age': 'Âge',
-    'form.gender': 'Genre',
-    'form.male': 'Masculin',
-    'form.female': 'Féminin',
-    'form.other': 'Autre',
-    
-    // Messages
-    'message.loading': 'Chargement...',
-    'message.success': 'Succès !',
-    'message.error': 'Erreur !',
-    'message.warning': 'Attention !',
-    'message.info': 'Information',
-    
-    // Consultation
-    'consultation.title': 'Consultation Virtuelle Dr. AfriHealth',
-    'consultation.greeting': 'Bonjour ! Je suis Dr. AfriHealth, votre médecin virtuel AFRIQUADIS',
-    'consultation.step1': 'Informations du patient',
-    'consultation.step2': 'Sélection des symptômes',
-    'consultation.step3': 'Analyse en cours',
-    'consultation.step4': 'Résultats et recommandations',
+    // Modes
+    'mode.demo': 'Mode Démo',
+    'mode.real': 'Mode Réel',
+    'mode.demo.description': 'Accès libre avec des données simulées',
+    'mode.real.description': 'Authentification requise pour les vraies données',
     
     // Diagnostic
-    'diagnostic.title': 'Diagnostic Médical',
-    'diagnostic.symptoms': 'Symptômes',
-    'diagnostic.analysis': 'Analyse',
-    'diagnostic.results': 'Résultats',
+    'diagnostic.title': 'Diagnostic IA',
+    'diagnostic.start': 'Commencer le diagnostic',
+    'diagnostic.analyzing': 'Analyse en cours...',
+    'diagnostic.results': 'Résultats du diagnostic',
     
-    // Produits
-    'products.title': 'Produits AFRIQUADIS',
-    'products.price': 'Prix',
-    'products.addToCart': 'Ajouter au panier',
-    'products.buyNow': 'Acheter maintenant',
-    
-    // Contact
-    'contact.title': 'Contactez-nous',
-    'contact.name': 'Votre nom',
-    'contact.message': 'Votre message',
-    'contact.send': 'Envoyer',
-    
-    // Footer
-    'footer.privacy': 'Politique de confidentialité',
-    'footer.terms': 'Conditions d\'utilisation',
-    'footer.cookies': 'Cookies',
-    
-    // Langues
-    'language.select': 'Sélectionner la langue',
-    'language.search': 'Rechercher une langue...',
-    'language.notFound': 'Aucune langue trouvée'
+    // Common
+    'common.loading': 'Chargement...',
+    'common.error': 'Erreur',
+    'common.success': 'Succès',
+    'common.cancel': 'Annuler',
+    'common.save': 'Enregistrer',
+    'common.delete': 'Supprimer',
+    'common.edit': 'Modifier',
+    'common.close': 'Fermer',
+    'common.next': 'Suivant',
+    'common.previous': 'Précédent',
+    'common.finish': 'Terminer',
   },
-  
   en: {
     // Navigation
     'nav.home': 'Home',
@@ -148,73 +63,41 @@ const translations = {
     'nav.consultation': 'Consultation',
     'nav.products': 'Products',
     'nav.contact': 'Contact',
-    'nav.account': 'Account',
     
-    // Buttons
-    'btn.next': 'Next',
-    'btn.previous': 'Previous',
-    'btn.submit': 'Submit',
-    'btn.cancel': 'Cancel',
-    'btn.save': 'Save',
-    'btn.delete': 'Delete',
-    'btn.edit': 'Edit',
-    'btn.add': 'Add',
+    // Auth
+    'auth.login': 'Login',
+    'auth.register': 'Register',
+    'auth.logout': 'Logout',
+    'auth.email': 'Email',
+    'auth.password': 'Password',
+    'auth.name': 'Name',
+    'auth.confirmPassword': 'Confirm Password',
     
-    // Forms
-    'form.name': 'Name',
-    'form.email': 'Email',
-    'form.password': 'Password',
-    'form.confirmPassword': 'Confirm Password',
-    'form.age': 'Age',
-    'form.gender': 'Gender',
-    'form.male': 'Male',
-    'form.female': 'Female',
-    'form.other': 'Other',
-    
-    // Messages
-    'message.loading': 'Loading...',
-    'message.success': 'Success!',
-    'message.error': 'Error!',
-    'message.warning': 'Warning!',
-    'message.info': 'Information',
-    
-    // Consultation
-    'consultation.title': 'Virtual Consultation Dr. AfriHealth',
-    'consultation.greeting': 'Hello! I am Dr. AfriHealth, your AFRIQUADIS virtual doctor',
-    'consultation.step1': 'Patient Information',
-    'consultation.step2': 'Symptom Selection',
-    'consultation.step3': 'Analysis in Progress',
-    'consultation.step4': 'Results and Recommendations',
+    // Modes
+    'mode.demo': 'Demo Mode',
+    'mode.real': 'Real Mode',
+    'mode.demo.description': 'Free access with simulated data',
+    'mode.real.description': 'Authentication required for real data',
     
     // Diagnostic
-    'diagnostic.title': 'Medical Diagnostic',
-    'diagnostic.symptoms': 'Symptoms',
-    'diagnostic.analysis': 'Analysis',
-    'diagnostic.results': 'Results',
+    'diagnostic.title': 'AI Diagnostic',
+    'diagnostic.start': 'Start Diagnostic',
+    'diagnostic.analyzing': 'Analyzing...',
+    'diagnostic.results': 'Diagnostic Results',
     
-    // Products
-    'products.title': 'AFRIQUADIS Products',
-    'products.price': 'Price',
-    'products.addToCart': 'Add to Cart',
-    'products.buyNow': 'Buy Now',
-    
-    // Contact
-    'contact.title': 'Contact Us',
-    'contact.name': 'Your Name',
-    'contact.message': 'Your Message',
-    'contact.send': 'Send',
-    
-    // Footer
-    'footer.privacy': 'Privacy Policy',
-    'footer.terms': 'Terms of Use',
-    'footer.cookies': 'Cookies',
-    
-    // Languages
-    'language.select': 'Select Language',
-    'language.search': 'Search for a language...',
-    'language.notFound': 'No language found'
+    // Common
+    'common.loading': 'Loading...',
+    'common.error': 'Error',
+    'common.success': 'Success',
+    'common.cancel': 'Cancel',
+    'common.save': 'Save',
+    'common.delete': 'Delete',
+    'common.edit': 'Edit',
+    'common.close': 'Close',
+    'common.next': 'Next',
+    'common.previous': 'Previous',
+    'common.finish': 'Finish',
   },
-  
   es: {
     // Navigation
     'nav.home': 'Inicio',
@@ -222,131 +105,130 @@ const translations = {
     'nav.consultation': 'Consulta',
     'nav.products': 'Productos',
     'nav.contact': 'Contacto',
-    'nav.account': 'Cuenta',
     
-    // Botones
-    'btn.next': 'Siguiente',
-    'btn.previous': 'Anterior',
-    'btn.submit': 'Enviar',
-    'btn.cancel': 'Cancelar',
-    'btn.save': 'Guardar',
-    'btn.delete': 'Eliminar',
-    'btn.edit': 'Editar',
-    'btn.add': 'Agregar',
+    // Auth
+    'auth.login': 'Iniciar sesión',
+    'auth.register': 'Registrarse',
+    'auth.logout': 'Cerrar sesión',
+    'auth.email': 'Email',
+    'auth.password': 'Contraseña',
+    'auth.name': 'Nombre',
+    'auth.confirmPassword': 'Confirmar contraseña',
     
-    // Formularios
-    'form.name': 'Nombre',
-    'form.email': 'Email',
-    'form.password': 'Contraseña',
-    'form.confirmPassword': 'Confirmar Contraseña',
-    'form.age': 'Edad',
-    'form.gender': 'Género',
-    'form.male': 'Masculino',
-    'form.female': 'Femenino',
-    'form.other': 'Otro',
+    // Modes
+    'mode.demo': 'Modo Demo',
+    'mode.real': 'Modo Real',
+    'mode.demo.description': 'Acceso libre con datos simulados',
+    'mode.real.description': 'Autenticación requerida para datos reales',
     
-    // Mensajes
-    'message.loading': 'Cargando...',
-    'message.success': '¡Éxito!',
-    'message.error': '¡Error!',
-    'message.warning': '¡Advertencia!',
-    'message.info': 'Información',
+    // Diagnostic
+    'diagnostic.title': 'Diagnóstico IA',
+    'diagnostic.start': 'Iniciar diagnóstico',
+    'diagnostic.analyzing': 'Analizando...',
+    'diagnostic.results': 'Resultados del diagnóstico',
     
-    // Consulta
-    'consultation.title': 'Consulta Virtual Dr. AfriHealth',
-    'consultation.greeting': '¡Hola! Soy Dr. AfriHealth, su médico virtual AFRIQUADIS',
-    'consultation.step1': 'Información del Paciente',
-    'consultation.step2': 'Selección de Síntomas',
-    'consultation.step3': 'Análisis en Progreso',
-    'consultation.step4': 'Resultados y Recomendaciones',
+    // Common
+    'common.loading': 'Cargando...',
+    'common.error': 'Error',
+    'common.success': 'Éxito',
+    'common.cancel': 'Cancelar',
+    'common.save': 'Guardar',
+    'common.delete': 'Eliminar',
+    'common.edit': 'Editar',
+    'common.close': 'Cerrar',
+    'common.next': 'Siguiente',
+    'common.previous': 'Anterior',
+    'common.finish': 'Finalizar',
+  },
+  ar: {
+    // Navigation
+    'nav.home': 'الرئيسية',
+    'nav.diagnostic': 'التشخيص',
+    'nav.consultation': 'الاستشارة',
+    'nav.products': 'المنتجات',
+    'nav.contact': 'الاتصال',
     
-    // Diagnóstico
-    'diagnostic.title': 'Diagnóstico Médico',
-    'diagnostic.symptoms': 'Síntomas',
-    'diagnostic.analysis': 'Análisis',
-    'diagnostic.results': 'Resultados',
+    // Auth
+    'auth.login': 'تسجيل الدخول',
+    'auth.register': 'التسجيل',
+    'auth.logout': 'تسجيل الخروج',
+    'auth.email': 'البريد الإلكتروني',
+    'auth.password': 'كلمة المرور',
+    'auth.name': 'الاسم',
+    'auth.confirmPassword': 'تأكيد كلمة المرور',
     
-    // Productos
-    'products.title': 'Productos AFRIQUADIS',
-    'products.price': 'Precio',
-    'products.addToCart': 'Agregar al Carrito',
-    'products.buyNow': 'Comprar Ahora',
+    // Modes
+    'mode.demo': 'وضع التجربة',
+    'mode.real': 'الوضع الحقيقي',
+    'mode.demo.description': 'وصول مجاني مع بيانات محاكاة',
+    'mode.real.description': 'يتطلب المصادقة للبيانات الحقيقية',
     
-    // Contacto
-    'contact.title': 'Contáctenos',
-    'contact.name': 'Su Nombre',
-    'contact.message': 'Su Mensaje',
-    'contact.send': 'Enviar',
+    // Diagnostic
+    'diagnostic.title': 'التشخيص بالذكاء الاصطناعي',
+    'diagnostic.start': 'بدء التشخيص',
+    'diagnostic.analyzing': 'جاري التحليل...',
+    'diagnostic.results': 'نتائج التشخيص',
     
-    // Pie de página
-    'footer.privacy': 'Política de Privacidad',
-    'footer.terms': 'Términos de Uso',
-    'footer.cookies': 'Cookies',
-    
-    // Idiomas
-    'language.select': 'Seleccionar Idioma',
-    'language.search': 'Buscar un idioma...',
-    'language.notFound': 'No se encontró idioma'
+    // Common
+    'common.loading': 'جاري التحميل...',
+    'common.error': 'خطأ',
+    'common.success': 'نجح',
+    'common.cancel': 'إلغاء',
+    'common.save': 'حفظ',
+    'common.delete': 'حذف',
+    'common.edit': 'تعديل',
+    'common.close': 'إغلاق',
+    'common.next': 'التالي',
+    'common.previous': 'السابق',
+    'common.finish': 'إنهاء',
   }
-} as const;
-
-export const useLanguage = () => {
-  const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
 };
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentLanguage, setCurrentLanguage] = useState<Language>(() => {
-    // Récupérer la langue depuis localStorage ou utiliser le français par défaut
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('language');
-      if (saved) {
-        const lang = languages.find(l => l.code === saved);
-        if (lang) return lang;
-      }
-    }
-    return languages[0]; // Français par défaut
-  });
-
-  const setLanguage = (code: string) => {
-    const lang = languages.find(l => l.code === code);
-    if (lang) {
-      setCurrentLanguage(lang);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('language', code);
-        // Mettre à jour la direction du document
-        document.documentElement.dir = lang.direction || 'ltr';
-        document.documentElement.lang = lang.code;
-      }
-    }
-  };
-
-  const t = (key: string): string => {
-    const langTranslations = translations[currentLanguage.code as keyof typeof translations];
-    if (!langTranslations) return key;
-    
-    return (langTranslations as Record<string, string>)[key] || key;
-  };
-
-  const isRTL = currentLanguage.direction === 'rtl';
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState<Language>('fr');
 
   useEffect(() => {
-    // Appliquer la langue au chargement
+    // Charger la langue depuis localStorage seulement côté client
     if (typeof window !== 'undefined') {
-      document.documentElement.dir = currentLanguage.direction || 'ltr';
-      document.documentElement.lang = currentLanguage.code;
+      const savedLanguage = localStorage.getItem('afriquadis-language') as Language;
+      if (savedLanguage && translations[savedLanguage]) {
+        setLanguage(savedLanguage);
+      } else {
+        // Détecter la langue du navigateur
+        const browserLanguage = navigator.language.split('-')[0] as Language;
+        if (translations[browserLanguage]) {
+          setLanguage(browserLanguage);
+        }
+      }
     }
-  }, [currentLanguage]);
+  }, []);
 
-  const value: LanguageContextType = {
-    currentLanguage,
+  useEffect(() => {
+    // Sauvegarder la langue et mettre à jour le document seulement côté client
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('afriquadis-language', language);
+      
+      // Mettre à jour l'attribut lang du document
+      document.documentElement.lang = language;
+      
+      // Mettre à jour la direction du texte pour l'arabe
+      if (language === 'ar') {
+        document.documentElement.dir = 'rtl';
+      } else {
+        document.documentElement.dir = 'ltr';
+      }
+    }
+  }, [language]);
+
+  const t = (key: string): string => {
+    const dict = translations[language] as Record<string, string>;
+    return dict[key] ?? key;
+  };
+
+  const value = {
+    language,
     setLanguage,
-    languages,
     t,
-    isRTL
   };
 
   return (
@@ -354,6 +236,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       {children}
     </LanguageContext.Provider>
   );
-};
+}
 
-
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+}

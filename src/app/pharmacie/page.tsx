@@ -3,33 +3,35 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  MagnifyingGlassIcon,
-  FunnelIcon,
-  HeartIcon,
-  ShoppingCartIcon,
-  StarIcon,
-  CheckCircleIcon,
-  ExclamationTriangleIcon,
-  ArrowRightIcon,
-  SparklesIcon,
-  BeakerIcon,
-  DocumentTextIcon,
-  PhoneIcon,
-  FireIcon,
-  ShieldCheckIcon,
-  CurrencyDollarIcon,
-  TruckIcon,
-  ClockIcon,
-  EyeIcon,
-  ChatBubbleLeftRightIcon,
-  ShareIcon,
-  BookmarkIcon,
-  XMarkIcon,
-  PlusIcon,
-  MinusIcon,
-  InformationCircleIcon,
-  HeartIcon as HeartSolidIcon
-} from '@heroicons/react/24/outline';
+  Search,
+  Filter,
+  Heart,
+  ShoppingCart,
+  Star,
+  CheckCircle2,
+  AlertTriangle,
+  ArrowRight,
+  Sparkles,
+  FlaskConical,
+  FileText,
+  Phone,
+  Flame,
+  ShieldCheck,
+  DollarSign,
+  Truck,
+  Clock3,
+  Eye,
+  MessageCircle,
+  Share2,
+  Bookmark,
+  X,
+  Plus,
+  Minus,
+  Info
+} from 'lucide-react';
+import Pagination from '@/components/Pagination';
+import db from '@/data/db.json';
+import AppShell from '@/components/AppShell';
 
 interface Product {
   id: string;
@@ -100,11 +102,47 @@ export default function PharmaciePage() {
       setLoading(true);
       const response = await fetch('/api/products');
       const data = await response.json();
-      // L'API retourne { success: true, products }, on extrait le tableau products
-        setProducts(data.products || []);
+      const apiProducts: any[] = data?.products || [];
+      if (apiProducts.length > 0) {
+        setProducts(apiProducts as any);
+      } else {
+        // Fallback: charger les produits AFRIQUADIS depuis la base locale si l'API ne renvoie rien
+        const localProducts = (db as any)?.products || [];
+        const normalized = localProducts.map((p: any, idx: number) => ({
+          id: p.id || `local_${idx}`,
+          name: p.name || 'Produit AFRIQUADIS',
+          description: p.description || 'Produit de santé AFRIQUADIS',
+          price: Number((p.price || '0').toString().replace(/[^0-9]/g, '')) || 0,
+          imageUrl: p.imageUrl,
+          category: p.category || 'Produits',
+          stock: p.stock ?? 100,
+          isActive: p.isActive ?? true,
+          createdAt: new Date().toISOString(),
+          benefits: p.benefits || [],
+          benefitCategories: p.benefitCategories || [],
+          mainBenefit: p.mainBenefit || undefined,
+        }));
+        setProducts(normalized);
+      }
     } catch (error) {
       console.error('Erreur lors du chargement des produits:', error);
-      setProducts([]); // En cas d'erreur, on initialise avec un tableau vide
+      // Fallback en cas d'erreur API
+      const localProducts = (db as any)?.products || [];
+      const normalized = localProducts.map((p: any, idx: number) => ({
+        id: p.id || `local_${idx}`,
+        name: p.name || 'Produit AFRIQUADIS',
+        description: p.description || 'Produit de santé AFRIQUADIS',
+        price: Number((p.price || '0').toString().replace(/[^0-9]/g, '')) || 0,
+        imageUrl: p.imageUrl,
+        category: p.category || 'Produits',
+        stock: p.stock ?? 100,
+        isActive: p.isActive ?? true,
+        createdAt: new Date().toISOString(),
+        benefits: p.benefits || [],
+        benefitCategories: p.benefitCategories || [],
+        mainBenefit: p.mainBenefit || undefined,
+      }));
+      setProducts(normalized);
     } finally {
       setLoading(false);
     }
@@ -130,6 +168,18 @@ export default function PharmaciePage() {
         return a.name.localeCompare(b.name);
     }
   });
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(16);
+
+  // Reset to page 1 when filters/search change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory, selectedBenefit, sortBy]);
+
+  const startIndex = (currentPage - 1) * pageSize;
+  const paginatedProducts = sortedProducts.slice(startIndex, startIndex + pageSize);
 
   const toggleFavorite = (productId: string) => {
     setFavorites(prev => 
@@ -190,11 +240,11 @@ export default function PharmaciePage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
       whileHover={{ y: -5, scale: 1.02 }}
-      className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
+      className="md3-card hover:shadow-md transition-all duration-300 overflow-hidden group"
     >
       <div className="relative">
         <div className="h-48 bg-gradient-to-br from-orange-100 to-blue-100 flex items-center justify-center">
-          <BeakerIcon className="w-16 h-16 text-orange-500" />
+          <FlaskConical className="w-16 h-16 text-orange-500" />
         </div>
         
         <motion.button
@@ -202,11 +252,12 @@ export default function PharmaciePage() {
           whileTap={{ scale: 0.9 }}
           onClick={() => toggleFavorite(product.id)}
           className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:shadow-lg transition-all duration-200"
+          aria-label={favorites.includes(product.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}
         >
           {favorites.includes(product.id) ? (
-            <HeartSolidIcon className="w-5 h-5 text-red-500" />
+            <Heart className="w-5 h-5 text-red-500" />
           ) : (
-            <HeartIcon className="w-5 h-5 text-gray-400 hover:text-red-500" />
+            <Heart className="w-5 h-5 text-gray-400 hover:text-red-500" />
           )}
         </motion.button>
 
@@ -215,8 +266,9 @@ export default function PharmaciePage() {
           whileTap={{ scale: 0.9 }}
           onClick={() => openProductModal(product)}
           className="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:shadow-lg transition-all duration-200"
+          aria-label="Voir les détails du produit"
         >
-          <EyeIcon className="w-5 h-5 text-gray-400 hover:text-blue-500" />
+          <Eye className="w-5 h-5 text-gray-400 hover:text-blue-500" />
         </motion.button>
 
         {product.stock < 10 && (
@@ -243,7 +295,7 @@ export default function PharmaciePage() {
         {product.mainBenefit && (
           <div className="mb-4">
             <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-              <SparklesIcon className="w-3 h-3 mr-1" />
+              <Sparkles className="w-3 h-3 mr-1" />
               {product.mainBenefit}
             </span>
           </div>
@@ -268,13 +320,13 @@ export default function PharmaciePage() {
 
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
-            <CurrencyDollarIcon className="w-4 h-4 text-green-600" />
+            <DollarSign className="w-4 h-4 text-green-600" />
             <span className="text-xl font-bold text-gray-900">
               {product.price.toLocaleString()} FCFA
             </span>
           </div>
           <div className="flex items-center space-x-1">
-            <StarIcon className="w-4 h-4 text-yellow-400" />
+            <Star className="w-4 h-4 text-yellow-400" />
             <span className="text-sm text-gray-600">4.8</span>
           </div>
         </div>
@@ -285,8 +337,9 @@ export default function PharmaciePage() {
             whileTap={{ scale: 0.95 }}
             onClick={() => addToCart(product)}
             className="flex-1 bg-gradient-to-r from-orange-500 to-orange-600 text-white py-2 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all duration-200 flex items-center justify-center space-x-2"
+            aria-label="Ajouter au panier"
           >
-            <ShoppingCartIcon className="w-4 h-4" />
+            <ShoppingCart className="w-4 h-4" />
             <span>Ajouter</span>
           </motion.button>
           
@@ -296,7 +349,7 @@ export default function PharmaciePage() {
             onClick={() => openProductModal(product)}
             className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:border-orange-300 hover:text-orange-600 transition-colors"
           >
-            <InformationCircleIcon className="w-4 h-4" />
+            <Info className="w-4 h-4" />
           </motion.button>
         </div>
       </div>
@@ -326,8 +379,9 @@ export default function PharmaciePage() {
                 <button
                   onClick={() => setShowCart(false)}
                   className="p-2 hover:bg-gray-100 rounded-full"
+                  aria-label="Fermer le panier"
                 >
-                  <XMarkIcon className="w-5 h-5" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
@@ -335,7 +389,7 @@ export default function PharmaciePage() {
             <div className="p-6 max-h-96 overflow-y-auto">
               {cart.length === 0 ? (
                 <div className="text-center py-8">
-                  <ShoppingCartIcon className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                  <ShoppingCart className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                   <p className="text-gray-500">Votre panier est vide</p>
                 </div>
               ) : (
@@ -343,7 +397,7 @@ export default function PharmaciePage() {
                   {cart.map((item) => (
                     <div key={item.product.id} className="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
                       <div className="w-12 h-12 bg-gradient-to-br from-orange-100 to-blue-100 rounded-lg flex items-center justify-center">
-                        <BeakerIcon className="w-6 h-6 text-orange-500" />
+                        <FlaskConical className="w-6 h-6 text-orange-500" />
                       </div>
                       
                       <div className="flex-1">
@@ -352,18 +406,20 @@ export default function PharmaciePage() {
                       </div>
 
                       <div className="flex items-center space-x-2">
-                        <button
+                <button
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                          className="p-1 hover:bg-gray-200 rounded"
+                  className="p-1 hover:bg-gray-200 rounded"
+                  aria-label="Diminuer la quantité"
                         >
-                          <MinusIcon className="w-4 h-4" />
+                          <Minus className="w-4 h-4" />
                         </button>
                         <span className="w-8 text-center">{item.quantity}</span>
-                        <button
+                <button
                           onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                          className="p-1 hover:bg-gray-200 rounded"
+                  className="p-1 hover:bg-gray-200 rounded"
+                  aria-label="Augmenter la quantité"
                         >
-                          <PlusIcon className="w-4 h-4" />
+                          <Plus className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
@@ -419,8 +475,9 @@ export default function PharmaciePage() {
                 <button
                   onClick={() => setShowProductModal(false)}
                   className="p-2 hover:bg-gray-100 rounded-full"
+                  aria-label="Fermer la fiche produit"
                 >
-                  <XMarkIcon className="w-6 h-6" />
+                  <X className="w-6 h-6" />
                 </button>
               </div>
             </div>
@@ -429,7 +486,7 @@ export default function PharmaciePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <div className="h-64 bg-gradient-to-br from-orange-100 to-blue-100 rounded-lg flex items-center justify-center mb-4">
-                    <BeakerIcon className="w-24 h-24 text-orange-500" />
+                    <FlaskConical className="w-24 h-24 text-orange-500" />
                   </div>
                   
                   <div className="space-y-3">
@@ -460,7 +517,7 @@ export default function PharmaciePage() {
                       <div className="space-y-2">
                         {selectedProduct.benefits.map((benefit, index) => (
                           <div key={index} className="flex items-center space-x-2">
-                            <CheckCircleIcon className="w-4 h-4 text-green-500" />
+                            <CheckCircle2 className="w-4 h-4 text-green-500" />
                             <span className="text-sm text-gray-600">{benefit}</span>
                           </div>
                         ))}
@@ -482,7 +539,7 @@ export default function PharmaciePage() {
                   }}
                   className="flex-1 bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all duration-200 flex items-center justify-center space-x-2"
                 >
-                  <ShoppingCartIcon className="w-5 h-5" />
+                  <ShoppingCart className="w-5 h-5" />
                   <span>Ajouter au panier</span>
                 </motion.button>
                 
@@ -491,7 +548,7 @@ export default function PharmaciePage() {
                   whileTap={{ scale: 0.95 }}
                   className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:border-orange-300 hover:text-orange-600 transition-colors flex items-center space-x-2"
                 >
-                  <PhoneIcon className="w-5 h-5" />
+                  <Phone className="w-5 h-5" />
                   <span>Expert</span>
                 </motion.button>
               </div>
@@ -515,7 +572,7 @@ export default function PharmaciePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50">
+    <AppShell>
       {/* En-tête */}
       <div className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -531,8 +588,9 @@ export default function PharmaciePage() {
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setShowCart(true)}
                 className="relative p-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-200"
+                aria-label="Ouvrir le panier"
               >
-                <ShoppingCartIcon className="w-6 h-6" />
+                <ShoppingCart className="w-6 h-6" />
                 {getTotalItems() > 0 && (
                   <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">
                     {getTotalItems()}
@@ -544,6 +602,7 @@ export default function PharmaciePage() {
                 <button
                   onClick={() => setViewMode('grid')}
                   className={`p-2 rounded ${viewMode === 'grid' ? 'bg-orange-100 text-orange-600' : 'text-gray-400'}`}
+                  aria-label="Affichage en grille"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -552,6 +611,7 @@ export default function PharmaciePage() {
               <button
                   onClick={() => setViewMode('list')}
                   className={`p-2 rounded ${viewMode === 'list' ? 'bg-orange-100 text-orange-600' : 'text-gray-400'}`}
+                  aria-label="Affichage en liste"
               >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
@@ -564,7 +624,7 @@ export default function PharmaciePage() {
           {/* Barre de recherche et filtres */}
           <div className="flex flex-col lg:flex-row gap-4">
             <div className="flex-1 relative">
-              <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
                   type="text"
                   placeholder="Rechercher un produit..."
@@ -579,6 +639,7 @@ export default function PharmaciePage() {
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                aria-label="Filtrer par catégorie"
               >
                 {categories.map(category => (
                   <option key={category} value={category}>
@@ -591,6 +652,7 @@ export default function PharmaciePage() {
                 value={selectedBenefit}
                 onChange={(e) => setSelectedBenefit(e.target.value)}
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                aria-label="Filtrer par bienfait"
               >
                 {benefitCategories.map(benefit => (
                   <option key={benefit} value={benefit}>
@@ -603,6 +665,7 @@ export default function PharmaciePage() {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                aria-label="Trier les produits"
               >
                 <option value="name">Trier par nom</option>
                 <option value="price">Trier par prix</option>
@@ -621,7 +684,7 @@ export default function PharmaciePage() {
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
-                <BeakerIcon className="w-4 h-4 inline mr-2" />
+                <FlaskConical className="w-4 h-4 inline mr-2" />
                 Afficher les bienfaits
                   </button>
         </div>
@@ -635,13 +698,13 @@ export default function PharmaciePage() {
 
       {/* Contenu principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {sortedProducts.length === 0 ? (
+            {sortedProducts.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center py-16"
           >
-            <ExclamationTriangleIcon className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <AlertTriangle className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun produit trouvé</h3>
             <p className="text-gray-600">Essayez de modifier vos critères de recherche</p>
           </motion.div>
@@ -651,16 +714,42 @@ export default function PharmaciePage() {
               ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
               : 'grid-cols-1'
           }`}>
-            {sortedProducts.map((product, index) => (
+            {paginatedProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}
                     </div>
                   )}
                 </div>
 
+        {/* Pagination controls */}
+        <div className="mt-6 flex items-center justify-between">
+          <p className="text-sm text-gray-600">
+            {sortedProducts.length} résultat{sortedProducts.length > 1 ? 's' : ''}
+          </p>
+          <div className="flex items-center gap-4">
+            <Pagination
+              totalItems={sortedProducts.length}
+              currentPage={currentPage}
+              pageSize={pageSize}
+              onPageChange={setCurrentPage}
+            />
+            <select
+              value={pageSize}
+              onChange={(e) => setPageSize(Number(e.target.value))}
+              className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              aria-label="Taille de page"
+            >
+              <option value={8}>8 / page</option>
+              <option value={12}>12 / page</option>
+              <option value={16}>16 / page</option>
+              <option value={24}>24 / page</option>
+            </select>
+          </div>
+        </div>
+
       {/* Modales */}
       <CartModal />
       <ProductModal />
-    </div>
+    </AppShell>
   );
 }

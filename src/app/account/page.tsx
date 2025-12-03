@@ -10,6 +10,7 @@ import {
   XMarkIcon,
   ArrowLeftIcon
 } from '@heroicons/react/24/outline';
+import AppShell from '@/components/AppShell';
 
 
 interface User {
@@ -144,7 +145,8 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100">
+    <AppShell>
+    <div className="min-h-screen">
       {/* Header */}
       <header className="bg-white/90 backdrop-blur-xl shadow-lg border-b border-white/60">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -312,5 +314,6 @@ export default function AccountPage() {
         </div>
       </div>
     </div>
+    </AppShell>
   );
 }

@@ -193,8 +193,8 @@ export async function quickAITest() {
   const symptoms = ['fievre', 'fatigue_extreme'];
     const result = await runDiagnostic(symptoms);
 
-  if (result.length > 0) {
-    console.log('✅ Diagnostic trouvé:', result[0].pathologyId);
+  if (Array.isArray(result) && result.length > 0) {
+    console.log('✅ Diagnostic trouvé:', (result[0] as any)?.pathologyId);
     return true;
   } else {
     console.log('❌ Aucun diagnostic trouvé');

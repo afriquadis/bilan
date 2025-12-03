@@ -38,7 +38,7 @@ class ErrorBoundaryImproved extends React.Component<ErrorBoundaryProps, ErrorBou
     };
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     this.setState({
       error,
       errorInfo
@@ -125,7 +125,7 @@ class ErrorBoundaryImproved extends React.Component<ErrorBoundaryProps, ErrorBou
     window.open(mailto);
   };
 
-  render() {
+  override render() {
     if (this.state.hasError) {
       // Si un composant de fallback personnalisé est fourni
       if (this.props.fallbackComponent) {

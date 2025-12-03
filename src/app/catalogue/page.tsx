@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { 
   HeartIcon, 
@@ -8,6 +8,7 @@ import {
   StarIcon,
   EyeIcon
 } from '@heroicons/react/24/outline';
+import Pagination from '@/components/Pagination';
 
 const CataloguePage: React.FC = () => {
   const products = [
@@ -58,6 +59,15 @@ const CataloguePage: React.FC = () => {
 
   const categories = ['Tous', 'Diagnostic', 'Monitoring', 'Bien-être', 'Nutrition'];
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(8);
+
+  const totalItems = products.length;
+  const paginatedProducts = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return products.slice(start, start + pageSize);
+  }, [products, currentPage, pageSize]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -98,7 +108,7 @@ const CataloguePage: React.FC = () => {
 
         {/* Grille de produits */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {products.map((product, index) => (
+          {paginatedProducts.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 20 }}
@@ -135,11 +145,11 @@ const CataloguePage: React.FC = () => {
 
                 {/* Actions rapides */}
                 <div className="absolute inset-0 bg-black/20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <button className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-50 transition-colors duration-200">
+                  <button aria-label="Voir le produit" className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-50 transition-colors duration-200">
                     <EyeIcon className="w-5 h-5 text-gray-700" />
                   </button>
                   
-                  <button className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-600 transition-colors duration-200">
+                  <button aria-label="Ajouter au panier" className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-600 transition-colors duration-200">
                     <ShoppingCartIcon className="w-5 h-5 text-white" />
                   </button>
                 </div>
@@ -198,6 +208,28 @@ const CataloguePage: React.FC = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-8 flex items-center justify-between">
+          <p className="text-sm text-gray-600">{totalItems} article{totalItems > 1 ? 's' : ''}</p>
+          <div className="flex items-center gap-4">
+            <Pagination
+              totalItems={totalItems}
+              currentPage={currentPage}
+              pageSize={pageSize}
+              onPageChange={setCurrentPage}
+            />
+            <select
+              value={pageSize}
+              onChange={(e) => setPageSize(Number(e.target.value))}
+              className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              aria-label="Taille de page"
+            >
+              <option value={8}>8 / page</option>
+              <option value={12}>12 / page</option>
+              <option value={16}>16 / page</option>
+            </select>
+          </div>
         </div>
 
         {/* CTA */}

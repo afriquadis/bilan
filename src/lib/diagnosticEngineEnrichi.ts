@@ -86,7 +86,7 @@ export async function runDiagnostic(selectedSymptomIds: string[]): Promise<Diagn
 }
 
 function generateDifferentialDiagnosis(pathology: any, symptoms: string[]): string[] {
-  const differential = [];
+  const differential: string[] = [];
   
   // Trouver des pathologies similaires
   const similarPathologies = pathologiesData.pathologies.filter(p => 
@@ -146,10 +146,11 @@ function groupSymptomsByCategory(symptoms: string[]): Record<string, string[]> {
   symptoms.forEach(symptomId => {
     const symptome = symptomesData.symptoms.find(s => s.id === symptomId);
     if (symptome) {
-      if (!categories[symptome.category]) {
-        categories[symptome.category] = [];
+      const key = symptome.category as string;
+      if (!categories[key]) {
+        categories[key] = [];
       }
-      categories[symptome.category].push(symptomId);
+      (categories[key] as string[]).push(symptomId);
     }
   });
   

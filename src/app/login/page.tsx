@@ -14,11 +14,13 @@ import {
   ArrowRightIcon,
   UserIcon
 } from '@heroicons/react/24/outline';
+import { useAuth } from '@/hooks/useAuth';
 
 
 
 export default function LoginPage() {
   const router = useRouter();
+  const { login, user, loading: authLoading } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -29,10 +31,19 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<{[key: string]: string}>({});
   const [isVisible, setIsVisible] = useState(false);
 
-  // Animation d'entrée progressive
+  // Animation d'entrée progressive et redirection si déjà connecté
   useEffect(() => {
     setIsVisible(true);
-  }, []);
+    
+    // Rediriger si déjà connecté
+    if (user && !authLoading) {
+      if (user.role === 'ADMIN') {
+        router.push('/admin');
+      } else {
+        router.push('/dashboard');
+      }
+    }
+  }, [user, authLoading, router]);
 
   const validateForm = () => {
     const newErrors: {[key: string]: string} = {};
@@ -59,48 +70,21 @@ export default function LoginPage() {
     }
 
     setLoading(true);
+    setErrors({});
     
     try {
-      // Essayer d'abord la route publique, puis la route normale
-      let response;
-      try {
-        response = await fetch('/api/public/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            email: formData.email,
-            password: formData.password
-          }),
-        });
-      } catch (error) {
-        // Si la route publique échoue, essayer la route normale
-        response = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            email: formData.email,
-            password: formData.password
-          }),
-        });
+      const result = await login(formData.email, formData.password);
+      
+      if (result.success) {
+        // Rediriger selon le rôle
+        if (user?.role === 'ADMIN') {
+          router.push('/admin');
+        } else {
+          router.push('/dashboard');
+        }
+      } else {
+        setErrors({ general: result.error || 'Erreur de connexion' });
       }
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Erreur lors de la connexion');
-      }
-
-      // Stocker le token dans localStorage pour les requêtes API
-      if (data.token) {
-        localStorage.setItem('auth-token', data.token);
-      }
-
-      // Rediriger vers le dashboard après connexion réussie
-      router.push('/dashboard');
     } catch (error) {
       console.error('Erreur lors de la connexion:', error);
       setErrors({ general: error instanceof Error ? error.message : 'Erreur lors de la connexion' });

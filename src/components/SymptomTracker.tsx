@@ -65,8 +65,11 @@ export default function SymptomTracker() {
     const existingIndex = updatedSymptoms.findIndex(s => s.name === newSymptom);
 
     if (existingIndex >= 0) {
-      updatedSymptoms[existingIndex].entries.push(entry);
-      updatedSymptoms[existingIndex].trend = calculateTrend(updatedSymptoms[existingIndex].entries);
+      const existing = updatedSymptoms[existingIndex];
+      if (existing) {
+        existing.entries.push(entry);
+        existing.trend = calculateTrend(existing.entries);
+      }
     } else {
       updatedSymptoms.push({
         name: newSymptom,
@@ -86,8 +89,11 @@ export default function SymptomTracker() {
     if (entries.length < 2) return 'stable';
     
     const recent = entries.slice(-3);
-    const first = recent[0].intensity;
-    const last = recent[recent.length - 1].intensity;
+    const firstEntry = recent[0];
+    const lastEntry = recent[recent.length - 1];
+    if (!firstEntry || !lastEntry) return 'stable';
+    const first = firstEntry.intensity;
+    const last = lastEntry.intensity;
     
     if (last < first) return 'amélioration';
     if (last > first) return 'aggravation';

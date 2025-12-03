@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Card from './Card';
 import Button from './Button';
+import Link from 'next/link';
 
 interface HistoryItem {
   id: string;
@@ -89,9 +90,9 @@ export default function DiagnosticHistory() {
             <p className="text-gray-600 mb-4">
               Vos diagnostics AFRIQUADIS apparaîtront ici automatiquement
             </p>
-            <Button href="/diagnostic" variant="primary">
-              Faire un Diagnostic
-            </Button>
+            <Link href="/diagnostic">
+              <Button variant="primary">Faire un Diagnostic</Button>
+            </Link>
           </div>
         </Card>
       ) : (

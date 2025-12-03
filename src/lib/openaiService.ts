@@ -152,7 +152,7 @@ Répondez au format JSON structuré.`;
             : 'medium'
         },
         differentialDiagnosis: Array.isArray(parsed.differentialDiagnosis) 
-          ? parsed.differentialDiagnosis.slice(0, 3).map(d => ({
+          ? parsed.differentialDiagnosis.slice(0, 3).map((d: any) => ({
               pathologyId: d.pathologyId || 'unknown',
               confidence: Math.min(100, Math.max(0, d.confidence || 30)),
               reasoning: d.reasoning || 'Diagnostic différentiel possible'
@@ -246,12 +246,12 @@ Fournis 5-7 recommandations améliorées, détaillées et pratiques.`
       const content = response.choices[0]?.message?.content;
       if (content) {
         // Extraire les recommandations de la réponse
-        const lines = content.split('\n').filter(line => 
+        const lines = content.split('\n').filter((line: string) => 
           line.trim() && (line.includes('-') || line.includes('•') || line.includes('*'))
         );
         
         if (lines.length > 0) {
-          return lines.slice(0, 7).map(line => 
+          return lines.slice(0, 7).map((line: string) => 
             line.replace(/^[-•*]\s*/, '').trim()
           );
         }

@@ -39,14 +39,19 @@ export default function HorizontalNavigation({ children }: HorizontalNavigationP
   // Gestion du swipe tactile et souris
   const handleTouchStart = (e: React.TouchEvent) => {
     setIsDragging(true);
-    setStartX(e.touches[0].pageX - (containerRef.current?.offsetLeft || 0));
-    setScrollLeft(containerRef.current?.scrollLeft || 0);
+    const left = containerRef.current ? containerRef.current.offsetLeft : 0;
+    const scroll = containerRef.current ? containerRef.current.scrollLeft : 0;
+    const t = e.touches && e.touches.length > 0 ? e.touches[0] : null;
+    setStartX((t ? t.pageX : 0) - left);
+    setScrollLeft(scroll);
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (!isDragging) return;
     e.preventDefault();
-    const x = e.touches[0].pageX - (containerRef.current?.offsetLeft || 0);
+    const left = containerRef.current ? containerRef.current.offsetLeft : 0;
+    const t = e.touches && e.touches.length > 0 ? e.touches[0] : null;
+    const x = (t ? t.pageX : 0) - left;
     const walk = (x - startX) * 2;
     if (containerRef.current) {
       containerRef.current.scrollLeft = scrollLeft - walk;
@@ -72,14 +77,17 @@ export default function HorizontalNavigation({ children }: HorizontalNavigationP
   // Gestion de la souris
   const handleMouseDown = (e: React.MouseEvent) => {
     setIsDragging(true);
-    setStartX(e.pageX - (containerRef.current?.offsetLeft || 0));
-    setScrollLeft(containerRef.current?.scrollLeft || 0);
+    const left = containerRef.current ? containerRef.current.offsetLeft : 0;
+    const scroll = containerRef.current ? containerRef.current.scrollLeft : 0;
+    setStartX(e.pageX - left);
+    setScrollLeft(scroll);
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging) return;
     e.preventDefault();
-    const x = e.pageX - (containerRef.current?.offsetLeft || 0);
+    const left = containerRef.current ? containerRef.current.offsetLeft : 0;
+    const x = e.pageX - left;
     const walk = (x - startX) * 2;
     if (containerRef.current) {
       containerRef.current.scrollLeft = scrollLeft - walk;

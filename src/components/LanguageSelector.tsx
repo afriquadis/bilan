@@ -1,100 +1,168 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  GlobeAltIcon,
+  CheckIcon,
+  ChevronDownIcon
+} from '@heroicons/react/24/outline';
 import { useLanguage } from '@/hooks/useLanguage';
-import { GlobeAltIcon } from '@heroicons/react/24/outline';
 
 interface LanguageSelectorProps {
-  value?: string;
-  onChange?: (language: string) => void;
-  variant?: 'header' | 'mobile';
+  variant?: 'header' | 'dropdown' | 'mobile';
+  className?: string;
 }
 
-export default function LanguageSelector({ 
-  value, 
-  onChange, 
-  variant = 'header' 
-}: LanguageSelectorProps) {
+const languages = [
+  { code: 'fr', name: 'Français', flag: '🇫🇷' },
+  { code: 'en', name: 'English', flag: '🇺🇸' },
+  { code: 'es', name: 'Español', flag: '🇪🇸' },
+  { code: 'ar', name: 'العربية', flag: '🇲🇦' },
+];
+
+const LanguageSelector: React.FC<LanguageSelectorProps> = ({ 
+  variant = 'header', 
+  className = '' 
+}) => {
   const [isOpen, setIsOpen] = useState(false);
-  const { currentLanguage, setLanguage } = useLanguage();
-  
-  const languages = [
-    { code: 'fr', name: 'Français', flag: '🇫🇷' },
-    { code: 'en', name: 'English', flag: '🇺🇸' },
-    { code: 'es', name: 'Español', flag: '🇪🇸' }
-  ];
+  const { language, setLanguage } = useLanguage();
 
-  const selected = useMemo(() => {
-    const code = value || currentLanguage.code;
-    return languages.find(lang => lang.code === code) || languages[0];
-  }, [value, currentLanguage.code]);
+  const currentLanguage = languages.find(lang => lang.code === language) || languages[0];
 
-  const handleLanguageChange = (code: string) => {
-    if (onChange) onChange(code);
-    setLanguage(code);
+  const handleLanguageChange = (langCode: string) => {
+    // Type guard: n'autoriser que les codes connus
+    const allowed = ['fr','en','es','ar'] as const;
+    const safe = allowed.includes(langCode as any) ? (langCode as (typeof allowed)[number]) : 'fr';
+    setLanguage(safe);
     setIsOpen(false);
   };
 
   if (variant === 'mobile') {
     return (
-      <div className="relative">
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="w-full flex items-center justify-between px-3 py-2 text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition-colors duration-300"
-        >
-          <div className="flex items-center space-x-2">
-            <span className="text-lg">{selected.flag}</span>
-            <span className="font-medium">{selected.name}</span>
-          </div>
-          <GlobeAltIcon className="w-4 h-4" />
-        </button>
-        
-        {isOpen && (
-          <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-md shadow-lg z-10">
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                onClick={() => handleLanguageChange(lang.code)}
-                className={`w-full flex items-center space-x-2 px-3 py-2 text-left hover:bg-orange-50 transition-colors duration-200 ${
-                  lang.code === (value || currentLanguage.code) ? 'bg-orange-50 text-orange-600' : 'text-gray-700'
-                }`}
-              >
-                <span className="text-lg">{lang.flag}</span>
-                <span>{lang.name}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 px-3 py-2 text-gray-600 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-all duration-300"
-      >
-        <GlobeAltIcon className="w-5 h-5" />
-        <span className="text-lg">{selected.flag}</span>
-      </button>
-      
-      {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+      <div className={`space-y-2 ${className}`}>
+        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          Langue
+        </h3>
+        <div className="grid grid-cols-2 gap-2">
           {languages.map((lang) => (
             <button
               key={lang.code}
               onClick={() => handleLanguageChange(lang.code)}
-              className={`w-full flex items-center space-x-3 px-4 py-3 text-left hover:bg-orange-50 transition-colors duration-200 ${
-                lang.code === (value || currentLanguage.code) ? 'bg-orange-50 text-orange-600' : 'text-gray-700'
+              className={`flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                language === lang.code
+                  ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300'
+                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
               }`}
             >
               <span className="text-lg">{lang.flag}</span>
-              <span className="font-medium">{lang.name}</span>
+              <span>{lang.name}</span>
             </button>
           ))}
         </div>
-      )}
+      </div>
+    );
+  }
+
+  if (variant === 'dropdown') {
+    return (
+      <div className={`relative ${className}`}>
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex items-center space-x-2 px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        >
+          <GlobeAltIcon className="w-4 h-4" />
+          <span>{currentLanguage?.flag ?? '🌐'}</span>
+          <ChevronDownIcon className="w-3 h-3" />
+        </button>
+
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="absolute top-full right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-50"
+            >
+              <div className="py-2">
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => handleLanguageChange(lang.code)}
+                    className={`w-full flex items-center space-x-3 px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                      language === lang.code ? 'text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-300'
+                    }`}
+                  >
+                    <span className="text-lg">{lang.flag}</span>
+                    <span className="flex-1 text-left">{lang.name}</span>
+                    {language === lang.code && (
+                      <CheckIcon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    );
+  }
+
+  // Variant header (par défaut)
+  return (
+    <div className={`relative ${className}`}>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+        aria-label="Changer de langue"
+      >
+        <GlobeAltIcon className="w-4 h-4" />
+        <span className="hidden sm:inline">{currentLanguage?.flag ?? '🌐'}</span>
+        <ChevronDownIcon className="w-3 h-3" />
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            {/* Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40"
+              onClick={() => setIsOpen(false)}
+            />
+            
+            {/* Dropdown */}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="absolute top-full right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-50"
+            >
+              <div className="py-2">
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => handleLanguageChange(lang.code)}
+                    className={`w-full flex items-center space-x-3 px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                      language === lang.code ? 'text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-300'
+                    }`}
+                  >
+                    <span className="text-lg">{lang.flag}</span>
+                    <span className="flex-1 text-left">{lang.name}</span>
+                    {language === lang.code && (
+                      <CheckIcon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
-}
+};
+
+export default LanguageSelector;

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AFRIQUADIS</string>
+    <string name="title_activity_main">AFRIQUADIS</string>
+    <string name="package_name">com.afriquadis.app</string>
+    <string name="custom_url_scheme">com.afriquadis.app</string>
+</resources>

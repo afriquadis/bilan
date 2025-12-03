@@ -4,16 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { 
-  HomeIcon,
-  MagnifyingGlassIcon,
-  HeartIcon,
-  UserIcon,
-  PlusIcon,
-  ChatBubbleLeftRightIcon,
-  ShoppingCartIcon,
-  DocumentTextIcon
-} from '@heroicons/react/24/outline';
+import { Home, Search, Heart, User, Plus, MessageCircle, ShoppingCart, FileText } from 'lucide-react';
 
 interface NavItem {
   name: string;
@@ -26,28 +17,28 @@ const navItems: NavItem[] = [
   {
     name: 'Accueil',
     href: '/dashboard',
-    icon: HomeIcon
+    icon: Home
   },
   {
     name: 'Diagnostic',
     href: '/diagnostic',
-    icon: MagnifyingGlassIcon
+    icon: Search
   },
   {
-    name: 'Consultation',
+    name: 'Docteur AFRIQUADIS',
     href: '/consultation',
-    icon: ChatBubbleLeftRightIcon,
+    icon: MessageCircle,
     badge: 2
   },
   {
     name: 'Produits',
     href: '/pharmacie',
-    icon: ShoppingCartIcon
+    icon: ShoppingCart
   },
   {
     name: 'Profil',
     href: '/account',
-    icon: UserIcon
+    icon: User
   }
 ];
 
@@ -139,7 +130,7 @@ const ModernBottomNavigation: React.FC = () => {
           href="/diagnostic"
           className="w-12 h-12 bg-gradient-to-r from-blue-600 to-green-600 rounded-full flex items-center justify-center shadow-lg border-4 border-white dark:border-gray-800"
         >
-          <PlusIcon className="w-6 h-6 text-white" />
+          <Plus className="w-6 h-6 text-white" />
         </Link>
       </motion.div>
     </motion.nav>

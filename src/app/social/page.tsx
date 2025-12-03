@@ -20,7 +20,9 @@ import {
   PlayIcon,
   DocumentArrowDownIcon
 } from '@heroicons/react/24/outline';
+import { Stethoscope, Pill, Home } from 'lucide-react';
 import Link from 'next/link';
+import AppShell from '@/components/AppShell';
 
 interface Post {
   id: string;
@@ -257,7 +259,8 @@ export default function SocialPage() {
     : posts.filter(post => post.category === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-orange-100">
+    <AppShell>
+    <div className="min-h-screen">
       {/* Header */}
       <header className="bg-white/95 backdrop-blur-xl shadow-xl border-b border-white/60 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -278,24 +281,36 @@ export default function SocialPage() {
             </div>
             
             {/* Navigation */}
-            <div className="flex items-center space-x-4">
+            <div className="grid grid-flow-col auto-cols-fr gap-4">
               <Link
                 href="/diagnostic"
-                className="px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl hover:from-green-600 hover:to-emerald-600 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
-              >
-                🩺 Diagnostic IA
+                className="h-14 md3-touch-target rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 ring-1 ring-white/20 hover:ring-white/30">
+                <div className="h-full w-full px-4 flex items-center justify-center gap-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/20">
+                    <Stethoscope className="w-4 h-4" />
+                  </span>
+                  <span className="text-sm font-semibold tracking-wide leading-none">Diagnostic IA</span>
+                </div>
               </Link>
               <Link
                 href="/pharmacie"
-                className="px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
-              >
-                💊 Pharmacie
+                className="h-14 md3-touch-target rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 ring-1 ring-white/20 hover:ring-white/30">
+                <div className="h-full w-full px-4 flex items-center justify-center gap-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/20">
+                    <Pill className="w-4 h-4" />
+                  </span>
+                  <span className="text-sm font-semibold tracking-wide leading-none">Pharmacie</span>
+                </div>
               </Link>
               <Link
                 href="/"
-                className="px-4 py-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white rounded-xl hover:from-orange-600 hover:to-blue-600 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
-              >
-                🏠 Accueil
+                className="h-14 md3-touch-target rounded-2xl bg-gradient-to-r from-orange-500 to-blue-500 text-white shadow-lg hover:shadow-xl transition-all duration-200 ring-1 ring-white/20 hover:ring-white/30">
+                <div className="h-full w-full px-4 flex items-center justify-center gap-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/20">
+                    <Home className="w-4 h-4" />
+                  </span>
+                  <span className="text-sm font-semibold tracking-wide leading-none">Accueil</span>
+                </div>
               </Link>
             </div>
           </div>
@@ -743,5 +758,6 @@ export default function SocialPage() {
         </div>
       </div>
     </div>
+    </AppShell>
   );
 }

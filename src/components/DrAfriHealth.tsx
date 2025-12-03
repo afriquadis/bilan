@@ -1,14 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
+import * as Ably from 'ably';
+import { useSession } from 'next-auth/react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  HeartIcon, 
-  BeakerIcon,
-  DocumentArrowDownIcon,
-  ShoppingCartIcon,
-  PhoneIcon
-} from '@heroicons/react/24/outline';
+import { Heart, FlaskConical, FileDown, ShoppingCart, Phone } from 'lucide-react';
 import Button from './Button';
 
 interface PatientInfo {
@@ -45,6 +42,56 @@ const DrAfriHealth: React.FC = () => {
   const [selectedSymptoms, setSelectedSymptoms] = useState<Symptom[]>([]);
   const [analysis, setAnalysis] = useState<HealthAnalysis | null>(null);
   const [language, setLanguage] = useState('fr');
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [chatMessages, setChatMessages] = useState<{ from: 'user'|'doctor'; text: string; at: number }[]>([
+    { from: 'doctor', text: 'Bonjour, je suis Docteur AFRIQUADIS. Comment puis-je vous aider ?', at: Date.now() }
+  ]);
+  const searchParams = useSearchParams();
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (searchParams?.get('chat') === '1') setIsChatOpen(true);
+  }, [searchParams]);
+
+  // Ably realtime chat setup
+  useEffect(() => {
+    let realtime: Ably.Realtime | null = null;
+    let channel: Ably.Types.RealtimeChannelCallbacks | null = null;
+    const apiBase = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
+    const userId = (((session?.user) as any)?.id || session?.user?.email || session?.user?.name)
+      || (typeof window !== 'undefined' && (localStorage.getItem('afq_userId') || 'guest'))
+      || 'guest';
+    const channelName = `afriquadis:doctor-chat:${userId}`;
+    const init = async () => {
+      try {
+        realtime = new Ably.Realtime({ authUrl: '/api/chat/token' });
+        realtime.connection.on('connected', () => {
+          channel = realtime!.channels.get(channelName);
+          channel.subscribe('message', (msg) => {
+            if (msg?.data?.text) {
+              setChatMessages((prev) => [...prev, { from: 'doctor', text: String(msg.data.text), at: Date.now() }]);
+              // persist incoming doctor messages
+              fetch(`${apiBase}/api/chat`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId, sender: 'doctor', content: String(msg.data.text) })
+              }).catch(() => {});
+            }
+          });
+        });
+      } catch (e) {
+        // Silencieux: mode dégradé local déjà présent
+      }
+    };
+    init();
+    return () => {
+      try {
+        channel?.detach?.();
+        realtime?.close?.();
+      } catch {}
+    };
+  }, [session]);
 
   const languages = [
     { code: 'fr', name: 'Français', flag: '🇫🇷' },
@@ -54,8 +101,8 @@ const DrAfriHealth: React.FC = () => {
 
   const t = {
     fr: {
-      title: 'Consultation Virtuelle Dr. AfriHealth',
-      greeting: 'Bonjour ! Je suis Dr. AfriHealth, votre médecin virtuel AFRIQUADIS',
+      title: 'Consultation Virtuelle Docteur AFRIQUADIS',
+      greeting: 'Bonjour ! Je suis Docteur AFRIQUADIS, votre médecin virtuel',
       step1: 'Informations du patient',
       step2: 'Sélection des symptômes',
       step3: 'Analyse en cours',
@@ -77,8 +124,8 @@ const DrAfriHealth: React.FC = () => {
       disclaimer: 'Cette consultation virtuelle ne remplace pas une consultation médicale professionnelle. En cas d\'urgence, contactez immédiatement les services d\'urgence.'
     },
     en: {
-      title: 'Virtual Consultation Dr. AfriHealth',
-      greeting: 'Hello! I am Dr. AfriHealth, your AFRIQUADIS virtual doctor',
+      title: 'Virtual Consultation Docteur AFRIQUADIS',
+      greeting: 'Hello! I am Docteur AFRIQUADIS, your virtual doctor',
       step1: 'Patient Information',
       step2: 'Symptom Selection',
       step3: 'Analysis in Progress',
@@ -100,8 +147,8 @@ const DrAfriHealth: React.FC = () => {
       disclaimer: 'This virtual consultation does not replace professional medical consultation. In case of emergency, immediately contact emergency services.'
     },
     es: {
-      title: 'Consulta Virtual Dr. AfriHealth',
-      greeting: '¡Hola! Soy Dr. AfriHealth, su médico virtual AFRIQUADIS',
+      title: 'Consulta Virtual Docteur AFRIQUADIS',
+      greeting: '¡Hola! Soy Docteur AFRIQUADIS, su médico virtual',
       step1: 'Información del Paciente',
       step2: 'Selección de Síntomas',
       step3: 'Análisis en Progreso',
@@ -182,7 +229,7 @@ const DrAfriHealth: React.FC = () => {
     >
       <div className="text-center mb-8">
         <div className="doctor-avatar w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
-          <HeartIcon className="w-12 h-12 text-white" />
+          <Heart className="w-12 h-12 text-white" />
         </div>
         <h2 className="text-2xl font-bold text-gray-800 mb-2">{currentT.greeting}</h2>
         <p className="text-gray-600">Commençons par collecter vos informations</p>
@@ -311,7 +358,7 @@ const DrAfriHealth: React.FC = () => {
       className="text-center space-y-8"
     >
       <div className="doctor-avatar w-32 h-32 rounded-full mx-auto mb-8 flex items-center justify-center">
-        <BeakerIcon className="w-16 h-16 text-white" />
+        <FlaskConical className="w-16 h-16 text-white" />
       </div>
       
       <h2 className="text-3xl font-bold text-gray-800 mb-4">{currentT.analyzing}</h2>
@@ -395,17 +442,17 @@ const DrAfriHealth: React.FC = () => {
 
           <div className="flex flex-wrap gap-4 justify-center">
             <Button className="btn-modern flex items-center gap-2">
-              <DocumentArrowDownIcon className="w-5 h-5" />
+              <FileDown className="w-5 h-5" />
               {currentT.downloadPDF}
             </Button>
             
             <Button className="btn-secondary flex items-center gap-2">
-              <ShoppingCartIcon className="w-5 h-5" />
+              <ShoppingCart className="w-5 h-5" />
               {currentT.orderProducts}
             </Button>
             
             <Button className="btn-modern flex items-center gap-2">
-              <PhoneIcon className="w-5 h-5" />
+              <Phone className="w-5 h-5" />
               {currentT.contactExpert}
             </Button>
           </div>
@@ -426,7 +473,95 @@ const DrAfriHealth: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-hero relative overflow-hidden">
+    <div className="relative overflow-hidden page-transition">
+      {/* Bouton chat flottant Docteur AFRIQUADIS */}
+      <a
+        href="/consultation?chat=1"
+        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 px-4 h-12 rounded-full text-white bg-gradient-to-r from-green-500 to-emerald-600 shadow-lg hover:shadow-xl transition-all"
+        aria-label="Chat en direct avec Docteur AFRIQUADIS"
+      >
+        <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/20">💬</span>
+        <span className="text-sm font-semibold leading-none">Chat Docteur AFRIQUADIS</span>
+      </a>
+
+      {/* Panneau de chat */}
+      {isChatOpen && (
+        <div className="fixed bottom-24 right-6 z-50 w-[min(92vw,360px)] rounded-2xl md3-card shadow-xl overflow-hidden">
+          <div className="px-4 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white flex items-center justify-between">
+            <span className="font-semibold">Chat — Docteur AFRIQUADIS</span>
+            <button onClick={() => setIsChatOpen(false)} className="text-white/90 hover:text-white">×</button>
+          </div>
+          <div className="h-64 overflow-y-auto p-3 space-y-2 bg-white dark:bg-neutral-900">
+            {chatMessages.map((m, i) => (
+              <div key={i} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div className={`max-w-[80%] px-3 py-2 rounded-xl text-sm ${m.from === 'user' ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200' : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200'}`}>
+                  {m.text}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="p-3 bg-neutral-50 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 flex items-center gap-2">
+            <input
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && chatInput.trim()) {
+                  const text = chatInput.trim();
+                  setChatInput('');
+                  setChatMessages((prev) => [...prev, { from: 'user', text, at: Date.now() }]);
+                  const apiBase = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
+                  const userId = (((session?.user) as any)?.id || session?.user?.email || session?.user?.name)
+                    || (typeof window !== 'undefined' && (localStorage.getItem('afq_userId') || 'guest'))
+                    || 'guest';
+                  const channelName = `afriquadis:doctor-chat:${userId}`;
+                  try {
+                    const r = new Ably.Realtime({ authUrl: '/api/chat/token' });
+                    const ch = r.channels.get(channelName);
+                    ch.publish('message', { text });
+                    setTimeout(() => r.close(), 500);
+                  } catch {}
+                  // persist user message
+                  fetch(`${apiBase}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, sender: 'patient', content: text })
+                  }).catch(() => {});
+                }
+              }}
+              placeholder="Écrire un message..."
+              className="flex-1 input"
+            />
+            <button
+              onClick={() => {
+                if (!chatInput.trim()) return;
+                const text = chatInput.trim();
+                setChatInput('');
+                setChatMessages((prev) => [...prev, { from: 'user', text, at: Date.now() }]);
+                const apiBase = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
+                const userId = (((session?.user) as any)?.id || session?.user?.email || session?.user?.name)
+                  || (typeof window !== 'undefined' && (localStorage.getItem('afq_userId') || 'guest'))
+                  || 'guest';
+                const channelName = `afriquadis:doctor-chat:${userId}`;
+                try {
+                  const r = new Ably.Realtime({ authUrl: '/api/chat/token' });
+                  const ch = r.channels.get(channelName);
+                  ch.publish('message', { text });
+                  setTimeout(() => r.close(), 500);
+                } catch {}
+                // persist user message
+                fetch(`${apiBase}/api/chat`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ userId, sender: 'patient', content: text })
+                }).catch(() => {});
+              }}
+              className="btn btn-primary"
+            >
+              Envoyer
+            </button>
+          </div>
+        </div>
+      )}
       {/* Éléments décoratifs flottants */}
       <div className="absolute top-20 left-10 w-32 h-32 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
       <div className="absolute top-40 right-10 w-24 h-24 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float-delay-2s"></div>
@@ -453,10 +588,10 @@ const DrAfriHealth: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           {/* En-tête */}
           <div className="text-center mb-8">
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-4xl md:text-6xl font-bold mb-4">
               {currentT.title}
             </h1>
-            <p className="text-xl text-white/90 max-w-2xl mx-auto">
+            <p className="text-xl text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto">
               Consultation médicale virtuelle personnalisée avec recommandations AFRIQUADIS
             </p>
           </div>
@@ -468,14 +603,14 @@ const DrAfriHealth: React.FC = () => {
                 <div key={index} className="flex items-center">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium ${
                     index <= currentStep
-                      ? 'bg-white text-orange-600'
-                      : 'bg-white/20 text-white/60'
+                      ? 'bg-orange-100 text-orange-600'
+                      : 'bg-neutral-100 text-neutral-400 dark:bg-neutral-800 dark:text-neutral-500'
                   }`}>
                     {index + 1}
                   </div>
                   {index < steps.length - 1 && (
                     <div className={`w-16 h-1 mx-2 ${
-                      index < currentStep ? 'bg-white' : 'bg-white/20'
+                      index < currentStep ? 'bg-orange-300' : 'bg-neutral-200 dark:bg-neutral-700'
                     }`}></div>
                   )}
                 </div>
@@ -484,7 +619,7 @@ const DrAfriHealth: React.FC = () => {
           </div>
 
           {/* Contenu de l'étape */}
-          <div className="glass-card rounded-2xl p-8">
+          <div className="md3-card rounded-2xl p-8">
             <AnimatePresence mode="wait">
               {steps[currentStep]?.content}
             </AnimatePresence>
